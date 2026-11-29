@@ -176,9 +176,11 @@ h2,h3,.tagline{text-wrap:balance}
     radial-gradient(circle,#c9a24a 0 2px,rgba(143,111,34,.9) 2.5px,transparent 3px) right bottom/10px 10px no-repeat;
 }
 .done h2::before{
-  content:"8";display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;
-  background:radial-gradient(circle at 32% 26%,#555,#111 55%);color:#fff;font:700 22px/1 var(--cond);
-  box-shadow:0 0 0 3px var(--brass),inset -4px -5px 8px rgba(0,0,0,.4),0 3px 5px rgba(0,0,0,.4)}
+  content:"";display:block;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 7.8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px 26px no-repeat,
+    radial-gradient(circle at 32% 26%,#3fbf82,#1f8a57 60%);
+  box-shadow:0 0 0 3px var(--brass),inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
 /* ===== 11. mobile ===== */
 .alt-pay summary{min-height:44px;display:flex;align-items:center}
 .check{min-height:44px;align-items:center}
