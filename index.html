@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=194">
-  <link rel="stylesheet" href="theme.css?v=194">
+  <link rel="stylesheet" href="style.css?v=198">
+  <link rel="stylesheet" href="theme.css?v=198">
   <style>
     /* v121: lives in the page itself so a cached theme.css can't hide it */
     #tab-signup #signup .group > h3#g0,
@@ -72,6 +72,10 @@
   <main>
     <!-- SIGN UP -->
     <div id="tab-signup" role="tabpanel" aria-labelledby="t-signup">
+      <div id="slots-alert" class="slots-alert" role="alert" hidden>
+        <b id="slots-text" class="sa-big">Only 1 slot left!</b>
+        <span class="sa-sub">Register now before it&rsquo;s gone</span>
+      </div>
       <p class="deadline"><b>Register By</b><span>Sunday, Nov 29</span></p>
       <form id="signup" class="card" novalidate>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
@@ -121,6 +125,7 @@
           </div>
           <p class="note">5% processing fee&nbsp;included.</p>
           <a id="venmo-btn" class="btn venmo" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+          <p class="venmo-fallback">Venmo not opening? Send <b class="venmo-amt"></b> to <b class="venmo-user"></b> and put your team name in the note.</p>
           <p class="warn"><strong>Important:</strong> Turn <strong>off</strong> Venmo Purchase Protection (Goods &amp; Services) when&nbsp;paying.</p>
           <label class="check">
             <input type="checkbox" name="Payment Sent" value="Yes" required>
@@ -134,8 +139,11 @@
 
       <section id="done" class="card done" hidden>
         <h2>Team Registered</h2>
+        <p class="done-ref" id="done-ref" hidden><span id="done-team"></span><span id="done-code"></span></p>
         <p>Haven’t paid yet?</p>
         <a id="venmo-btn-2" class="btn venmo" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+        <p class="venmo-fallback">Venmo not opening? Send <b class="venmo-amt"></b> to <b class="venmo-user"></b> and put your team name in the note.</p>
+        <button type="button" id="another" class="linklike">Register another team</button>
       </section>
 
       <section id="pay-only" class="card sec" hidden>
@@ -151,6 +159,7 @@
         <p class="note">5% processing fee&nbsp;included.</p>
         <p id="pay-error" class="error" role="alert" hidden>Enter your team name so we can match your payment.</p>
         <a id="venmo-btn-3" class="btn venmo" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+        <p class="venmo-fallback">Venmo not opening? Send <b class="venmo-amt"></b> to <b class="venmo-user"></b> and put your team name in the note.</p>
         <p class="warn"><strong>Important:</strong> Turn <strong>off</strong> Venmo Purchase Protection (Goods &amp; Services) when&nbsp;paying.</p>
       </section>
     </div>
@@ -251,7 +260,7 @@
 
     <!-- RULES -->
     <div id="tab-rules" role="tabpanel" aria-labelledby="t-rules" hidden>
-      <p class="deadline"><b>Standard APA Rules Apply,</b><span>Some Clarifications Below</span></p>
+      <p class="deadline apa"><b>Standard APA Rules Apply</b><span>Some Clarifications Below</span></p>
 
       <article class="card rule ">
         <div class="rule-head"><span class="num b1">1</span><h3>Object of the Game</h3></div>
@@ -351,9 +360,9 @@
   </main>
 
 
-  <script src="config.js?v=194"></script>
-  <script src="league-data.js?v=194"></script>
-  <script src="league.js?v=194"></script>
-  <script src="script.js?v=194"></script>
+  <script src="config.js?v=198"></script>
+  <script src="league-data.js?v=198"></script>
+  <script src="league.js?v=198"></script>
+  <script src="script.js?v=198"></script>
 </body>
 </html>

@@ -1079,3 +1079,23 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 
 /* v191: schedule match panels, halfway between v189 and v190 */
 #tab-schedule #week-body .slot{background:linear-gradient(#07281d,#041b13);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+
+/* v195: rules tab banner — "Standard APA Rules Apply" is the headline, clarifications line is the small brass subtitle */
+.deadline.apa b{color:var(--ivory);font-weight:500;font-size:21px;letter-spacing:.06em;margin-bottom:6px}
+.deadline.apa span{color:var(--brass);font-weight:600;font-size:15px;letter-spacing:.14em}
+
+/* v196: signup — Venmo fallback line, confirmation block on the registered card, "register another team" link */
+.venmo-fallback{margin:8px 0 0;text-align:center;font:500 14px/1.4 var(--cond);letter-spacing:.04em;color:rgba(255,255,255,.72)}
+.venmo-fallback b{color:var(--brass);font-weight:600}
+.done .done-ref{margin:6px 0 16px;display:grid;gap:4px;text-align:center}
+.done .done-ref[hidden]{display:none}
+.done .done-ref #done-team{font:600 18px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);overflow-wrap:anywhere}
+.done .done-ref #done-code{font:500 14px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.linklike{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;padding:0 10px;color:rgba(255,255,255,.65);font:500 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.done .venmo-fallback{margin-top:12px}
+
+/* v198: "only N slots left" alert — calm and compact: solid red, thin gold edge, one line of big text, no motion */
+.slots-alert{margin:0 0 12px;padding:10px 12px 9px;text-align:center;color:#fff;border-radius:10px;border:1px solid #ffd24a;background:linear-gradient(#e63a1e,#b8120a);box-shadow:0 0 14px rgba(255,59,31,.4),0 3px 8px rgba(0,0,0,.4)}
+.slots-alert[hidden]{display:none}
+.slots-alert .sa-big{display:block;white-space:nowrap;margin:0;font:700 30px/1.05 var(--cond);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.slots-alert .sa-sub{display:block;white-space:nowrap;margin-top:4px;font:500 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:#ffe9a6}

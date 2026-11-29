@@ -6,29 +6,124 @@
   var $ = function (id) { return document.getElementById(id); };
 
   document.title = L.name;
+  // Shrink the alert's text just enough to stay on one line, whichever font the phone ends up using.
+  function fitAlert() {
+    var box = $("slots-alert");
+    if (box.hidden) return;
+    Array.prototype.forEach.call(box.querySelectorAll(".sa-big, .sa-sub"), function (el) {
+      el.style.fontSize = "";
+      var sz = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth + 0.5 && sz > 10) { sz -= 0.5; el.style.fontSize = sz + "px"; }
+    });
+  }
+  window.addEventListener("resize", fitAlert);
+  window.addEventListener("load", fitAlert);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAlert);
+  var slots = Math.floor(Number(L.slotsLeft)) || 0;
+  $("slots-text").textContent = "Only " + slots + (slots === 1 ? " slot" : " slots") + " left!";
   $("fee-each").textContent = money(perPlayer);
   $("fee-total").textContent = money(total);
   var payLabel = "Pay " + money(total) + " on Venmo";
   $("venmo-btn").textContent = payLabel;
   $("venmo-btn-2").textContent = payLabel;
   $("venmo-btn-3").textContent = payLabel;
+  Array.prototype.forEach.call(document.querySelectorAll(".venmo-amt"), function (e) { e.textContent = money(total); });
+  Array.prototype.forEach.call(document.querySelectorAll(".venmo-user"), function (e) { e.textContent = "@" + L.venmoUsername; });
 
   function venmoLink(team) {
     var note = "Billiards League - " + (team || "Team Entry");
     return "https://venmo.com/" + encodeURIComponent(L.venmoUsername) +
-      "?txn=pay&amount=" + total + "&note=" + encodeURIComponent(note);
+      "?txn=pay&amount=" + total.toFixed(2) + "&note=" + encodeURIComponent(note);
   }
 
   var signedUp = false;
   var form = $("signup");
   var teamInput = form.elements["Team Name"];
-  function refreshLinks() {
-    var link = venmoLink(teamInput.value.trim());
-    $("venmo-btn").href = link;
-    $("venmo-btn-2").href = link;
+
+  // Remember things on this phone (safe if the browser blocks storage).
+  var KEY_DRAFT = "bms-draft", KEY_DONE = "bms-registered";
+  function keep(k, v) {
+    try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
   }
+  function recall(k) {
+    try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; }
+  }
+  // Short confirmation code, shown to the team and emailed to the organizer.
+  function newRef() {
+    var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "", i, buf = null;
+    try { buf = new Uint8Array(5); crypto.getRandomValues(buf); } catch (e) { buf = null; }
+    for (i = 0; i < 5; i++) out += chars.charAt((buf ? buf[i] : Math.floor(Math.random() * 256)) % chars.length);
+    return "BMS-" + out;
+  }
+  var pendingRef = null;
+
+  // Keep what people typed, so leaving for the Venmo app (and the browser reloading the page) does not wipe the form.
+  function saveDraft() {
+    var d = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === "botcheck") return;
+      d[el.name] = el.type === "checkbox" ? el.checked : el.value;
+    });
+    d._ref = pendingRef;
+    keep(KEY_DRAFT, d);
+  }
+  function restoreDraft() {
+    var d = recall(KEY_DRAFT);
+    if (!d) return;
+    Object.keys(d).forEach(function (name) {
+      var el = form.elements[name];
+      if (!el || name === "botcheck" || el.type === undefined) return;
+      if (el.type === "checkbox") el.checked = !!d[name]; else el.value = d[name];
+    });
+    pendingRef = d._ref || null;
+  }
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+
+  function showDone(team, ref) {
+    signedUp = true;
+    $("slots-alert").hidden = true;
+    $("done-team").textContent = team;
+    $("done-code").textContent = ref ? "Confirmation " + ref : "";
+    $("done-ref").hidden = !team && !ref;
+    $("venmo-btn-2").href = venmoLink(team);
+    form.hidden = true;
+    $("done").hidden = false;
+  }
+  var saved = recall(KEY_DONE);
+  if (saved && saved.team) showDone(saved.team, saved.ref); else restoreDraft();
+
+  function refreshLinks() { $("venmo-btn").href = venmoLink(teamInput.value.trim()); }
   teamInput.addEventListener("input", refreshLinks);
+  teamInput.addEventListener("change", refreshLinks);
   refreshLinks();
+
+  // The note on the payment is the team name, so it has to be there before they pay.
+  $("venmo-btn").addEventListener("click", function (ev) {
+    var team = teamInput.value.trim();
+    if (!team) {
+      ev.preventDefault();
+      teamInput.classList.add("bad");
+      showError("Enter your team name first so we can match your payment.");
+      teamInput.focus();
+      return;
+    }
+    teamInput.classList.remove("bad");
+    showError("");
+    this.href = venmoLink(team);
+    saveDraft();
+  });
+
+  $("another").addEventListener("click", function () {
+    keep(KEY_DONE, null); keep(KEY_DRAFT, null);
+    signedUp = false; pendingRef = null;
+    form.reset();
+    Array.prototype.forEach.call(form.elements, function (el) { if (el.classList) el.classList.remove("bad"); });
+    refreshLinks(); showError("");
+    $("submit").disabled = false; $("submit").textContent = "Register Team";
+    showTab("signup", false);
+    window.scrollTo(0, 0);
+  });
 
   // pay-only section (for teams that signed up but have not paid)
   var payTeam = $("pay-team");
@@ -56,8 +151,10 @@
     e.hidden = !msg;
   }
 
+  var submitting = false;
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (submitting) return;
     showError("");
 
     var firstBad = null;
@@ -85,11 +182,17 @@
       }
     }
 
+    // Same code on every retry of this registration, so a repeat can be spotted in the emails.
+    if (!pendingRef) pendingRef = newRef();
+    var ref = pendingRef, team = teamInput.value.trim();
+    saveDraft();
+
     var data = {
       access_key: L.web3formsKey,
-      subject: "New Team Registration: " + teamInput.value.trim(),
+      subject: "New Team Registration: " + team + " (" + ref + ")",
       from_name: "League Registration",
-      botcheck: form.elements["botcheck"].checked
+      botcheck: form.elements["botcheck"].checked,
+      "Confirmation Code": ref
     };
     Array.prototype.forEach.call(form.elements, function (el) {
       if (el.name && el.name !== "botcheck" && el.type !== "checkbox") data[el.name] = el.value.trim();
@@ -97,26 +200,37 @@
     data["Payment Sent"] = "Yes (team says they paid " + money(total) + " - verify in Venmo)";
 
     var btn = $("submit");
+    submitting = true;
     btn.disabled = true;
     btn.textContent = "Submitting...";
+
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: ctl ? ctl.signal : undefined
     })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res.success) throw new Error(res.message || "Failed");
-        signedUp = true;
-        form.hidden = true;
-        $("done").hidden = false;
+        clearTimeout(timer);
+        if (!res || res.success !== true) throw new Error((res && res.message) || "Failed");
+        submitting = false;
+        pendingRef = null;
+        keep(KEY_DONE, { team: team, ref: ref });
+        keep(KEY_DRAFT, null);
+        showDone(team, ref);
         window.scrollTo(0, 0);
       })
       .catch(function () {
-        showError("Registration failed. Check your connection and try again.");
+        clearTimeout(timer);
+        submitting = false;
+        showError("Your registration did NOT go through. Check your connection and tap Register Team again.");
         btn.disabled = false;
         btn.textContent = "Register Team";
+        try { $("error").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       });
   });
 
@@ -136,6 +250,8 @@
     form.hidden = payMode || signedUp;
     $("done").hidden = payMode || !signedUp;
     document.querySelector(".deadline").hidden = payMode;
+    $("slots-alert").hidden = payMode || signedUp || slots < 1;
+    fitAlert();
     $("tab-info").hidden = name !== "info";
     $("tab-schedule").hidden = name !== "schedule";
     $("tab-bracket").hidden = name !== "bracket";
