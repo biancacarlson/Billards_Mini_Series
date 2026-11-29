@@ -6,29 +6,12 @@
   var $ = function (id) { return document.getElementById(id); };
 
   document.title = L.name;
-  // Shrink the alert's text just enough to stay on one line, whichever font the phone ends up using.
-  function fitAlert() {
-    var box = $("slots-alert");
-    if (box.hidden) return;
-    Array.prototype.forEach.call(box.querySelectorAll(".sa-big, .sa-sub"), function (el) {
-      el.style.fontSize = "";
-      var sz = parseFloat(getComputedStyle(el).fontSize);
-      while (el.scrollWidth > el.clientWidth + 0.5 && sz > 10) { sz -= 0.5; el.style.fontSize = sz + "px"; }
-    });
-  }
-  window.addEventListener("resize", fitAlert);
-  window.addEventListener("load", fitAlert);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAlert);
-  var slots = Math.floor(Number(L.slotsLeft)) || 0;
-  $("slots-text").textContent = "Only " + slots + (slots === 1 ? " slot" : " slots") + " left!";
   $("fee-each").textContent = money(perPlayer);
   $("fee-total").textContent = money(total);
   var payLabel = "Pay " + money(total) + " on Venmo";
   $("venmo-btn").textContent = payLabel;
   $("venmo-btn-2").textContent = payLabel;
   $("venmo-btn-3").textContent = payLabel;
-  Array.prototype.forEach.call(document.querySelectorAll(".venmo-amt"), function (e) { e.textContent = money(total); });
-  Array.prototype.forEach.call(document.querySelectorAll(".venmo-user"), function (e) { e.textContent = "@" + L.venmoUsername; });
 
   function venmoLink(team) {
     var note = "Billiards League - " + (team || "Team Entry");
@@ -82,7 +65,6 @@
 
   function showDone(team, ref) {
     signedUp = true;
-    $("slots-alert").hidden = true;
     $("done-team").textContent = team;
     $("done-code").textContent = ref ? "Confirmation " + ref : "";
     $("done-ref").hidden = !team && !ref;
@@ -250,8 +232,6 @@
     form.hidden = payMode || signedUp;
     $("done").hidden = payMode || !signedUp;
     document.querySelector(".deadline").hidden = payMode;
-    $("slots-alert").hidden = payMode || signedUp || slots < 1;
-    fitAlert();
     $("tab-info").hidden = name !== "info";
     $("tab-schedule").hidden = name !== "schedule";
     $("tab-bracket").hidden = name !== "bracket";
