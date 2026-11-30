@@ -134,7 +134,7 @@
       .then(function (res) {
         clearTimeout(timer);
         if (!res || res.success !== true) throw new Error("Failed");
-        sending = false; btn.disabled = false; btn.textContent = "Sign Up to Volunteer";
+        sending = false; btn.disabled = false; btn.textContent = "Sign Me Up";
         form.hidden = true; form.reset(); chosen = null; renderList();
         var d = $("op-done");
         d.textContent = "Thank you, " + name + "! You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly.";
@@ -144,8 +144,8 @@
       })
       .catch(function () {
         clearTimeout(timer);
-        sending = false; btn.disabled = false; btn.textContent = "Sign Up to Volunteer";
-        showErr("Your sign-up did NOT go through. Check your connection and tap Sign Up to Volunteer again.");
+        sending = false; btn.disabled = false; btn.textContent = "Sign Me Up";
+        showErr("Your sign-up did NOT go through. Check your connection and tap Sign Me Up again.");
       });
   });
 
