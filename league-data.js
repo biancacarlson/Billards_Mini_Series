@@ -12,15 +12,15 @@
 // ============================================================
 window.LEAGUE_DATA = {
   teams: [
-    {name: "Soft Touch", pf: 0, pa: 0},
     {name: "Short Nails Don’t Scratch", pf: 0, pa: 0},
-    {name: "Shake ’n Bake", pf: 0, pa: 0},
-    {name: "Rack City Le$Beans", pf: 0, pa: 0},
-    {name: "For The Plot", pf: 0, pa: 0},
-    {name: "Emily & Alix", pf: 0, pa: 0},
-    {name: "Whore Devhours", pf: 0, pa: 0},
-    {name: "Hot Pockets", pf: 0, pa: 0},
     {name: "Chalk Dirty To Me", pf: 0, pa: 0},
+    {name: "Whore Devhours", pf: 0, pa: 0},
+    {name: "Rack City Le$Beans", pf: 0, pa: 0},
+    {name: "Shake ’n Bake", pf: 0, pa: 0},
+    {name: "Emily & Alix", pf: 0, pa: 0},
+    {name: "For The Plot", pf: 0, pa: 0},
+    {name: "Hot Pockets", pf: 0, pa: 0},
+    {name: "Soft Touch", pf: 0, pa: 0},
     {name: "8 Balls & Eggnog", pf: 0, pa: 0},
   ],
 
