@@ -35,10 +35,11 @@
       done();
     }, done);
   }
-  function isClosed() {
+  function pastDeadline() {
     var dl = L.registerDeadline ? new Date(L.registerDeadline).getTime() : 0;
-    return !!dl && Date.now() > dl && !lateOK;
+    return !!dl && Date.now() > dl;
   }
+  function isClosed() { return pastDeadline() && !lateOK; }
   var form = $("signup");
   var teamInput = form.elements["Team Name"];
 
@@ -252,7 +253,8 @@
     form.hidden = payMode || signedUp || closed;
     $("closed").hidden = payMode || signedUp || !closed;
     $("done").hidden = payMode || !signedUp;
-    document.querySelector(".deadline").hidden = payMode || closed;
+    // "Register By" lines go away once the deadline has passed (for everyone, including the late link)
+    Array.prototype.forEach.call(document.querySelectorAll(".deadline:not(.apa)"), function (d) { d.hidden = payMode || pastDeadline(); });
     $("tab-info").hidden = name !== "info";
     $("tab-schedule").hidden = name !== "schedule";
     $("tab-bracket").hidden = name !== "bracket";
