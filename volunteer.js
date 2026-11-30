@@ -56,8 +56,11 @@
     var sel = $("op-team");
     sel.innerHTML = "";
     var first = document.createElement("option");
-    first.value = ""; first.textContent = "Choose your team";
+    first.value = ""; first.textContent = "Choose one";
     sel.appendChild(first);
+    var none = document.createElement("option");
+    none.value = "none"; none.textContent = "I\u2019m not on a team";
+    sel.appendChild(none);
     D.teams.forEach(function (t, i) {
       if (i + 1 === S.team) return; // Soft Touch itself can't volunteer
       var o = document.createElement("option");
@@ -79,7 +82,7 @@
 
   function conflict() {
     var v = $("op-team").value;
-    if (!v || chosen === null) return false;
+    if (!v || v === "none" || chosen === null) return false;
     return playsSoftTouch(Number(v), chosen);
   }
   function conflictMsg() {
@@ -99,9 +102,9 @@
     if (sending || chosen === null) return;
     var w = S.weeks[chosen];
     if (!w || w.name || w.locked) { showErr("That week isn\u2019t open for sign-up."); return; }
-    var name = $("op-name").value.trim(), teamNo = Number($("op-team").value);
+    var name = $("op-name").value.trim(), teamVal = $("op-team").value, teamNo = Number(teamVal);
     if (!name) { showErr("Enter your name."); $("op-name").focus(); return; }
-    if (!teamNo) { $("op-team").classList.add("bad"); showErr("Choose your team."); return; }
+    if (!teamVal) { $("op-team").classList.add("bad"); showErr("Choose your team, or \u201cI\u2019m not on a team.\u201d"); return; }
     if (conflict()) { $("op-team").classList.add("bad"); showErr(conflictMsg()); return; }
 
     var weekTxt = "Week " + (chosen + 1) + " (" + weekDate(chosen) + ")";
@@ -112,7 +115,7 @@
       botcheck: $("op-bot").checked,
       "Volunteer Name": name,
       "Selected Week": weekTxt,
-      "Volunteer's Team": teamName(teamNo)
+      "Volunteer's Team": teamVal === "none" ? "Not on a team (outside volunteer)" : teamName(teamNo)
     };
     if (chosen === S.weeks.length - 1) data["Note"] = "Playoff opponents aren't set yet; check this volunteer's team isn't playing Soft Touch.";
 
@@ -133,8 +136,9 @@
         sending = false; btn.disabled = false; btn.textContent = "Sign Up to Volunteer";
         form.hidden = true; form.reset(); chosen = null; renderList();
         var d = $("op-done");
-        d.textContent = "Thank you, " + name + "! You\u2019re signed up for " + weekTxt + ". Your name will appear here soon.";
+        d.textContent = "Thank you, " + name + "! You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly.";
         d.hidden = false;
+        try { d.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       })
       .catch(function () {
         clearTimeout(timer);
