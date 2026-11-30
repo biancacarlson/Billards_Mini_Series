@@ -20,6 +20,25 @@
   }
 
   var signedUp = false;
+
+  // Sign-up closes automatically at L.registerDeadline. The private link ending in #<lateKey> keeps it open.
+  var lateOK = false;
+  // The late link ends in #<secret code>. Only SHA-256 fingerprints of valid codes live in config.js,
+  // so the code can't be read out of the page source.
+  function verifyLate(done) {
+    var code = decodeURIComponent(location.hash.slice(1));
+    var list = L.lateKeyHashes || [];
+    if (lateOK || !code || !list.length || !window.crypto || !crypto.subtle) { done(); return; }
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      if (list.indexOf(hex) >= 0) lateOK = true;
+      done();
+    }, done);
+  }
+  function isClosed() {
+    var dl = L.registerDeadline ? new Date(L.registerDeadline).getTime() : 0;
+    return !!dl && Date.now() > dl && !lateOK;
+  }
   var form = $("signup");
   var teamInput = form.elements["Team Name"];
 
@@ -227,11 +246,13 @@
       t.classList.toggle("on", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
+    var closed = isClosed();
     $("tab-signup").hidden = name !== "signup";
     $("pay-only").hidden = !payMode;
-    form.hidden = payMode || signedUp;
+    form.hidden = payMode || signedUp || closed;
+    $("closed").hidden = payMode || signedUp || !closed;
     $("done").hidden = payMode || !signedUp;
-    document.querySelector(".deadline").hidden = payMode;
+    document.querySelector(".deadline").hidden = payMode || closed;
     $("tab-info").hidden = name !== "info";
     $("tab-schedule").hidden = name !== "schedule";
     $("tab-bracket").hidden = name !== "bracket";
@@ -241,8 +262,9 @@
   Array.prototype.forEach.call(tabs, function (t) {
     t.addEventListener("click", function () { showTab(t.getAttribute("data-tab"), true); });
   });
-  window.addEventListener("hashchange", function () { showTab(location.hash.slice(1), false); });
+  window.addEventListener("hashchange", function () { showTab(location.hash.slice(1), false); verifyLate(function () { showTab(location.hash.slice(1), false); }); });
   showTab(location.hash.slice(1), false);
+  verifyLate(function () { showTab(location.hash.slice(1), false); });
 
   // Info + Rules: if a bullet's last line is only a couple of words, nudge the right edge in a little so the
   // words spread evenly (same number of lines, no stranded words, only a small gap on the right)
