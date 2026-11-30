@@ -1102,3 +1102,10 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   box-shadow:inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
 .closedcard h2::after{content:"";display:block;width:64%;max-width:220px;height:1px;margin:14px auto 12px;background:var(--sep)}
 .closedcard p{margin:0 auto;max-width:25ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
+
+/* v248: table edge bar is the same fixed height on every match (short and long team names alike), centered beside the teams */
+#tab-schedule #week-body .slot .mrow::before{display:none}
+#tab-schedule #week-body .slot .mrow .vs{position:relative}
+#tab-schedule #week-body .slot .mrow .vs::before{content:"";position:absolute;left:-19px;top:50%;height:30px;margin-top:-15px;width:7px;border-radius:4px;box-shadow:none}
+#tab-schedule #week-body .slot .mrow.t1 .vs::before{background:var(--brass)}
+#tab-schedule #week-body .slot .mrow.t2 .vs::before{background:var(--walnut-hi)}

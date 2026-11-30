@@ -71,8 +71,7 @@
 
   function openForm(i) {
     chosen = i;
-    $("op-done").hidden = true;
-    $("op-donate").hidden = true;
+    $("op-thanks").hidden = true;
     $("op-pick").textContent = "Week " + (i + 1) + " (" + weekDate(i) + ")";
     showErr("");
     $("op-team").classList.remove("bad");
@@ -137,10 +136,13 @@
         sending = false; btn.disabled = false; btn.textContent = "Sign Me Up";
         form.hidden = true; form.reset(); chosen = null; renderList();
         var d = $("op-done");
-        d.textContent = "Thank you, " + name + "! You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly.";
-        d.hidden = false;
-        $("op-donate").hidden = false;
-        try { d.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        d.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = "Thank you, " + name + "!";
+        d.appendChild(st);
+        d.appendChild(document.createTextNode("You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly."));
+        $("op-thanks").hidden = false;
+        try { $("op-thanks").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       })
       .catch(function () {
         clearTimeout(timer);
