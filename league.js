@@ -18,7 +18,7 @@
   /* ---------- standings ---------- */
   function standings() {
     var rows = teams.map(function (t, i) {
-      return { no: i + 1, name: nm(i + 1), w: 0, l: 0, pf: t.pf || 0, pa: t.pa || 0, diff: 0, beat: {} };
+      return { no: i + 1, name: nm(i + 1), w: 0, l: 0, diff: 0, beat: {} };
     });
     var played = 0, total = 0;
     D.weeks.forEach(function (wk) {
@@ -30,44 +30,18 @@
           rows[m.win - 1].w++;
           rows[loser - 1].l++;
           rows[m.win - 1].beat[loser] = (rows[m.win - 1].beat[loser] || 0) + 1;
-          var sc = /(\d+)\s*[-:\u2013]\s*(\d+)/.exec(m.score || "");
-          if (sc) {
-            var margin = Math.abs(Number(sc[1]) - Number(sc[2]));
-            rows[m.win - 1].diff += margin;
-            rows[loser - 1].diff -= margin;
+          var left = Number(m.left);
+          if (m.left !== null && m.left !== undefined && m.left !== "" && !isNaN(left)) {
+            rows[m.win - 1].diff += left;
+            rows[loser - 1].diff -= left;
           }
         }
       });
     });
-    // Tie-breakers: 1) game wins, 2) head-to-head record among the tied teams, 3) score differential over all games (then team number).
-    function h2hNet(t, grp) {
-      var n = 0;
-      grp.forEach(function (o) {
-        if (o !== t) n += (t.beat[o.no] || 0) - (o.beat[t.no] || 0);
-      });
-      return n;
-    }
-    function rankTied(g) {
-      if (g.length < 2) return g;
-      g.forEach(function (t) { t.net = h2hNet(t, g); });
-      g.sort(function (x, y) { return y.net - x.net; });
-      var res = [], i = 0;
-      while (i < g.length) {
-        var j = i;
-        while (j < g.length && g[j].net === g[i].net) j++;
-        var sub = g.slice(i, j);
-        if (sub.length === g.length) sub.sort(function (x, y) { return (y.diff - x.diff) || (x.no - y.no); });
-        else sub = rankTied(sub);
-        res = res.concat(sub);
-        i = j;
-      }
-      return res;
-    }
-    var byWins = {};
-    rows.forEach(function (r) { (byWins[r.w] = byWins[r.w] || []).push(r); });
-    var out = [];
-    Object.keys(byWins).map(Number).sort(function (a, b) { return b - a; }).forEach(function (w) {
-      out = out.concat(rankTied(byWins[w]));
+    // Tie-breakers: 1) game wins, 2) balls-left differential (balls the other team left on the table in your wins, minus balls you left in your losses), 3) head-to-head, then team number.
+    var out = rows.slice().sort(function (x, y) {
+      return (y.w - x.w) || (y.diff - x.diff) ||
+        ((y.beat[x.no] || 0) - (x.beat[y.no] || 0)) || (x.no - y.no);
     });
     return { rows: out, played: played, total: total };
   }
@@ -212,8 +186,8 @@
       return '<div class="slot"><h3 class="time">' + s.t + "</h3>" + s.items.map(function (m) {
         return '<div class="mrow tap t' + m.table + '" role="button" tabindex="0" aria-expanded="false"><span class="sr">Table ' + m.table + "</span><div class=\"vs\">" +
           teamLine(m.a, m.win) + '<div class="vsl">vs.</div>' + teamLine(m.b, m.win) + "</div>" +
-          (m.score ? '<span class="rs">' + esc(m.score) + "</span>" : "") +
-          resPanel(esc(nm(m.a)), esc(nm(m.b)), m.a, m.b, m.win, m.score) + "</div>";
+          (m.win ? '<span class="rs">' + esc(String(m.left)) + "</span>" : "") +
+          resPanel(esc(nm(m.a)), esc(nm(m.b)), m.a, m.b, m.win, (m.left !== null && m.left !== undefined && m.left !== "") ? m.left + " left" : "") + "</div>";
       }).join("") + "</div>";
     }).join("");
   }
