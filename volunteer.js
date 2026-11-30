@@ -72,6 +72,7 @@
   function openForm(i) {
     chosen = i;
     $("op-done").hidden = true;
+    $("op-donate").hidden = true;
     $("op-pick").textContent = "Week " + (i + 1) + " (" + weekDate(i) + ")";
     showErr("");
     $("op-team").classList.remove("bad");
@@ -138,6 +139,7 @@
         var d = $("op-done");
         d.textContent = "Thank you, " + name + "! You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly.";
         d.hidden = false;
+        $("op-donate").hidden = false;
         try { d.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       })
       .catch(function () {
@@ -146,6 +148,9 @@
         showErr("Your sign-up did NOT go through. Check your connection and tap Sign Up to Volunteer again.");
       });
   });
+
+  $("op-donate-btn").href = "https://venmo.com/" + encodeURIComponent(L.venmoUsername) +
+    "?txn=pay&note=" + encodeURIComponent("Billiards League - Prize Pool Contribution");
 
   fillTeams();
   renderList();
