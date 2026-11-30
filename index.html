@@ -10,8 +10,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=117">
-  <link rel="stylesheet" href="theme.css?v=117">
+  <link rel="stylesheet" href="style.css?v=202">
+  <link rel="stylesheet" href="theme.css?v=202">
+  <style>
+    /* v121: lives in the page itself so a cached theme.css can't hide it */
+    #tab-signup #signup .group > h3#g0,
+    #tab-signup #signup .group > h3#g1,
+    #tab-signup #signup .group > h3#g2{color:#c9a24a !important}
+    footer.ver{font-size:10px !important;color:rgba(255,255,255,.18) !important}
+    /* v123: calmer tap-to-see-result schedule rows (less gold, no pills/dividers) */
+    #tab-schedule .slot .mrow{border-top:1px solid rgba(255,255,255,.08) !important}
+    #tab-schedule .slot .mrow:first-of-type,#tab-schedule .slot .time + .mrow{border-top:0 !important}
+    #tab-schedule .slot .mrow.open{background:rgba(255,255,255,.05)}
+    #tab-schedule .slot .tb{color:#fff}
+    #tab-schedule .slot .vs .vsl{border:0 !important;background:none !important;padding:0 !important;font-size:11px;color:#fff !important}
+    #tab-schedule .slot .mrow.tap::after{border-color:rgba(255,255,255,.4)}
+    #tab-schedule .slot .mrow .rs{display:none !important}
+    #tab-schedule .slot .mrow .mres{margin-top:0;padding-top:6px;border-top:0 !important;text-align:center}
+    #tab-schedule .slot .mrow .mres .rline{justify-content:center;gap:8px;padding:0;font-size:15px}
+    #tab-schedule .slot .mrow .mres .rline.w b{min-width:0;padding:0;background:none !important;box-shadow:none !important;font:600 11px/1 var(--cond);letter-spacing:.18em;color:#9fd45c !important}
+    #tab-schedule .slot .mrow .mres .rline.w span{font-weight:600;color:var(--ivory) !important}
+    #tab-schedule .slot .mrow .mres .rline.w em.sc{font:500 15px/1 var(--cond);font-style:normal;letter-spacing:.06em;color:#fff !important}
+    #tab-schedule .slot .mrow .mres .rline.w em.sc::before{content:"\00B7";margin-right:8px}
+    #tab-schedule .slot .mrow .mres .rline.n{font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff !important}
+    /* v125: table key (pool-ball colors) replaces the per-row "Table N" words */
+    .t1{--c:#c9a24a}.t2{--c:#8a5a34}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .tkey{display:flex;justify-content:center;gap:22px;margin:2px 0 14px;font:500 12px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+    .tkey .k{display:inline-flex;align-items:center;gap:8px}
+    .tkey i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),radial-gradient(circle at 70% 80%,rgba(110,100,135,.28),rgba(110,100,135,0) 60%),var(--c);box-shadow:0 1px 2px rgba(0,0,0,.55)}
+    #tab-schedule .slot .mrow.t1,#tab-schedule .slot .mrow.t2{border-left:5px solid var(--c) !important}
+    /* v174: fill-in boxes are clean white (no beige/pearl tint) */
+    input:not([type=checkbox]){border-color:#dcdcdc}
+    input:not([type=checkbox]):not(:focus){background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+  </style>
 </head>
 <body>
   <header class="top">
@@ -20,7 +52,7 @@
         <defs><radialGradient id="eb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".45" stop-color="#151515"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
         <circle cx="50" cy="50" r="48" fill="#0b3d2c" stroke="#c9a24a" stroke-width="3"/>
         <circle cx="50" cy="50" r="40" fill="url(#eb)"/>
-        <circle cx="50" cy="50" r="17" fill="#f7f1e1"/>
+        <circle cx="50" cy="50" r="17" fill="#ffffff"/>
         <text x="50" y="59" font-size="26" text-anchor="middle" font-family="Oswald,Arial,sans-serif" font-weight="700" fill="#111">8</text>
         <ellipse cx="36" cy="30" rx="10" ry="5" fill="#fff" opacity=".28" transform="rotate(-35 36 30)"/>
       </svg>
@@ -40,7 +72,7 @@
   <main>
     <!-- SIGN UP -->
     <div id="tab-signup" role="tabpanel" aria-labelledby="t-signup">
-      <p class="deadline"><b>Register By</b><span>Saturday, Nov 28</span></p>
+      <p class="deadline"><b>Register By</b><span>Sunday, Nov 29</span></p>
       <form id="signup" class="card" novalidate>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
@@ -100,10 +132,17 @@
         <button id="submit" class="btn go" type="submit">Register Team</button>
       </form>
 
+      <section id="closed" class="card closedcard" hidden>
+        <h2>Registrations Are Now Closed</h2>
+        <p>Contact the organizer to see if late entry is available.</p>
+      </section>
+
       <section id="done" class="card done" hidden>
         <h2>Team Registered</h2>
+        <p class="done-ref" id="done-ref" hidden><span id="done-team"></span><span id="done-code"></span></p>
         <p>Haven’t paid yet?</p>
         <a id="venmo-btn-2" class="btn venmo" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
+        <button type="button" id="another" class="linklike">Register another team</button>
       </section>
 
       <section id="pay-only" class="card sec" hidden>
@@ -125,8 +164,8 @@
 
     <!-- LEAGUE INFO -->
     <div id="tab-info" role="tabpanel" aria-labelledby="t-info" hidden>
+      <p class="deadline"><b>Register By</b><span>Sunday, Nov 29</span></p>
       <section class="card">
-        <p class="deadline"><b>Register By</b><span>Saturday, Nov 28</span></p>
         <dl class="glance">
           <div class="g-when"><i class="g-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span class="g-t"><dt>When</dt><dd>Every Tuesday in December, <span class="nb">6&ndash;9 PM</span></dd></span></div>
           <div class="g-where"><i class="g-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><span class="g-t"><dt>Where</dt><dd>U31 Bar</dd></span></div>
@@ -148,9 +187,16 @@
       <section class="card sec">
         <h2>Match Format</h2>
         <ul class="pts">
-          <li>Round Robin: Teams play <span class="nb">each other once.</span></li>
-          <li>Three games nightly; <span class="nb">one week has two.</span></li>
+          <li class="fit" data-keep>Round Robin: Every team plays one<br>another at least once.</li>
           <li>Each game counts as a single win or loss <span class="nb">toward the final standings.</span></li>
+        </ul>
+      </section>
+
+      <section class="card sec">
+        <h2>Substitutions</h2>
+        <ul class="pts uniform">
+          <li class="fit" data-keep>Substitutes are allowed; the original team<br>is responsible for finding a sub and ensuring<br>they arrive on time.</li>
+          <li class="fit" data-keep>Each sub costs the original team an extra<br>$5.00, which goes directly to the prize pool.</li>
         </ul>
       </section>
 
@@ -177,7 +223,7 @@
           <li class="fit" data-keep>Top 8 advance to the playoffs after Week 4.</li>
           <li class="fit" data-keep>The quarterfinals and 3rd-place round will<br>be single elimination.</li>
           <li>The semifinal and championship rounds <span class="nb">will be best-of-three.</span></li>
-          <li>Win games 1 &amp; 2 <span class="nb">to skip game 3.</span></li>
+          <li>Win games 1 and 2 <span class="nb">to skip game 3.</span></li>
         </ul>
       </section>
 
@@ -192,6 +238,7 @@
       </section>
       <section class="card sched">
         <h3 id="week-title" class="wt">Week 1 Matchups</h3>
+        <div class="tkey" aria-hidden="true"><span class="k t1"><i></i>Table 1</span><span class="k t2"><i></i>Table 2</span></div>
         <div id="week-body"></div>
       </section>
     </div>
@@ -203,16 +250,14 @@
         <div id="standings" class="tablewrap"></div>
       </section>
       <section class="card sec">
-        <h2>Championship Bracket</h2>
+        <h2>Championship Rounds</h2>
         <div id="bracket"></div>
       </section>
     </div>
 
     <!-- RULES -->
     <div id="tab-rules" role="tabpanel" aria-labelledby="t-rules" hidden>
-      <section class="card rules-intro">
-        <p class="tagline">Standard APA rules apply,<br>some clarifications below.</p>
-      </section>
+      <p class="deadline apa"><b>Standard APA Rules Apply</b><span>Some Clarifications Below</span></p>
 
       <article class="card rule ">
         <div class="rule-head"><span class="num b1">1</span><h3>Object of the Game</h3></div>
@@ -235,23 +280,20 @@
         <div class="rule-head"><span class="num b3">3</span><h3>Breaking</h3></div>
         <ul class="pts">
           <li data-keep>Rock-paper-scissors decides <span class="nb">who breaks.</span></li>
-          <li class="fit" data-keep>Break from behind the kitchen line; drive 4<br>or more object balls to any rail.</li>
+          <li class="fit" data-keep>Break from behind the kitchen line;<br>drive 4 or more object balls to any rail.</li>
           <li class="fit" data-keep>1st illegal break: Re-rack and break again.</li>
           <li class="fit" data-keep>2nd illegal break: Opponent breaks.</li>
           <li>Scratch on the break: Opponent gets <span class="nb">ball-in-hand in the kitchen.</span></li>
         </ul>
-      </article>
-
-      <article class="card rule ">
-        <div class="rule-head"><span class="num b4">4</span><h3>8-Ball on the Break</h3></div>
+        <h4 class="rule-sub">8-Ball on the Break</h4>
         <ul class="pts">
-          <li>8-ball pocketed on the break: <span class="nb">Automatic win.</span></li>
+          <li>8-ball pocketed: <span class="nb">Automatic win.</span></li>
           <li>8-ball and cue ball pocketed: <span class="nb">Automatic loss.</span></li>
         </ul>
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b5">5</span><h3>Open Table</h3></div>
+        <div class="rule-head"><span class="num b4">4</span><h3>Open Table</h3></div>
         <ul class="pts">
           <li class="fit" data-keep>The table remains open until a solid or<br>stripe is legally pocketed.</li>
           <li>While open, either group may be hit first, <span class="nb">but not the 8-ball.</span></li>
@@ -259,14 +301,14 @@
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b6">6</span><h3>Slop</h3></div>
+        <div class="rule-head"><span class="num b5">5</span><h3>Slop</h3></div>
         <ul class="pts">
           <li>Only the 8-ball <span class="nb">needs to be called.</span></li>
         </ul>
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b7">7</span><h3>Fouls</h3></div>
+        <div class="rule-head"><span class="num b6">6</span><h3>Fouls</h3></div>
         <ul class="pts">
           <li>Pocketing the cue ball.</li>
           <li>Failing to hit your object ball first.</li>
@@ -276,7 +318,7 @@
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b8">8</span><h3>8-Ball Conditions</h3></div>
+        <div class="rule-head"><span class="num b7">7</span><h3>8-Ball Conditions</h3></div>
         <p class="rule-intro">An automatic loss if you:</p>
         <ul class="pts">
           <li class="fit" data-keep>Pocket the 8-ball before clearing your group.</li>
@@ -286,7 +328,7 @@
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b9 stripe">9</span><h3>Coaching</h3></div>
+        <div class="rule-head"><span class="num b8">8</span><h3>Coaching</h3></div>
         <ul class="pts">
           <li>Only the teams playing <span class="nb">may coach/suggest.</span></li>
           <li>First violation: A warning.</li>
@@ -295,7 +337,7 @@
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b10 stripe">10</span><h3>Table Care</h3></div>
+        <div class="rule-head"><span class="num b9 stripe">9</span><h3>Table Care</h3></div>
         <ul class="pts">
           <li>At least one foot must be <span class="nb">touching the floor.</span></li>
           <li class="fit" data-keep>Do not mark, wet, or otherwise alter table.</li>
@@ -304,7 +346,7 @@
       </article>
 
       <article class="card rule ">
-        <div class="rule-head"><span class="num b11 stripe">11</span><h3>Balls Leaving the Table</h3></div>
+        <div class="rule-head"><span class="num b10 stripe">10</span><h3>Balls Leaving the Table</h3></div>
         <ul class="pts">
           <li class="fit" data-keep>Object ball: Returned as near the foot<br>spot as possible.</li>
           <li>8-ball: Results in an <span class="nb">automatic loss.</span></li>
@@ -314,11 +356,10 @@
     </div>
   </main>
 
-  <footer class="ver">v119</footer>
 
-  <script src="config.js?v=117"></script>
-  <script src="league-data.js?v=117"></script>
-  <script src="league.js?v=117"></script>
-  <script src="script.js?v=117"></script>
+  <script src="config.js?v=202"></script>
+  <script src="league-data.js?v=202"></script>
+  <script src="league.js?v=202"></script>
+  <script src="script.js?v=202"></script>
 </body>
 </html>
