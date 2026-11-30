@@ -85,6 +85,19 @@ window.LEAGUE_DATA = {
     ]},
   ],
 
+  // ONE-PLAYER TEAM (Soft Touch): type a volunteer's name between the quotes to show it on the Info tab.
+  // A week with a name has no sign-up button. Week 5 stays locked until you change locked: true to false.
+  softTouch: {
+    team: 10,
+    weeks: [
+      {name: "Julia"},
+      {name: ""},
+      {name: ""},
+      {name: ""},
+      {name: "", locked: true}
+    ]
+  },
+
   playoffs: {
     qf:    [ {win: null, score: ""}, {win: null, score: ""}, {win: null, score: ""}, {win: null, score: ""} ],
     sf:    [ {win: null, score: ""}, {win: null, score: ""} ],

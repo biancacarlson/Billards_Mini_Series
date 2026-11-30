@@ -52,11 +52,11 @@
 
   function renderStandings() {
     // Before any games are played, ranks are meaningless: hide them, the cutoff and the top-8 shading.
-    var cols = ready ? 4 : 3;
-    var h = '<table class="stand"><thead><tr>' + (ready ? "<th>Rank</th>" : "") + '<th class="l">Team</th><th>W</th><th>L</th></tr></thead><tbody>';
+    var cols = ready ? 5 : 4;
+    var h = '<table class="stand"><thead><tr>' + (ready ? "<th>Rank</th>" : "") + '<th class="l">Team</th><th>W</th><th>L</th><th>Diff</th></tr></thead><tbody>';
     S.rows.forEach(function (r, i) {
       h += '<tr class="' + (ready && i < 8 ? "in" : "") + '">' + (ready ? '<td class="rk">' + (i + 1) + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
-        '</td><td class="sw">' + r.w + '</td><td class="sl">' + r.l + '</td></tr>';
+        '</td><td class="sw">' + r.w + '</td><td class="sl">' + r.l + '</td><td class="sd">' + (r.diff > 0 ? "+" + r.diff : r.diff < 0 ? "\u2212" + Math.abs(r.diff) : "0") + '</td></tr>';
       if (ready && i === 7) h += '<tr class="cut"><td colspan="' + cols + '"><span>Top 8 Advance</span></td></tr>';
     });
     h += "</tbody></table>";

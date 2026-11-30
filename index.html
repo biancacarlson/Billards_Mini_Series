@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=231">
-  <link rel="stylesheet" href="theme.css?v=231">
+  <link rel="stylesheet" href="style.css?v=234">
+  <link rel="stylesheet" href="theme.css?v=234">
   <style>
     /* v121: lives in the page itself so a cached theme.css can't hide it */
     #tab-signup #signup .group > h3#g0,
@@ -21,7 +21,25 @@
     .notice{display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#e8a33d;color:#1a1204;font:600 13px/1.35 var(--cond,Arial,sans-serif);letter-spacing:.02em;text-align:center}
     .notice b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
     .notice span{max-width:34em;text-wrap:balance}
-    .verpill{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:#1f7a3d;color:#eaffea;font:700 11px/1.5 var(--cond,Arial,sans-serif);letter-spacing:.1em}
+    /* v232: One-Player Teams sign-up */
+    .op-p{margin:0 0 10px}
+    .op-h{margin:16px 0 4px;font:700 20px/1.1 var(--head,Arial,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+    .op-list{list-style:none;margin:0;padding:0}
+    .op-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule,#cfcfbf)}
+    .op-list li:first-child{border-top:0}
+    .op-list .wk{font-weight:700}
+    .op-list .wk small{display:block;font-weight:400;font-size:13px;color:var(--muted,#5f6b63)}
+    .op-list .nm{font-weight:600}
+    .op-list .lock{color:var(--muted,#5f6b63);font-weight:600}
+    .op-list button.su{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--chalk,#f4c542);color:var(--ink,#17221d);box-shadow:0 2px 0 var(--chalk-dark,#b88c12);font:700 18px/1 var(--head,Arial,sans-serif);cursor:pointer}
+    .op-list button.su.on{background:var(--felt,#0d4431);color:#fff;box-shadow:none}
+    .op-form{margin-top:14px;padding-top:14px;border-top:2px dashed var(--rule,#cfcfbf)}
+    .op-pick{margin:0 0 12px;font-weight:700}
+    .op-form select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 10px;border:0;border-bottom:2px solid var(--rule,#cfcfbf);border-radius:6px 6px 0 0;background:var(--well,#f8f6f0);color:var(--ink,#17221d);font:400 17px/1 var(--body,Arial,sans-serif)}
+    .op-form select.bad{border-bottom-color:var(--error,#b3261e)}
+    .op-rule{margin:0;font-size:14px;color:var(--muted,#5f6b63)}
+    .op-cancel{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:var(--muted,#5f6b63);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+    .op-done{margin:14px 0 0;padding:10px 12px;background:#e6f3e6;border-left:5px solid #1f7a3d;border-radius:6px;font-weight:600}
     footer.ver{font-size:10px !important;color:rgba(255,255,255,.18) !important}
     /* v123: calmer tap-to-see-result schedule rows (less gold, no pills/dividers) */
     #tab-schedule .slot .mrow{border-top:1px solid rgba(255,255,255,.08) !important}
@@ -51,7 +69,7 @@
   </style>
 </head>
 <body>
-  <div class="notice" role="alert"><span>This schedule is actively being edited. Please note times may change until this alert is removed.</span></div>
+  <div class="notice" role="alert"><span>The schedule is actively being edited. Please note times may change until this alert is removed.</span></div>
   <header class="top">
     <div class="brand">
       <svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="8-ball emblem">
@@ -64,7 +82,6 @@
       </svg>
       <h1 id="league-name">Billiards <span class="nb">Mini Series</span></h1>
       <div class="sub">8-Ball Doubles</div>
-      <div class="verpill">v231</div>
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab on" role="tab" id="t-signup" data-tab="signup" aria-selected="true">Register</button>
@@ -220,7 +237,8 @@
         <h2>Rankings</h2>
         <ul class="pts">
           <li>Game Wins: Cumulative <span class="nb">game total.</span></li>
-          <li class="fit" data-keep>Ties: balls left on the table, then head-to-head.</li>
+          <li class="fit" data-keep>Diff: balls left on the table. Wins add the other team&rsquo;s balls left; losses subtract yours.</li>
+          <li class="fit" data-keep>Ties are broken by Diff, then head-to-head.</li>
         </ul>
       </section>
 
@@ -232,6 +250,29 @@
           <li>The semifinal and championship rounds <span class="nb">will be best-of-three.</span></li>
           <li>Win games 1 and 2 <span class="nb">to skip game 3.</span></li>
         </ul>
+      </section>
+
+      <section class="card sec" id="one-player">
+        <h2>One-Player Teams</h2>
+        <p class="op-p">Soft Touch competes with one permanent player and a rotating volunteer partner each week.</p>
+        <p class="op-p">League members can volunteer to partner with Soft Touch for any of the five weeks at no additional cost.</p>
+        <h3 class="op-h">Volunteer Sign-Up</h3>
+        <ul class="op-list" id="op-list"></ul>
+        <form id="op-form" class="op-form" hidden novalidate>
+          <p class="op-pick" id="op-pick"></p>
+          <label>Your Name
+            <input name="Volunteer Name" id="op-name" autocomplete="name" required>
+          </label>
+          <label>Your Team
+            <select name="Volunteer Team" id="op-team" required></select>
+          </label>
+          <p class="op-rule">You can&rsquo;t partner with Soft Touch during a week your team plays them.</p>
+          <input type="checkbox" name="botcheck" id="op-bot" style="display:none" tabindex="-1" autocomplete="off">
+          <p id="op-err" class="error" role="alert" hidden></p>
+          <button id="op-send" class="btn go" type="submit">Sign Up to Volunteer</button>
+          <button id="op-cancel" class="op-cancel" type="button">Cancel</button>
+        </form>
+        <p id="op-done" class="op-done" role="status" hidden></p>
       </section>
 
     </div>
@@ -364,9 +405,10 @@
   </main>
 
 
-  <script src="config.js?v=231"></script>
-  <script src="league-data.js?v=231"></script>
-  <script src="league.js?v=231"></script>
-  <script src="script.js?v=231"></script>
+  <script src="config.js?v=234"></script>
+  <script src="league-data.js?v=234"></script>
+  <script src="league.js?v=234"></script>
+  <script src="script.js?v=234"></script>
+  <script src="volunteer.js?v=234"></script>
 </body>
 </html>
