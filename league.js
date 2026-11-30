@@ -234,9 +234,9 @@
     var third = withPh(B.third, "SF1 loser", "SF2 loser");
     var slots = [
       { t: "6:00 PM", rd: "Quarterfinals &middot; 1 game", rows: [[m[0], 1, ""], [m[1], 2, ""]] },
-      { t: "6:20 PM", rd: "Quarterfinals &middot; 1 game", rows: [[m[2], 1, ""], [m[3], 2, ""]] },
-      { t: "6:40 PM", rd: "Semifinals &middot; Best of 3", rows: [[sf1, 1, ""], [sf2, 2, ""]] },
-      { t: "7:40 PM", rd: "Finals", rows: [[fin, 1, "Championship &middot; Best of 3"], [third, 2, "3rd place &middot; 1 game"]] }
+      { t: "6:30 PM", rd: "Quarterfinals &middot; 1 game", rows: [[m[2], 1, ""], [m[3], 2, ""]] },
+      { t: "7:00 PM", rd: "Semifinals &middot; Best of 3", rows: [[sf1, 1, ""], [sf2, 2, ""]] },
+      { t: "8:30 PM", rd: "Finals", rows: [[fin, 1, "Championship &middot; Best of 3"], [third, 2, "3rd place &middot; 1 game"]] }
     ];
     return slots.map(function (s) {
       return '<div class="slot"><h3 class="time">' + s.t + '<span class="rd">' + s.rd + "</span></h3>" + s.rows.map(function (r) { return champRow(r[0], r[1], r[2]); }).join("") + "</div>";
