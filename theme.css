@@ -1090,3 +1090,15 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .done .done-ref #done-team{font:600 18px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);overflow-wrap:anywhere}
 .done .done-ref #done-code{font:500 14px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
 .linklike{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;padding:0 10px;color:rgba(255,255,255,.65);font:500 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ===== sign-up closed banner ===== */
+.closedcard{text-align:center;padding-top:26px;padding-bottom:28px}
+.closedcard h2{margin:0;text-wrap:balance}
+.closedcard h2::before{
+  content:"";display:block;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='9.5' rx='2' fill='white'/%3E%3Cpath d='M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px 24px no-repeat,
+    radial-gradient(circle at 32% 26%,#b3402f,#7d2418 62%);
+  box-shadow:inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
+.closedcard h2::after{content:"";display:block;width:64%;max-width:220px;height:1px;margin:14px auto 12px;background:var(--sep)}
+.closedcard p{margin:0 auto;max-width:25ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
