@@ -1109,3 +1109,14 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #tab-schedule #week-body .slot .mrow .vs::before{content:"";position:absolute;left:-19px;top:50%;height:30px;margin-top:-15px;width:7px;border-radius:4px;box-shadow:none}
 #tab-schedule #week-body .slot .mrow.t1 .vs::before{background:var(--brass)}
 #tab-schedule #week-body .slot .mrow.t2 .vs::before{background:var(--walnut-hi)}
+
+/* v250: volunteer confirmation is quiet: no panel, no icon, same font and sizes as the sign-up list above it */
+#op-thanks.op-thanks{margin:6px 0 0;padding:16px 0 0;background:none;border:0;border-top:2px dashed rgba(201,162,74,.45);border-radius:0;box-shadow:none;overflow:visible;text-align:left}
+#op-thanks[hidden]{display:none}
+#op-thanks .op-msg{display:block;padding:0}
+#op-thanks .op-ck{display:none}
+#op-thanks .op-done{margin:0;font:400 15px/1.45 var(--body,Arial,sans-serif);color:rgba(255,255,255,.85);text-wrap:pretty}
+#op-thanks .op-done strong{display:block;margin:0 0 3px;font:700 17px/1.3 var(--body,Arial,sans-serif);letter-spacing:0;text-transform:none;color:#fff}
+#op-thanks .op-give{margin-top:14px;padding:0;border:0;background:none}
+#op-thanks .op-give .op-donate{margin:0;padding:0;border:0;background:none;font:400 14px/1.45 var(--body,Arial,sans-serif);color:rgba(255,255,255,.72);text-wrap:pretty}
+#op-thanks #op-donate-btn{margin:12px 0 0;width:100%;min-height:44px;padding:0 18px;font-size:17px}
