@@ -293,6 +293,16 @@
       Array.prototype.forEach.call(items, function (f) { min = Math.min(min, parseFloat(getComputedStyle(f).fontSize)); });
       Array.prototype.forEach.call(items, function (f) { f.style.fontSize = min + "px"; });
     });
+    // Info tab: every bullet (and the intro line) ends up the same size - the smallest one the hand-set lines need
+    var infoFit = document.querySelectorAll("#tab-info li.fit"), infoMin = 99;
+    Array.prototype.forEach.call(infoFit, function (f) { infoMin = Math.min(infoMin, parseFloat(getComputedStyle(f).fontSize)); });
+    if (infoMin < 99) Array.prototype.forEach.call(document.querySelectorAll("#tab-info .pts li, #tab-info .rule-intro"), function (f) { f.style.fontSize = infoMin + "px"; });
+    // Info tab: every bullet (and the intro line) ends up the same size - the smallest one any hand-set line needs
+    (function () {
+      var items = document.querySelectorAll("#tab-info li.fit"), min = 99;
+      Array.prototype.forEach.call(items, function (f) { min = Math.min(min, parseFloat(getComputedStyle(f).fontSize)); });
+      Array.prototype.forEach.call(document.querySelectorAll("#tab-info .pts li, #tab-info .rule-intro"), function (f) { f.style.fontSize = min + "px"; });
+    })();
     var els = document.querySelectorAll("#tab-info .pts li, #tab-rules .pts li");
     var i, li;
     function measure(el, avail) {

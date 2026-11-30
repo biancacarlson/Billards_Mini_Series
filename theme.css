@@ -1102,7 +1102,3 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   box-shadow:inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
 .closedcard h2::after{content:"";display:block;width:64%;max-width:220px;height:1px;margin:14px auto 12px;background:var(--sep)}
 .closedcard p{margin:0 auto;max-width:25ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
-
-/* ===== v218: Info bullets - one size everywhere, natural balanced wrapping ===== */
-#tab-info .pts li,#tab-info .rule-intro{font-size:14.5px !important;line-height:1.4;white-space:normal !important;text-wrap:balance !important;padding-right:0 !important}
-#tab-info .pts li .nb{white-space:normal}
