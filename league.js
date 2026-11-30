@@ -18,7 +18,7 @@
   /* ---------- standings ---------- */
   function standings() {
     var rows = teams.map(function (t, i) {
-      return { no: i + 1, name: nm(i + 1), w: 0, l: 0, pf: t.pf || 0, pa: t.pa || 0, beat: {} };
+      return { no: i + 1, name: nm(i + 1), w: 0, l: 0, pf: t.pf || 0, pa: t.pa || 0, diff: 0, beat: {} };
     });
     var played = 0, total = 0;
     D.weeks.forEach(function (wk) {
@@ -30,10 +30,16 @@
           rows[m.win - 1].w++;
           rows[loser - 1].l++;
           rows[m.win - 1].beat[loser] = (rows[m.win - 1].beat[loser] || 0) + 1;
+          var sc = /(\d+)\s*[-:\u2013]\s*(\d+)/.exec(m.score || "");
+          if (sc) {
+            var margin = Math.abs(Number(sc[1]) - Number(sc[2]));
+            rows[m.win - 1].diff += margin;
+            rows[loser - 1].diff -= margin;
+          }
         }
       });
     });
-    // Tie-breakers: 1) game wins, 2) head-to-head record among the tied teams (still tied: team number).
+    // Tie-breakers: 1) game wins, 2) head-to-head record among the tied teams, 3) score differential over all games (then team number).
     function h2hNet(t, grp) {
       var n = 0;
       grp.forEach(function (o) {
@@ -50,7 +56,7 @@
         var j = i;
         while (j < g.length && g[j].net === g[i].net) j++;
         var sub = g.slice(i, j);
-        if (sub.length === g.length) sub.sort(function (x, y) { return x.no - y.no; });
+        if (sub.length === g.length) sub.sort(function (x, y) { return (y.diff - x.diff) || (x.no - y.no); });
         else sub = rankTied(sub);
         res = res.concat(sub);
         i = j;
@@ -185,9 +191,8 @@
     var body;
     if (win) {
       var wn = win === aNo ? an : bn, ln = win === aNo ? bn : an;
-      body = '<div class="rline w"><b>Winner</b><span>' + wn + "</span></div>" +
-        '<div class="rline l"><b>Loser</b><span>' + ln + "</span></div>" +
-        (score ? '<div class="rline s"><b>Score</b><span>' + esc(score) + "</span></div>" : "");
+      body = '<div class="rline w"><b>Winner</b><span>' + wn + "</span>" +
+        (score ? '<em class="sc">' + esc(score) + "</em>" : "") + "</div>";
     } else {
       body = '<div class="rline n">Not played</div>';
     }
@@ -205,7 +210,7 @@
     });
     return slots.map(function (s) {
       return '<div class="slot"><h3 class="time">' + s.t + "</h3>" + s.items.map(function (m) {
-        return '<div class="mrow tap" role="button" tabindex="0" aria-expanded="false"><span class="tb">Table ' + m.table + "</span><div class=\"vs\">" +
+        return '<div class="mrow tap t' + m.table + '" role="button" tabindex="0" aria-expanded="false"><span class="sr">Table ' + m.table + "</span><div class=\"vs\">" +
           teamLine(m.a, m.win) + '<div class="vsl">vs.</div>' + teamLine(m.b, m.win) + "</div>" +
           (m.score ? '<span class="rs">' + esc(m.score) + "</span>" : "") +
           resPanel(esc(nm(m.a)), esc(nm(m.b)), m.a, m.b, m.win, m.score) + "</div>";
@@ -221,21 +226,26 @@
       return '<div class="tl ' + cls + '"><span class="tn">' + nameTxt + (win && win === t.no ? '&nbsp;<span class="ck">&#10003;</span>' : "") + "</span></div>";
     }
     function tname(t, ph) { return !t ? esc(ph) : (t.name === null ? "#" + t.seed + " Seed" : esc(t.name)); }
-    return '<div class="mrow tap" role="button" tabindex="0" aria-expanded="false"><span class="tb">Table ' + table + '</span><div class="vs"><div class="lbl">' + label + "</div>" +
+    return '<div class="mrow tap t' + table + '" role="button" tabindex="0" aria-expanded="false"><span class="sr">Table ' + table + '</span><div class="vs">' + (label ? '<div class="lbl">' + label + "</div>" : "") +
       line(x.a, x.aPh) + '<div class="vsl">vs.</div>' + line(x.b, x.bPh) + "</div>" +
       (x.res && x.res.score ? '<span class="rs">' + esc(x.res.score) + "</span>" : "") +
       resPanel(tname(x.a, x.aPh), tname(x.b, x.bPh), x.a && x.a.no, x.b && x.b.no, win, x.res && x.res.score) + "</div>";
   }
+  function withPh(x, a, b) { var o = {}; for (var k in x) o[k] = x[k]; o.aPh = a; o.bPh = b; return o; }
   function champWeek() {
     var m = B.m;
+    var sf1 = withPh(m[4], "Winner 1/8", "Winner 4/5");
+    var sf2 = withPh(m[5], "Winner 2/7", "Winner 3/6");
+    var fin = withPh(B.fin, "SF1 winner", "SF2 winner");
+    var third = withPh(B.third, "SF1 loser", "SF2 loser");
     var slots = [
-      { t: "6:00 PM", rows: [[m[0], 1, "Quarterfinal &middot; Match 1 &middot; 1 game"], [m[1], 2, "Quarterfinal &middot; Match 2 &middot; 1 game"]] },
-      { t: "6:20 PM", rows: [[m[2], 1, "Quarterfinal &middot; Match 3 &middot; 1 game"], [m[3], 2, "Quarterfinal &middot; Match 4 &middot; 1 game"]] },
-      { t: "6:40 PM", rows: [[m[4], 1, "Semifinal &middot; Match 5 &middot; Best of 3"], [m[5], 2, "Semifinal &middot; Match 6 &middot; Best of 3"]] },
-      { t: "7:40 PM", rows: [[B.fin, 1, "Championship &middot; Best of 3"], [B.third, 2, "3rd-Place Match &middot; 1 game"]] }
+      { t: "6:00 PM", rd: "Quarterfinals &middot; 1 game", rows: [[m[0], 1, ""], [m[1], 2, ""]] },
+      { t: "6:30 PM", rd: "Quarterfinals &middot; 1 game", rows: [[m[2], 1, ""], [m[3], 2, ""]] },
+      { t: "7:00 PM", rd: "Semifinals &middot; Best of 3", rows: [[sf1, 1, ""], [sf2, 2, ""]] },
+      { t: "8:30 PM", rd: "Finals", rows: [[fin, 1, "Championship &middot; Best of 3"], [third, 2, "3rd place &middot; 1 game"]] }
     ];
     return slots.map(function (s) {
-      return '<div class="slot"><h3 class="time">' + s.t + "</h3>" + s.rows.map(function (r) { return champRow(r[0], r[1], r[2]); }).join("") + "</div>";
+      return '<div class="slot"><h3 class="time">' + s.t + '<span class="rd">' + s.rd + "</span></h3>" + s.rows.map(function (r) { return champRow(r[0], r[1], r[2]); }).join("") + "</div>";
     }).join("");
   }
 

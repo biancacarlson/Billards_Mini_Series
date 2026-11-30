@@ -2,8 +2,8 @@
 :root{
   --felt:#0b3d2c;--felt-hi:#14684a;--felt-deep:#072a1e;
   --walnut:#3a2415;--walnut-hi:#6b4528;
-  --paper:#f5f5ef;--well:#f1f1e9;--rule:#c9c39f;--ink:#1a211c;
-  --chalk:#c9a24a;--chalk-dark:#8f6f22;--brass:#c9a24a;--ivory:#ecece3;
+  --paper:#f8f6f0;--well:#f8f6f0;--rule:#c9c39f;--ink:#1a211c;
+  --chalk:#c9a24a;--chalk-dark:#8f6f22;--brass:#c9a24a;--ivory:#ffffff;
   --display:"Alfa Slab One","Barlow Condensed",Georgia,serif;
   --cond:"Oswald","Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --dia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1l5 6-5 6-5-6z' fill='%23c9a24a'/%3E%3C/svg%3E");
@@ -27,7 +27,7 @@ h3{font-size:20px}
 .emblem{width:76px;height:76px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 h1{
   margin:0;font:400 clamp(32px,9.6vw,46px)/1.02 var(--display);letter-spacing:.02em;text-transform:uppercase;
-  color:var(--ivory);text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,74,.25);
+  color:var(--ivory);text-shadow:0 2px 0 #000;
 }
 .sub{display:flex;align-items:center;gap:10px;font:500 14px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
 .sub::before,.sub::after{content:"";width:34px;height:14px;background:var(--sep)}
@@ -40,11 +40,11 @@ h1{
     repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 2px,rgba(0,0,0,.18) 2px 4px) 80.2% 0/26.7% 100% no-repeat,
     linear-gradient(90deg,
       #3d86cc 0 1.2%,
-      #f4f4ed 1.2% 3.4%,
+      #f8f6f0 1.2% 3.4%,
       #ecd7a6 3.4% 49.5%,
       #c9a24a 49.5% 51%,
       #6b3d1c 51% 58%,
-      #eeeee2 58% 58.8%,
+      #f8f6f0 58% 58.8%,
       #1c1a19 58.8% 61.5%,
       #232120 61.5% 85.5%,
       #c9a24a 85.5% 87%,
@@ -52,7 +52,7 @@ h1{
       #0e0e0e 98% 100%)
 }
 .tabs{background:linear-gradient(var(--walnut-hi),var(--walnut));border:1px solid #1f1209;border-radius:6px;padding:4px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.35)}
-.tab{flex:1 1 auto;min-width:0;font:500 13px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;padding:0 3px;border-radius:4px;color:rgba(245,245,239,.85);transition:background .15s,color .15s}
+.tab{flex:1 1 auto;min-width:0;font:500 13px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;padding:0 3px;border-radius:4px;color:rgba(255,255,255,.85);transition:background .15s,color .15s}
 .tab:hover{background:rgba(255,255,255,.1);color:#fff}
 .tab.on{background:linear-gradient(var(--felt-hi),var(--felt));color:var(--ivory);box-shadow:inset 0 0 0 1px var(--brass),0 2px 0 rgba(0,0,0,.4)}
 .tab:focus-visible{outline-color:var(--brass)}
@@ -83,7 +83,7 @@ input:not([type=checkbox]):focus{background:#fff;border-bottom-color:var(--felt)
 .note{color:#5b5a45}
 .btn{border-radius:5px;font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:21px}
 .venmo{box-shadow:0 3px 0 #1a557c;margin-bottom:3px}
-.warn{background:#efeede;border-left:6px solid var(--brass);border-radius:3px;color:#3a2f12}
+.warn{background:#f8f6f0;border-left:6px solid var(--brass);border-radius:3px;color:#3a2f12}
 .go{background:linear-gradient(var(--felt-hi),var(--felt));color:var(--ivory);box-shadow:inset 0 0 0 2px var(--brass),0 4px 0 var(--felt-deep),0 8px 14px rgba(0,0,0,.35);padding:17px;font-size:25px}
 .go:active{box-shadow:inset 0 0 0 2px var(--brass),0 1px 0 var(--felt-deep)}
 .btn:focus-visible,.check input:focus-visible{outline-color:var(--brass)}
@@ -91,7 +91,7 @@ input:not([type=checkbox]):focus{background:#fff;border-bottom-color:var(--felt)
 
 /* info */
 #tab-info{counter-reset:s}
-#tab-info > .card:first-child{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass)}
+#tab-info > section.card:first-of-type{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass)}
 #tab-info .glance div{border-top:1px solid rgba(201,162,74,.55)}
 #tab-info .glance dt{color:var(--brass);font:500 15px/1.3 var(--cond);letter-spacing:.14em;text-transform:uppercase}
 #tab-info .glance dd{color:var(--ivory)}
@@ -124,7 +124,7 @@ input:not([type=checkbox]):focus{background:#fff;border-bottom-color:var(--felt)
 .chip:focus-visible{outline-color:var(--brass)}
 .wt{font-size:24px}
 .time{border-radius:4px;background:linear-gradient(var(--walnut-hi),var(--walnut));color:var(--ivory);border:1px solid var(--brass);font:500 19px/1.2 var(--cond);letter-spacing:.1em;padding:3px 14px}
-.mrow{border:1px solid var(--rule);border-left:5px solid var(--felt);border-radius:5px;background:linear-gradient(#f1f1ea,#e9e9df);padding:10px;margin:7px 0}
+.mrow{border:1px solid var(--rule);border-left:5px solid var(--felt);border-radius:5px;background:linear-gradient(#f8f6f0,#f0ede6);padding:10px;margin:7px 0}
 .mrow:first-of-type{border-top:1px solid var(--rule)}
 .tb{border-radius:4px;border:1px solid var(--brass);background:linear-gradient(var(--walnut-hi),var(--walnut));font:500 14px/1.1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
 .vsl{color:var(--chalk-dark);font:600 13px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase}
@@ -176,9 +176,11 @@ h2,h3,.tagline{text-wrap:balance}
     radial-gradient(circle,#c9a24a 0 2px,rgba(143,111,34,.9) 2.5px,transparent 3px) right bottom/10px 10px no-repeat;
 }
 .done h2::before{
-  content:"8";display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;
-  background:radial-gradient(circle at 32% 26%,#555,#111 55%);color:#fff;font:700 22px/1 var(--cond);
-  box-shadow:0 0 0 3px var(--brass),inset -4px -5px 8px rgba(0,0,0,.4),0 3px 5px rgba(0,0,0,.4)}
+  content:"";display:block;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 7.8' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px 26px no-repeat,
+    radial-gradient(circle at 32% 26%,#3fbf82,#1f8a57 60%);
+  box-shadow:0 0 0 3px var(--brass),inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
 /* ===== 11. mobile ===== */
 .alt-pay summary{min-height:44px;display:flex;align-items:center}
 .check{min-height:44px;align-items:center}
@@ -214,7 +216,7 @@ h2,h3,.tagline{text-wrap:balance}
 .mrow.tap::after{content:"";position:absolute;right:12px;bottom:7px;width:7px;height:7px;border-right:2px solid var(--chalk-dark);border-bottom:2px solid var(--chalk-dark);transform:rotate(45deg);transition:transform .15s}
 .mrow.tap.open::after{transform:rotate(225deg);bottom:5px}
 /* version badge */
-.ver{display:block;text-align:center;padding:4px 0 calc(22px + env(safe-area-inset-bottom,0px));font:500 11px/1 var(--cond);letter-spacing:.18em;color:rgba(245,245,239,.35)}
+.ver{display:block;text-align:center;padding:4px 0 calc(22px + env(safe-area-inset-bottom,0px));font:500 11px/1 var(--cond);letter-spacing:.18em;color:rgba(255,255,255,.35)}
 
 /* two-line sign (Entry Fee) */
 .tagline.big{text-align:center;margin:0 0 14px}
@@ -258,13 +260,14 @@ h3{font-size:17px}
 #tab-info .sec:nth-of-type(4) h2{--c:#cf2a1e}
 #tab-info .sec:nth-of-type(5) h2{--c:#5b2a86}
 #tab-info .sec:nth-of-type(6) h2{--c:#ee7a14}
+#tab-info .sec:nth-of-type(7) h2{--c:#13803f}
 .b1,.b9{--c:#f2c200}.b2,.b10{--c:#1f4fa3}.b3,.b11{--c:#cf2a1e}.b4,.b12{--c:#5b2a86}
 .b5{--c:#ee7a14}.b6{--c:#13803f}.b7{--c:#7a1a22}.b8{--c:#0d0d0d}
 #tab-info .sec h2::before,.num{
   width:38px;height:38px;border-radius:50%;color:#111;font:700 13px/1 var(--cond);letter-spacing:0;
   background:
     radial-gradient(circle at 31% 25%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.35) 11%,rgba(255,255,255,0) 22%),
-    radial-gradient(circle 10.5px at 50% 50%,#f6f6f1 0 9.8px,rgba(247,244,234,0) 10.5px),
+    radial-gradient(circle 10.5px at 50% 50%,#f8f6f0 0 9.8px,rgba(255,255,255,0) 10.5px),
     radial-gradient(circle at 36% 30%,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 42%,rgba(0,0,0,.5) 100%),
     var(--c,#f2c200);
   box-shadow:inset -2px -3px 5px rgba(0,0,0,.35),0 3px 4px rgba(0,0,0,.45);
@@ -274,9 +277,9 @@ h3{font-size:17px}
   font-size:11px;letter-spacing:-.02em;
   background:
     radial-gradient(circle at 31% 25%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.35) 11%,rgba(255,255,255,0) 22%),
-    radial-gradient(circle 10.5px at 50% 50%,#f6f6f1 0 9.8px,rgba(247,244,234,0) 10.5px),
+    radial-gradient(circle 10.5px at 50% 50%,#f8f6f0 0 9.8px,rgba(255,255,255,0) 10.5px),
     radial-gradient(circle at 36% 30%,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 42%,rgba(0,0,0,.4) 100%),
-    linear-gradient(#f4f4ed 0 22%,var(--c) 22% 78%,#f4f4ed 78% 100%);
+    linear-gradient(#f8f6f0 0 22%,var(--c) 22% 78%,#f8f6f0 78% 100%);
 }
 .b8,.b8.num{color:#111}
 
@@ -321,13 +324,13 @@ h3{font-size:17px}
 .rule .rule-intro{margin:8px 0 2px}
 
 /* ===== v58: schedule ===== */
-.slot{display:block;margin:0 0 14px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#f4f4ec}
+.slot{display:block;margin:0 0 14px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#f8f6f0}
 .slot + .slot{margin-top:0}
 .slot h3.time{display:block;margin:0;border:0;border-radius:0;padding:8px 14px;font:500 18px/1.2 var(--cond);letter-spacing:.14em;text-align:left}
 .slot .mrow{display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px;margin:0;padding:12px 40px 14px 14px;border:0;border-top:1px dashed var(--rule);border-radius:0;background:none;box-shadow:none}
 .slot .mrow:first-of-type,.slot .time + .mrow{border-top:0}
 .slot .mrow.tap:hover{box-shadow:none}
-.slot .mrow.open{background:#ececdf}
+.slot .mrow.open{background:#f0ede6}
 .slot .tb{justify-self:start;width:auto;padding:0;border:0;border-radius:0;background:none;color:var(--chalk-dark);font:600 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase}
 .slot .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:6px}
 .slot .vs .lbl{grid-column:1/-1;font:500 13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -355,8 +358,7 @@ h3{font-size:17px}
 .slot .tb{padding-right:28px}
 
 /* ===== v61: wider match cells on phones ===== */
-.card.sched{padding-left:10px;padding-right:10px}
-.card.sched .wt{padding-left:6px}
+/* v184: matchup card uses the same side padding as the top Schedule card, so both line up */
 .slot .mrow{padding-left:12px;padding-right:12px}
 .slot .vs .tl{font-size:15px}
 @media (max-width:375px){.slot .vs .tl{font-size:14px;letter-spacing:.01em}.slot .vs{column-gap:6px}.slot .vs .vsl{font-size:10px;padding:4px 6px}}
@@ -374,7 +376,7 @@ h3{font-size:17px}
   --gy:20px;       /* vertical gap between first-round boxes */
   --slot:calc(var(--bhgt) + var(--gy));
   --gx:36px;       /* horizontal gap between rounds (connectors live here) */
-  --line:rgba(245,245,239,.6);
+  --line:rgba(255,255,255,.6);
   background-color:var(--felt);
   background-image:radial-gradient(120% 60% at 50% 0%,var(--felt-hi) 0%,rgba(20,104,74,0) 75%);
   border-radius:8px;box-shadow:inset 0 3px 12px rgba(0,0,0,.4);
@@ -673,28 +675,28 @@ h1,h2,h3,.tagline,.tagline span,.deadline span,.deadline b,
 .podium .tile .pct{color:var(--brass)}
 
 /* ===== v100: Register By plaque on top, then the Teams / When / Where box ===== */
-#tab-info .glance-card .deadline,#tab-info .deadline{margin:0 0 14px}
+#tab-info .glance-card .deadline,#tab-info .deadline{margin:0 0 12px}
 #tab-info .glance{padding:0}
 
 /* ===== v101: Info-tab Register By bar in felt green (no brown) ===== */
 #tab-info .deadline{background:linear-gradient(#06231a,#0b3426);border:1px solid rgba(201,162,74,.75);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
 
 /* ===== v102: less empty green below the last card ===== */
-main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .ver{padding:0 0 calc(10px + env(safe-area-inset-bottom,0px))}
 
 /* ===== v103: dark felt schedule, gold Register button, trophy finish on the bracket ===== */
 /* schedule */
 #tab-schedule .card{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass)}
 #tab-schedule .card h2,#tab-schedule .card .wt{color:var(--ivory)}
-#tab-schedule .hint{color:rgba(245,245,239,.7)}
+#tab-schedule .hint{color:rgba(255,255,255,.7)}
 #tab-schedule .slot{background:rgba(0,0,0,.28);border:1px solid rgba(201,162,74,.5);box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
 #tab-schedule .slot h3.time{background:linear-gradient(#0f4a35,#0a3526);color:var(--brass);border-bottom:1px solid rgba(201,162,74,.5)}
 #tab-schedule .slot .mrow{border-top:1px dashed rgba(201,162,74,.3);color:var(--ivory)}
 #tab-schedule .slot .mrow:first-of-type,#tab-schedule .slot .time + .mrow{border-top:0}
 #tab-schedule .slot .tb{color:var(--brass)}
 #tab-schedule .slot .vs .tl{color:var(--ivory)}
-#tab-schedule .slot .vs .lbl{color:rgba(245,245,239,.7)}
+#tab-schedule .slot .vs .lbl{color:rgba(255,255,255,.7)}
 #tab-schedule .slot .vs .vsl{border-color:rgba(201,162,74,.6);color:var(--brass);background:rgba(0,0,0,.25)}
 #tab-schedule .slot .mrow.open{background:rgba(255,255,255,.07)}
 #tab-schedule .slot .mrow.tap::after{border-color:var(--brass)}
@@ -727,16 +729,16 @@ main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .brk-wrap{background-color:#06231a;box-shadow:inset 0 3px 12px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,74,.5)}
 #tab-bracket .brk-frame::before{background:linear-gradient(90deg,#06231a,rgba(6,35,26,0))}
 #tab-bracket .brk-frame::after{background:linear-gradient(270deg,#06231a,rgba(6,35,26,0))}
-#tab-bracket .brk-dot::before{background:rgba(245,245,239,.28)}
+#tab-bracket .brk-dot::before{background:rgba(255,255,255,.28)}
 #tab-bracket .brk-dot.on::before{background:var(--brass)}
-#tab-bracket .stand-note,#tab-bracket .brk-hint{color:rgba(245,245,239,.7)}
+#tab-bracket .stand-note,#tab-bracket .brk-hint{color:rgba(255,255,255,.7)}
 #tab-schedule .chip{background:rgba(0,0,0,.3);border:1px solid rgba(201,162,74,.45);border-bottom:3px solid rgba(201,162,74,.45);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
 #tab-schedule .chip b{color:var(--ivory)}
-#tab-schedule .chip span{color:rgba(245,245,239,.65)}
+#tab-schedule .chip span{color:rgba(255,255,255,.65)}
 #tab-schedule .chip.on{background:linear-gradient(#14684a,#0d4733);border-color:var(--brass);border-bottom-color:var(--brass);box-shadow:inset 0 0 0 1px rgba(201,162,74,.35),0 2px 0 rgba(0,0,0,.3)}
 #tab-schedule .chip.on b{color:var(--ivory)}
 #tab-schedule .chip.on span{color:var(--brass)}
-#tab-schedule .slot .mres,#tab-schedule .slot .mres *{color:rgba(245,245,239,.8)}
+#tab-schedule .slot .mres,#tab-schedule .slot .mres *{color:rgba(255,255,255,.8)}
 #tab-schedule .slot .mres{border-top-color:rgba(201,162,74,.4)}
 /* bracket match boxes: dark like the schedule slots */
 #tab-bracket .bm{background:rgba(0,0,0,.3);border:1px solid rgba(201,162,74,.5);box-shadow:0 2px 0 rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.4)}
@@ -745,12 +747,12 @@ main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .side{background:rgba(0,0,0,.22);color:var(--ivory);border-top:1px solid rgba(201,162,74,.22)}
 #tab-bracket .side .seed{background:#14684a;box-shadow:inset 0 0 0 1.5px rgba(201,162,74,.75);color:var(--ivory)}
 #tab-bracket .side.ph .seed{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1.5px rgba(201,162,74,.45);color:var(--brass)}
-#tab-bracket .side.ph .tn{color:rgba(245,245,239,.6)}
+#tab-bracket .side.ph .tn{color:rgba(255,255,255,.6)}
 #tab-bracket .side.win{background:rgba(143,220,171,.16);box-shadow:inset 3px 0 0 #8fdcab}
 #tab-bracket .side.win .tn{color:var(--ivory)}
 #tab-bracket .side .ck{color:#8fdcab}
-#tab-bracket .side.lose{color:rgba(245,245,239,.5)}
-#tab-bracket .side.lose .seed{background:rgba(0,0,0,.35);color:rgba(245,245,239,.6)}
+#tab-bracket .side.lose{color:rgba(255,255,255,.5)}
+#tab-bracket .side.lose .seed{background:rgba(0,0,0,.35);color:rgba(255,255,255,.6)}
 #tab-bracket .bm.fin{border-color:var(--brass)}
 #tab-bracket .bm.fin .bh{background:linear-gradient(#f3d98a,#c9a24a);color:#1b1608;border-bottom:0}
 #tab-bracket .bm.fin .side.win{background:rgba(243,217,138,.18);box-shadow:inset 3px 0 0 var(--brass)}
@@ -760,10 +762,10 @@ main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 :is(#tab-signup,#tab-info,#tab-rules) .card{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass)}
 :is(#tab-signup,#tab-info,#tab-rules) .card :is(h2,h3,.rule-head h3,label,legend,.pts li,.rule-intro,.txt,p,dd,summary){color:var(--ivory)}
 :is(#tab-signup,#tab-info,#tab-rules) .pts li{border-color:rgba(201,162,74,.3)}
-:is(#tab-signup,#tab-info,#tab-rules) .card :is(.note,.hint){color:rgba(236,236,227,.72)}
+:is(#tab-signup,#tab-info,#tab-rules) .card :is(.note,.hint){color:rgba(255,255,255,.72)}
 /* register tab details on dark */
 .deadline{background:linear-gradient(#06231a,#0b3426);border:1px solid rgba(201,162,74,.75);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
-#tab-signup .tagline .kick{color:rgba(236,236,227,.8)}
+#tab-signup .tagline .kick{color:rgba(255,255,255,.8)}
 #tab-signup .card .warn{background:rgba(201,162,74,.12);border-left:3px solid var(--brass);color:var(--ivory)}
 #tab-signup .card .warn strong{color:#f1dfa6}
 #tab-signup .card .check span,#tab-signup .card .check{color:var(--ivory)}
@@ -778,27 +780,27 @@ main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 
 /* ===== v112: much less gold in schedule results + bracket (gold kept for the championship only) ===== */
 /* schedule: result panel */
-#tab-schedule .rline.w b{background:linear-gradient(#1f8a5f,#14684a);color:#f4f4ec;box-shadow:none}
-#tab-schedule .rline.l b{background:rgba(236,236,227,.14);color:rgba(236,236,227,.7)}
+#tab-schedule .rline.w b{background:linear-gradient(#1f8a5f,#14684a);color:#fff;box-shadow:none}
+#tab-schedule .rline.l b{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
 #tab-schedule .rline.s b{background:rgba(0,0,0,.35);color:var(--ivory)}
 #tab-schedule .tl .ck{color:#9fd45c}
-#tab-schedule .slot .mrow,#tab-schedule .slot .mres{border-top-color:rgba(236,236,227,.14)}
+#tab-schedule .slot .mrow,#tab-schedule .slot .mres{border-top-color:rgba(255,255,255,.14)}
 /* bracket: standings + match boxes go neutral */
-#tab-bracket .stand{border-color:rgba(236,236,227,.2)}
-#tab-bracket .stand th{color:rgba(236,236,227,.75);border-bottom-color:rgba(236,236,227,.15)}
-#tab-bracket .stand td{border-top-color:rgba(236,236,227,.1)}
-#tab-bracket .stand tr.in td{background:rgba(236,236,227,.05)}
+#tab-bracket .stand{border-color:rgba(255,255,255,.2)}
+#tab-bracket .stand th{color:rgba(255,255,255,.75);border-bottom-color:rgba(255,255,255,.15)}
+#tab-bracket .stand td{border-top-color:rgba(255,255,255,.1)}
+#tab-bracket .stand tr.in td{background:rgba(255,255,255,.05)}
 #tab-bracket .stand tr.in td:first-child{box-shadow:inset 4px 0 0 #9fd45c}
 #tab-bracket .stand tr.in .rk{color:var(--ivory)}
-#tab-bracket .stand tr.cut span{color:rgba(236,236,227,.75);border-top-color:rgba(236,236,227,.2);border-bottom-color:rgba(236,236,227,.2)}
-#tab-bracket .brk-wrap{box-shadow:inset 0 3px 12px rgba(0,0,0,.55),0 0 0 1px rgba(236,236,227,.16)}
-#tab-bracket .rh{color:rgba(236,236,227,.85)}
-#tab-bracket .bm{border-color:rgba(236,236,227,.2)}
-#tab-bracket .bh{color:var(--ivory);border-bottom-color:rgba(236,236,227,.14)}
-#tab-bracket .side{border-top-color:rgba(236,236,227,.1)}
-#tab-bracket .side .seed{box-shadow:inset 0 0 0 1.5px rgba(236,236,227,.4);color:var(--ivory)}
-#tab-bracket .side.ph .seed{box-shadow:inset 0 0 0 1.5px rgba(236,236,227,.22);color:rgba(236,236,227,.6)}
-#tab-bracket .brk-dot.on::before{background:rgba(236,236,227,.85)}
+#tab-bracket .stand tr.cut span{color:rgba(255,255,255,.75);border-top-color:rgba(255,255,255,.2);border-bottom-color:rgba(255,255,255,.2)}
+#tab-bracket .brk-wrap{box-shadow:inset 0 3px 12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16)}
+#tab-bracket .rh{color:rgba(255,255,255,.85)}
+#tab-bracket .bm{border-color:rgba(255,255,255,.2)}
+#tab-bracket .bh{color:var(--ivory);border-bottom-color:rgba(255,255,255,.14)}
+#tab-bracket .side{border-top-color:rgba(255,255,255,.1)}
+#tab-bracket .side .seed{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:var(--ivory)}
+#tab-bracket .side.ph .seed{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:rgba(255,255,255,.6)}
+#tab-bracket .brk-dot.on::before{background:rgba(255,255,255,.85)}
 /* the championship stays the one gold moment, but softer */
 #tab-bracket .bm.fin{border-color:rgba(201,162,74,.7)}
 #tab-bracket .bm.fin .bh{background:linear-gradient(#d9bb6a,#b8913f)}
@@ -810,4 +812,293 @@ main{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
 
 /* ===== v118: gold section titles on the form, quieter version badge ===== */
 #tab-signup #signup .group > h3#g0,#tab-signup #signup .group > h3#g1,#tab-signup #signup .group > h3#g2{color:var(--brass)}
-.ver{font-size:10px;color:rgba(245,245,239,.18)}
+.ver{font-size:10px;color:rgba(255,255,255,.18)}
+
+/* ===== v128: schedule glow-up (time headers, match cards, table balls, winners) ===== */
+#tab-schedule #week-body .slot{margin:0 0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.34));box-shadow:0 6px 14px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);padding-bottom:8px}
+#tab-schedule #week-body .slot h3.time{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 8px;font:500 20px/1 var(--cond);letter-spacing:.12em;color:var(--ivory);background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.03));border-bottom:1px solid rgba(255,255,255,.12)}
+#tab-schedule #week-body .slot h3.time::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(201,162,74,.22),0 0 10px rgba(201,162,74,.55)}
+#tab-schedule #week-body .slot h3.time::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent)}
+/* each match is its own rounded card */
+#tab-schedule #week-body .slot .mrow{margin:0 8px 8px;padding:12px 12px 12px 14px;border:1px solid rgba(255,255,255,.1) !important;border-left:0 !important;border-radius:10px;background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);position:relative;overflow:hidden;transition:background .15s,transform .1s}
+#tab-schedule #week-body .slot .mrow:last-child{margin-bottom:0}
+#tab-schedule #week-body .slot .mrow:active{transform:scale(.985)}
+/* table color bar */
+#tab-schedule #week-body .slot .mrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);box-shadow:2px 0 10px -2px var(--c)}
+#tab-schedule #week-body .slot .mrow.t2::before{background:linear-gradient(#a8703f,#7a4a26)}
+#tab-schedule #week-body .slot .mrow.t1::before{background:linear-gradient(#e6c566,#b38a2e)}
+#tab-schedule #week-body .slot .mrow.open{background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.06));border-color:rgba(255,255,255,.22) !important}
+/* team name pills + vs badge */
+#tab-schedule #week-body .slot .vs{column-gap:8px;padding-left:4px}
+#tab-schedule #week-body .slot .vs .tl{padding:9px 6px;border-radius:8px;background:rgba(0,0,0,.26);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);font-size:15px;letter-spacing:.04em}
+#tab-schedule #week-body .slot .vs .vsl{display:grid;place-items:center;width:26px;height:26px;padding:0 !important;border-radius:50% !important;background:radial-gradient(circle at 35% 30%,#fff,#e9e5da 60%,#bdb8a8) !important;color:#1a211c !important;font:700 10px/1 var(--cond) !important;letter-spacing:0;text-transform:lowercase;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+#tab-schedule #week-body .slot .vs .lbl{padding-left:2px;margin-bottom:2px;color:var(--brass);font-size:12px;letter-spacing:.14em}
+/* winners / losers once results are in */
+#tab-schedule #week-body .slot .vs .tl.win{background:linear-gradient(rgba(159,212,92,.26),rgba(159,212,92,.12));box-shadow:inset 0 0 0 1px rgba(159,212,92,.55)}
+#tab-schedule #week-body .slot .vs .tl.lose{opacity:.55}
+/* chevron sits in the corner, tidy */
+#tab-schedule #week-body .slot .mrow.tap::after{top:50%;bottom:auto;right:10px;margin-top:-7px;opacity:.5}
+#tab-schedule #week-body .slot .mrow.tap.open::after{top:20px;margin-top:0;opacity:.8}
+/* result panel */
+#tab-schedule #week-body .slot .mrow .mres{margin-top:8px;padding:8px 0 0 !important;border-top:1px dashed rgba(255,255,255,.18) !important}
+/* week title + table key */
+#tab-schedule .card.sched .wt{text-align:center;margin-bottom:6px}
+#tab-schedule .tkey{padding:8px 12px;margin:0 auto 14px;width:max-content;max-width:100%;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14)}
+#tab-schedule .tkey .t2 i{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 45%),linear-gradient(#a8703f,#7a4a26)}
+/* week chips */
+#tab-schedule .chip{border-radius:10px;border-bottom-width:3px}
+#tab-schedule .chip.on{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 0 0 1px rgba(201,162,74,.35)}
+#tab-schedule #week-body .slot .mrow{padding-right:30px}
+
+/* v128b: no outline around each match card (table color bar on the left stays) */
+#tab-schedule #week-body .slot .mrow,#tab-schedule #week-body .slot .mrow.open{border:0 !important;box-shadow:0 2px 0 rgba(0,0,0,.28)}
+
+/* v128c: table bars look like the key balls (glossy gradient), no gold glow beside them */
+#tab-schedule #week-body .slot .mrow::before{box-shadow:none;width:7px}
+#tab-schedule #week-body .slot .mrow.t1::before{background:linear-gradient(90deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 50%,rgba(60,40,0,.3) 100%),linear-gradient(#d9b45a,#b38a2e)}
+#tab-schedule #week-body .slot .mrow.t2::before{background:linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 50%,rgba(0,0,0,.3) 100%),linear-gradient(#a8703f,#7a4a26)}
+#tab-schedule .tkey .t1 i{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),linear-gradient(#d9b45a,#b38a2e)}
+#tab-schedule .tkey .t2 i{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 45%),linear-gradient(#a8703f,#7a4a26)}
+
+/* v131: key swatches are bars, same look as the bars on the match cards */
+#tab-schedule .tkey i{width:7px;height:20px;border-radius:2px;box-shadow:none}
+#tab-schedule .tkey .t1 i{background:linear-gradient(90deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 50%,rgba(60,40,0,.3) 100%),linear-gradient(#d9b45a,#b38a2e)}
+#tab-schedule .tkey .t2 i{background:linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 50%,rgba(0,0,0,.3) 100%),linear-gradient(#a8703f,#7a4a26)}
+
+/* v132: no dot before each time */
+#tab-schedule #week-body .slot h3.time::before{display:none}
+
+/* v133: "vs." circle is a glossy cue ball */
+#tab-schedule #week-body .slot .vs .vsl{position:relative;width:30px;height:30px;overflow:hidden;color:#1a211c !important;
+  background:radial-gradient(circle at 34% 28%,#ffffff 0,#fbfaf6 28%,#e4e0d4 62%,#b3ae9e 100%) !important;
+  box-shadow:inset -3px -4px 6px rgba(70,60,40,.38),inset 2px 2px 3px rgba(255,255,255,.9),0 3px 5px rgba(0,0,0,.55)}
+#tab-schedule #week-body .slot .vs .vsl::after{content:"";position:absolute;left:6px;top:4px;width:9px;height:5px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 75%);transform:rotate(-30deg);pointer-events:none}
+
+/* v134: bigger cue ball; table key becomes two mini cards that mirror the match cards */
+#tab-schedule #week-body .slot .vs .vsl{width:38px;height:38px;font:700 14px/1 var(--cond) !important;letter-spacing:.01em}
+#tab-schedule #week-body .slot .vs .vsl::after{left:8px;top:5px;width:12px;height:6px}
+#tab-schedule .tkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:auto;max-width:none;margin:0 0 14px;padding:0;border:0;border-radius:0;background:none;font:500 15px/1 var(--cond);letter-spacing:.16em;color:var(--ivory)}
+#tab-schedule .tkey .k{position:relative;display:flex;justify-content:center;align-items:center;gap:0;padding:13px 10px 13px 18px;overflow:hidden;border-radius:10px;background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+#tab-schedule .tkey .k i{position:absolute;left:0;top:0;bottom:0;width:7px;height:auto;border-radius:0}
+
+/* v135: table key reads as a legend: small caption + mini match-card samples */
+#tab-schedule .tkey{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;margin:0 0 16px;padding:0;font:500 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+#tab-schedule .tkey::before{content:"Table key";flex:0 0 100%;text-align:center;font:500 11px/1 var(--cond);letter-spacing:.3em;color:rgba(255,255,255,.45)}
+#tab-schedule .tkey .k{position:static;display:inline-flex;align-items:center;gap:10px;padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none}
+#tab-schedule .tkey .k i{position:relative;flex:none;display:block;width:38px;height:22px;overflow:hidden;border-radius:6px;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.1)}
+#tab-schedule .tkey .k i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px}
+#tab-schedule .tkey .t1 i::before{background:linear-gradient(90deg,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 50%,rgba(60,40,0,.3) 100%),linear-gradient(#d9b45a,#b38a2e)}
+#tab-schedule .tkey .t2 i::before{background:linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 50%,rgba(0,0,0,.3) 100%),linear-gradient(#a8703f,#7a4a26)}
+#tab-schedule .tkey .k i::after{content:"";position:absolute;left:14px;right:6px;top:7px;bottom:7px;border-radius:3px;background:rgba(0,0,0,.3)}
+#tab-schedule .tkey .t1 i,#tab-schedule .tkey .t2 i{background-color:transparent}
+#tab-schedule .tkey::before{display:none}
+
+/* v136: quieter cue balls */
+#tab-schedule #week-body .slot .vs .vsl{width:30px;height:30px;font:600 12px/1 var(--cond) !important;color:rgba(26,33,28,.85) !important;
+  background:radial-gradient(circle at 34% 28%,#e8e4d8 0,#d2cebf 40%,#a29d8c 100%) !important;
+  box-shadow:inset -2px -3px 5px rgba(50,45,30,.35),0 2px 3px rgba(0,0,0,.4)}
+#tab-schedule #week-body .slot .vs .vsl::after{left:6px;top:4px;width:8px;height:4px;opacity:.55}
+
+/* v137: no cue balls; "vs." is plain quiet text */
+#tab-schedule #week-body .slot .vs .vsl{width:auto;height:auto;overflow:visible;border-radius:0 !important;background:none !important;box-shadow:none;color:rgba(255,255,255,.5) !important;font:500 13px/1 var(--cond) !important;letter-spacing:.12em;text-transform:uppercase}
+#tab-schedule #week-body .slot .vs .vsl::after{display:none}
+
+/* v138: no line after the time; time gets its own color (brass, not the team-name ivory) */
+#tab-schedule #week-body .slot h3.time::after{display:none}
+#tab-schedule #week-body .slot h3.time{color:var(--brass)}
+
+/* v139: times white; team names + key labels take their table's color */
+#tab-schedule #week-body .slot h3.time{color:var(--ivory)}
+#tab-schedule #week-body .slot .mrow.t1 .vs .tl{color:#e0bc62}
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl{color:#d49f68}
+#tab-schedule .tkey .t1{color:#e0bc62}
+#tab-schedule .tkey .t2{color:#d49f68}
+
+/* v140: browner Table 2 text */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl,#tab-schedule .tkey .t2{color:#c27d45}
+
+/* v142: Table 2 text is the tab-bar brown (font color only, nothing else changed) */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl,#tab-schedule .tkey .t2{color:#8b5a32}
+
+/* v143: darker Table 2 brown; bottom section text sized to match the top section (14 / 13 / 12px) */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl,#tab-schedule .tkey .t2{color:#74492a}
+#tab-schedule #week-body .slot h3.time{font:500 14px/1 var(--cond);letter-spacing:.12em;padding:9px 14px}
+#tab-schedule #week-body .slot .vs .tl{font-size:14px;letter-spacing:.04em;padding:8px 6px}
+#tab-schedule #week-body .slot .vs .vsl{font-size:12px !important}
+#tab-schedule #week-body .slot .vs .lbl{font-size:12px}
+#tab-schedule .tkey{font-size:13px}
+#tab-schedule .card.sched .wt{font-size:14px;letter-spacing:.12em}
+#tab-schedule .slot .rline,#tab-schedule .slot .mrow .mres .rline,#tab-schedule .slot .mrow .mres .rline.w span,#tab-schedule .slot .mrow .mres .rline.w em.sc{font-size:13px}
+#tab-schedule .slot .mrow .mres .rline.n,#tab-schedule .slot .mrow .mres .rline.w b{font-size:12px}
+
+/* v144: every Table 2 brown (bars, key sample, text) is the same darker brown */
+#tab-schedule #week-body .slot .mrow.t2::before,#tab-schedule .tkey .t2 i::before{background:linear-gradient(90deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 50%,rgba(0,0,0,.25) 100%),linear-gradient(#7d4f2d,#6a4125)}
+
+/* v145: championship round labels (Quarterfinal, Semifinal...) are white */
+#tab-schedule #week-body .slot .vs .lbl{color:var(--ivory)}
+
+/* v146: Rules top section uses the same colors as the Info top section (dark panel, brass edge, gold first line, ivory second line) */
+#tab-rules .rules-intro .tagline{margin:0;padding:12px 14px;background:linear-gradient(#06231a,#0b3426);border:1px solid rgba(201,162,74,.75);border-radius:4px;box-shadow:inset 0 2px 8px rgba(0,0,0,.5);color:var(--ivory)}
+#tab-rules .rules-intro .tagline::first-line{color:var(--brass)}
+#tab-rules .rules-intro .tagline{padding:10px 6px;font-size:clamp(13px,4.1vw,17px);letter-spacing:.04em;text-wrap:nowrap}
+
+/* v147: Rules top section copies the "Register By / date" look: small bold gold spaced label over a larger white line */
+#tab-rules .rules-intro .tagline{padding:10px 8px;font:500 clamp(16px,5.2vw,21px)/1.35 var(--cond);letter-spacing:.06em;text-wrap:balance}
+#tab-rules .rules-intro .tagline::first-line{color:var(--brass);font-weight:600;font-size:15px;letter-spacing:.14em}
+#tab-rules .rules-intro .tagline{font-size:clamp(14px,4.5vw,18px);text-wrap:nowrap}
+
+/* ===== v151: one type system across all 5 tabs =====
+   Oswald = titles, labels, numbers. Barlow = reading text.
+   Same size/weight/spacing for the same job on every tab. */
+#tab-signup .group > h3,
+#tab-info h2,#tab-schedule h2,#tab-bracket h2,
+#tab-rules .rule-head h3{
+  font-family:var(--cond) !important;
+  font-size:20px !important;
+  font-weight:600 !important;
+  letter-spacing:.04em !important;
+  line-height:1.1 !important;
+  text-transform:uppercase !important;
+}
+#tab-info .rule-intro,#tab-rules .rule-intro{font-weight:500 !important}
+#tab-info .glance dt{font-size:13px !important}
+
+/* v152: Table 2 team names sit on a walnut-brown pill (same brown as the tab bar) with ivory text:
+   readable, and unmistakably different from Table 1's gold-on-dark pills */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl{color:var(--ivory);background:linear-gradient(var(--walnut-hi),var(--walnut));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.4)}
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl.win{background:linear-gradient(rgba(159,212,92,.26),rgba(159,212,92,.12));box-shadow:inset 0 0 0 1px rgba(159,212,92,.55)}
+#tab-schedule .tkey .t2{color:var(--ivory)}
+
+/* v154: not-yet-decided teams (Winner M1, Winner M2...) look like every other team box,
+   in their table's colors, with a faint dashed outline instead of grey */
+#tab-schedule #week-body .slot .vs .tl.ph .tn{color:inherit;font-weight:600;font-style:normal;opacity:1}
+#tab-schedule #week-body .slot .vs .tl.ph{outline:1px dashed rgba(255,255,255,.3);outline-offset:-4px}
+
+/* v155: quieter Table 2 boxes: flat, softly brown-tinted, warm cream text (no gloss) */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl{color:#eadcc8;background:linear-gradient(rgba(125,79,45,.38),rgba(106,65,37,.30));box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl.win{background:linear-gradient(rgba(159,212,92,.26),rgba(159,212,92,.12));box-shadow:inset 0 0 0 1px rgba(159,212,92,.55)}
+#tab-schedule #week-body .slot .vs .tl.ph{outline-color:rgba(255,255,255,.22)}
+#tab-schedule .tkey .t2{color:#eadcc8}
+
+/* v156: Table 2 boxes are the same dark box as Table 1 (no brown fill); only the text color differs: ivory vs gold */
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl{color:var(--ivory);background:rgba(0,0,0,.26);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl.win{background:linear-gradient(rgba(159,212,92,.26),rgba(159,212,92,.12));box-shadow:inset 0 0 0 1px rgba(159,212,92,.55)}
+#tab-schedule .tkey .t2{color:var(--ivory)}
+
+/* v157: light text is pure white, fully opaque (no pearl / faded white).
+   Only the small "vs." connector and the version tag stay quiet. */
+.tab:not(.on),.kick,.chip span,#tab-bracket th,#tab-bracket .rh,#tab-bracket .seed,#tab-bracket .tn{color:#fff !important}
+
+/* v158: table key = two tiles built exactly like a match row (same fill, edge, side bar, text color) */
+#tab-schedule .tkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:auto;max-width:none;margin:0 0 14px;padding:0;border:0;border-radius:0;background:none;font:600 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase}
+#tab-schedule .tkey .k{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:12px 10px 12px 17px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-left:0;border-radius:10px;background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+#tab-schedule .tkey .k i{position:absolute;left:0;top:0;bottom:0;width:7px;height:auto;border-radius:0;box-shadow:none;background:none;overflow:visible}
+#tab-schedule .tkey .k i::after{display:none}
+#tab-schedule .tkey .k i::before{left:0;top:0;bottom:0;width:7px}
+#tab-schedule .tkey .t1{color:#e0bc62}
+#tab-schedule .tkey .t2{color:#fff}
+
+/* v159: no tinted glow on the white title; Bracket round notes fully opaque; hint line is gold */
+#tab-bracket small{opacity:1 !important;color:#fff !important}
+#tab-schedule .hint{color:#e0bc62 !important}
+
+
+
+/* ===== v173/v186: schedule = v185 colors (green + brass) on v184 structure (one connected panel per time slot) ===== */
+#tab-schedule #week-body .slot{margin:0 0 16px;padding:0;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid rgba(201,162,74,.45);border-bottom:3px solid rgba(201,162,74,.45);border-radius:10px;box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+#tab-schedule #week-body .slot h3.time{margin:0;padding:10px 14px;border:0;border-bottom:1px solid rgba(201,162,74,.45);border-radius:0;background:none;color:#fff;font:600 14px/1 var(--cond);letter-spacing:.14em}
+/* the two matches sit inside the panel, split by a thin brass line */
+#tab-schedule #week-body .slot .mrow,
+#tab-schedule #week-body .slot .mrow.open{margin:0;padding:12px 30px 12px 28px;border:0 !important;border-top:1px solid rgba(201,162,74,.3) !important;border-radius:0;background:none;box-shadow:none !important;overflow:visible}
+#tab-schedule #week-body .slot .time + .mrow,
+#tab-schedule #week-body .slot .time + .mrow.open{border-top:0 !important}
+/* open match = green fill */
+#tab-schedule #week-body .slot .mrow.open{background:linear-gradient(#14684a,#0d4733)}
+#tab-schedule #week-body .slot .mrow:active{transform:none}
+/* table marker: flat 4px edge bar, same idea as the top-8 marker in Standings */
+#tab-schedule #week-body .slot .mrow::before{left:9px;top:10px;bottom:10px;width:7px;border-radius:4px;box-shadow:none}
+#tab-schedule #week-body .slot .mrow.t1::before{background:var(--brass)}
+#tab-schedule #week-body .slot .mrow.t2::before{background:var(--walnut-hi)}
+/* team names: plain text like the Standings rows, no pills, no per-table text colors */
+#tab-schedule #week-body .slot .vs{padding-left:0}
+#tab-schedule #week-body .slot .vs .tl,
+#tab-schedule #week-body .slot .mrow.t1 .vs .tl,
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl{padding:4px 0;border-radius:0;background:none;box-shadow:none;outline:0;color:rgba(255,255,255,.88);font:600 15px/1.25 var(--cond);letter-spacing:.03em}
+#tab-schedule #week-body .slot .vs .tl.win,
+#tab-schedule #week-body .slot .mrow.t1 .vs .tl.win,
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl.win{background:none;box-shadow:none;color:#9fd45c;font-weight:500}
+#tab-schedule #week-body .slot .vs .tl.lose{opacity:.5}
+#tab-schedule #week-body .slot .vs .tl.ph{outline:0}
+#tab-schedule #week-body .slot .vs .tl.ph .tn{color:rgba(255,255,255,.7)}
+#tab-schedule #week-body .slot .vs .vsl{color:rgba(255,255,255,.4) !important}
+#tab-schedule #week-body .slot .vs .lbl{padding-left:0;margin-bottom:2px;color:var(--brass);font:500 12px/1.2 var(--cond);letter-spacing:.14em}
+/* table key: simple legend, same edge bars */
+#tab-schedule .tkey{display:flex;justify-content:center;gap:28px;margin:0 0 14px;font:500 13px/1 var(--cond);letter-spacing:.16em}
+#tab-schedule .tkey .k,#tab-schedule .tkey .t1,#tab-schedule .tkey .t2{position:relative;padding:3px 0 3px 17px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;color:rgba(255,255,255,.88)}
+#tab-schedule .tkey .k i{left:0;top:0;bottom:0;width:7px;height:auto}
+#tab-schedule .tkey .k i::before{width:7px;border-radius:4px}
+#tab-schedule .tkey .t1 i::before{background:var(--brass)}
+#tab-schedule .tkey .t2 i::before{background:var(--walnut-hi)}
+
+/* standings: team names a notch smaller and softer (numbers stay as they are) */
+#tab-bracket .stand td.tn{color:rgba(255,255,255,.82) !important;font-size:15px;font-weight:400;letter-spacing:.03em}
+
+/* rules: subsection inside a rule card */
+.rule .rule-sub{margin:12px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font:600 15px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.rule .rule-sub + .pts{margin-top:0}
+
+/* ===== v179: no black outline around the gold-bordered panels (all tabs) ===== */
+.card,.rules-intro,
+#tab-info > section.card:first-of-type,
+#tab-schedule .card,#tab-bracket .card,
+:is(#tab-signup,#tab-info,#tab-rules) .card{
+  border-color:transparent !important;
+  box-shadow:0 14px 26px rgba(0,0,0,.3),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass) !important;
+}
+
+/* v181: key swatches are colored directly (not via ::before) so they always match the row bars */
+#tab-schedule .tkey .k.t1 i,#tab-schedule .tkey .k.t2 i{background:var(--brass);border-radius:4px;width:7px}
+#tab-schedule .tkey .k.t2 i{background:var(--walnut-hi)}
+#tab-schedule .tkey .k.t1 i::before,#tab-schedule .tkey .k.t2 i::before{display:none}
+
+/* ===== v182: straight white text (no off-white / translucent white) in Schedule and Standings ===== */
+#tab-schedule #week-body .slot h3.time,
+#tab-schedule .tkey .k,#tab-schedule .tkey .t1,#tab-schedule .tkey .t2{color:#fff}
+#tab-schedule #week-body .slot .vs .tl:not(.win),
+#tab-schedule #week-body .slot .mrow.t1 .vs .tl:not(.win),
+#tab-schedule #week-body .slot .mrow.t2 .vs .tl:not(.win),
+#tab-schedule #week-body .slot .vs .tl.ph .tn{color:#fff}
+#tab-schedule #week-body .slot .vs .vsl{color:#fff !important}
+#tab-schedule .slot .mres,#tab-schedule .slot .mres *{color:#fff}
+#tab-bracket .stand td.tn{color:#fff !important}
+#tab-signup .card .warn strong{color:#fff}
+
+/* v186: championship week quieter — round + format live in the time header; per-match label is a small muted tag */
+#tab-schedule #week-body .slot h3.time .rd{margin-left:12px;color:rgba(255,255,255,.55);font:500 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+#tab-schedule #week-body .slot .vs .lbl{color:rgba(255,255,255,.5);font:500 11px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+
+/* v191: schedule match panels, halfway between v189 and v190 */
+#tab-schedule #week-body .slot{background:linear-gradient(#07281d,#041b13);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+
+/* v195: rules tab banner — "Standard APA Rules Apply" is the headline, clarifications line is the small brass subtitle */
+.deadline.apa b{color:var(--ivory);font-weight:500;font-size:21px;letter-spacing:.06em;margin-bottom:6px}
+.deadline.apa span{color:var(--brass);font-weight:600;font-size:15px;letter-spacing:.14em}
+
+/* v196: signup — confirmation block on the registered card, "register another team" link */
+.done .done-ref{margin:6px 0 16px;display:grid;gap:4px;text-align:center}
+.done .done-ref[hidden]{display:none}
+.done .done-ref #done-team{font:600 18px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ivory);overflow-wrap:anywhere}
+.done .done-ref #done-code{font:500 14px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.linklike{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;padding:0 10px;color:rgba(255,255,255,.65);font:500 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ===== sign-up closed banner ===== */
+.closedcard{text-align:center;padding-top:26px;padding-bottom:28px}
+.closedcard h2{margin:0;text-wrap:balance}
+.closedcard h2::before{
+  content:"";display:block;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='9.5' rx='2' fill='white'/%3E%3Cpath d='M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/24px 24px no-repeat,
+    radial-gradient(circle at 32% 26%,#b3402f,#7d2418 62%);
+  box-shadow:inset -4px -5px 8px rgba(0,0,0,.3),0 3px 5px rgba(0,0,0,.4)}
+.closedcard h2::after{content:"";display:block;width:64%;max-width:220px;height:1px;margin:14px auto 12px;background:var(--sep)}
+.closedcard p{margin:0 auto;max-width:25ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
