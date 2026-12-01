@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=264">
-  <link rel="stylesheet" href="theme.css?v=264">
+  <link rel="stylesheet" href="style.css?v=271">
+  <link rel="stylesheet" href="theme.css?v=271">
   <style>
     /* v227: schedule notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;text-align:center;background:linear-gradient(180deg,#f5dd8f 0%,#dcb243 45%,#b98a25 100%);border-bottom:1px solid #7a5614;box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);color:var(--walnut);font:500 15px/1.4 var(--body)}
@@ -82,7 +82,7 @@
   </style>
 </head>
 <body>
-  <div class="notice" role="alert"><span><b>The schedule is official!</b><i>The posted times cannot be changed.<br>Please see the Info section for sub details.</i></span></div>
+  <div class="notice" role="alert" id="notice" tabindex="0" title="Go to Info"><span><b>The schedule is official!</b><i>The posted times cannot be changed.<br>Please see the Info section for sub details.</i></span></div>
   <header class="top">
     <div class="brand">
       <svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="8-ball emblem">
@@ -178,6 +178,27 @@
         <p>Thank you to everyone that signed up!</p>
       </section>
 
+      <section id="future" class="card sec" aria-labelledby="future-h" hidden>
+        <h2 id="future-h">Stay in the Loop!</h2>
+        <p class="future-msg">Leave your information below and we&rsquo;ll reach out when registration opens for the next series.</p>
+        <button id="future-open" class="btn venmo" type="button">Count Me In</button>
+        <form id="future-form" novalidate hidden>
+          <label>Name
+            <input id="future-name" autocomplete="name" required>
+          </label>
+          <label>Phone number
+            <input id="future-phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </label>
+          <label>Comments <span class="future-opt">(optional)</span>
+            <textarea id="future-comments" rows="3"></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Leave blank <input id="future-bot" type="checkbox" tabindex="-1" autocomplete="off"></label>
+          <p id="future-error" class="error" role="alert" hidden></p>
+          <button id="future-send" class="btn go" type="submit">Submit</button>
+        </form>
+        <p id="future-thanks" class="future-thanks" role="status" hidden>Thanks! We&rsquo;ll be in touch when details for the next series become available.</p>
+      </section>
+
       <section id="done" class="card done" hidden>
         <h2>Team Registered</h2>
         <p class="done-ref" id="done-ref" hidden><span id="done-team"></span><span id="done-code"></span></p>
@@ -215,7 +236,16 @@
         </dl>
       </section>
 
-      <section class="card sec">
+      <nav class="jump" aria-label="Jump to a section">
+        <button type="button" data-jump="sec-pool">Prize Pool</button>
+        <button type="button" data-jump="sec-format">Match Format</button>
+        <button type="button" data-jump="sec-subs">Subs</button>
+        <button type="button" data-jump="sec-arrival">Arrival</button>
+        <button type="button" data-jump="sec-playoffs">Playoffs</button>
+        <button type="button" data-jump="one-player">One-Player Teams</button>
+      </nav>
+
+      <section class="card sec" id="sec-pool">
         <h2>Prize Pool</h2>
         <p class="rule-intro">Split by final&nbsp;placement.</p>
         <div class="podium">
@@ -225,7 +255,7 @@
         </div>
       </section>
 
-      <section class="card sec">
+      <section class="card sec" id="sec-format">
         <h2>Match Format</h2>
         <ul class="pts">
           <li class="fit" data-keep>Round Robin: Every team plays one<br>another at least once.</li>
@@ -236,7 +266,7 @@
         </ul>
       </section>
 
-      <section class="card sec">
+      <section class="card sec" id="sec-subs">
         <h2>Substitutions</h2>
         <ul class="pts uniform">
           <li class="fit" data-keep>Substitutes are allowed; the original team<br>is responsible for finding a sub and ensuring<br>they arrive on time.</li>
@@ -244,7 +274,7 @@
         </ul>
       </section>
 
-      <section class="card sec">
+      <section class="card sec" id="sec-arrival">
         <h2>Arrival Times</h2>
         <ul class="pts">
           <li>10 minutes late: <span class="nb">Forfeit first game.</span></li>
@@ -253,7 +283,7 @@
         </ul>
       </section>
 
-      <section class="card sec">
+      <section class="card sec" id="sec-playoffs">
         <h2>Playoffs</h2>
         <ul class="pts">
           <li class="fit" data-keep>Top 8 advance to the playoffs after Week 4.</li>
@@ -299,6 +329,22 @@
 
     <!-- SCHEDULE -->
     <div id="tab-schedule" role="tabpanel" aria-labelledby="t-schedule" hidden>
+      <section class="card sec" id="my-sched">
+        <h2>My Team Schedule</h2>
+        <label for="my-team">Pick your team
+          <select id="my-team" aria-label="Pick your team"></select>
+        </label>
+        <div id="my-out" hidden>
+          <div id="my-list" class="my-list"></div>
+          <div class="my-night">
+            <p class="my-nh">Match Night</p>
+            <ul id="my-info" class="my-info"></ul>
+          </div>
+          <button id="my-save-photo" class="btn go" type="button">Save as Photo</button>
+          <button id="my-save-file" class="btn my-file" type="button">Save to Files</button>
+          <p class="hint my-hint">Made to fit your iPhone lock screen.</p>
+        </div>
+      </section>
       <section class="card sec">
         <h2>Schedule</h2>
         <div id="week-chips" class="chips"></div>
@@ -425,10 +471,12 @@
   </main>
 
 
-  <script src="config.js?v=264"></script>
-  <script src="league-data.js?v=264"></script>
-  <script src="league.js?v=264"></script>
-  <script src="script.js?v=264"></script>
-  <script src="volunteer.js?v=264"></script>
+  <script src="config.js?v=271"></script>
+  <script src="league-data.js?v=271"></script>
+  <script src="league.js?v=271"></script>
+  <script src="script.js?v=271"></script>
+  <script src="volunteer.js?v=271"></script>
+  <script src="future.js?v=272"></script>
+  <script src="myteam.js?v=271"></script>
 </body>
 </html>

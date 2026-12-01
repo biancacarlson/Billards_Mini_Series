@@ -105,5 +105,16 @@ window.LEAGUE_DATA = {
     final: {win: null, score: ""}
   },
 
+  // MATCH-NIGHT INFO: shown on the Schedule tab and printed on the saved phone wallpaper (edit here once).
+  info: {
+    venue: "U31 Bar",
+    matchMinutes: 25,
+    late: [
+      {min: 10, text: "Forfeit first game"},
+      {min: 30, text: "Forfeit first two games"}
+    ],
+    notify: "Bianca or Emily"
+  },
+
   championship: { date: "2026-12-29", label: "Dec 29" }
 };

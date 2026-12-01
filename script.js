@@ -252,6 +252,7 @@
     $("pay-only").hidden = !payMode;
     form.hidden = payMode || signedUp || closed;
     $("closed").hidden = payMode || signedUp || !closed;
+    if ($("future")) $("future").hidden = payMode || signedUp || !closed;
     $("done").hidden = payMode || !signedUp;
     // "Register By" lines go away once the deadline has passed (for everyone, including the late link)
     Array.prototype.forEach.call(document.querySelectorAll(".deadline:not(.apa)"), function (d) { d.hidden = payMode || pastDeadline(); });
@@ -346,4 +347,21 @@
   window.addEventListener("load", polishBullets);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(polishBullets);
   polishBullets();
+})();
+
+/* v273: quick-jump chips on Info + banner opens Info */
+(function () {
+  var j = document.querySelector(".jump");
+  if (j) j.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-jump]") : null;
+    if (!b) return;
+    var t = document.getElementById(b.getAttribute("data-jump"));
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  var n = document.getElementById("notice");
+  function goInfo() { location.hash = "#info"; window.scrollTo(0, 0); }
+  if (n) {
+    n.addEventListener("click", goInfo);
+    n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goInfo(); } });
+  }
 })();
