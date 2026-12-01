@@ -134,15 +134,15 @@
     var infos = infoLines();
     var fin = finalsLine();
 
-    // layout: keep the top ~560px clear for the lock-screen clock, bottom ~250px for the controls
+    // layout: keep the top ~570px clear for the lock-screen clock, bottom ~250px for the controls
     var top = 570, bottom = H - 250;
     var footH = 44 + infos.length * 52;               // info panel
     var head = 120 + 54 + 70;                         // brand + team name + rule
-    var avail = bottom - top - head - footH - 40;
-    var need = 0;
-    weeks.forEach(function (w) { need += 84 + w.rows.length * 92 + 26; });
-    if (fin) need += 70;
-    var k = Math.min(1, avail / need);
+    var hdrH = 78, rowH = 80, gap = 24, padB = 18;
+    var avail = bottom - top - head - footH - (fin ? 80 : 0) - 24;
+    var fixed = weeks.length * hdrH, flex = 0;
+    weeks.forEach(function (w) { flex += w.rows.length * rowH + padB + gap; });
+    var k = Math.min(1, (avail - fixed) / flex);
 
     var y = top;
     // brand
@@ -154,33 +154,32 @@
     rule(c, y, 220, W - 220);
     y += 70;
 
-    // weeks
+    // one soft card per week
+    var cx = 100, cw = W - 200, ix = 138, ex = W - 138;
     weeks.forEach(function (w) {
-      txt(c, "Week " + w.n, 130, y, { font: "600 44px " + OS, color: GOLD_HI, spacing: 5, upper: true });
-      txt(c, w.dow + ", " + w.label, W - 130, y, { font: "500 40px " + OS, color: "rgba(255,255,255,.8)", align: "right", spacing: 3, upper: true });
-      y += 22 * k + 14;
-      c.fillStyle = "rgba(201,162,74,.4)"; c.fillRect(130, y, W - 260, 2);
-      y += 66 * k;
-      w.rows.forEach(function (r) {
-        txt(c, r.slot, 130, y, { font: "600 54px " + OS, color: "#fff", spacing: 1 });
-        txt(c, "vs. " + nm(r.opp), 395, y - 2, { font: "500 44px " + BA, color: "rgba(255,255,255,.92)", maxW: 455 });
-        // table pill
-        var pw = 150, ph = 54, px = W - 130 - pw, py = y - 42;
-        c.fillStyle = "rgba(0,0,0,.35)"; rrect(c, px, py, pw, ph, 27); c.fill();
-        c.lineWidth = 2.5; c.strokeStyle = GOLD; rrect(c, px, py, pw, ph, 27); c.stroke();
-        txt(c, "Table " + r.table, px + pw / 2, y - 3, { font: "500 30px " + OS, color: GOLD_HI, align: "center", spacing: 2, upper: true });
-        y += 92 * k;
+      var rh = rowH * k, ch = hdrH + w.rows.length * rh + padB * k;
+      c.fillStyle = "rgba(0,0,0,.30)"; rrect(c, cx, y, cw, ch, 30); c.fill();
+      c.lineWidth = 2; c.strokeStyle = "rgba(201,162,74,.45)"; rrect(c, cx, y, cw, ch, 30); c.stroke();
+      txt(c, "Week " + w.n, ix, y + 52, { font: "600 42px " + OS, color: GOLD_HI, spacing: 5, upper: true });
+      txt(c, w.dow + ", " + w.label, ex, y + 52, { font: "500 38px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
+      c.fillStyle = "rgba(201,162,74,.45)"; c.fillRect(ix, y + hdrH - 8, ex - ix, 2);
+      w.rows.forEach(function (r, i) {
+        var rt = y + hdrH + i * rh, base = rt + rh / 2 + 18;
+        if (i > 0) { c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(ix, rt, ex - ix, 1.5); }
+        txt(c, r.slot, ix, base, { font: "600 52px " + OS, color: "#fff", spacing: 1 });
+        txt(c, "vs. " + nm(r.opp), 410, base - 2, { font: "500 44px " + BA, color: "rgba(255,255,255,.92)", maxW: 450 });
+        txt(c, "Table " + r.table, ex, base - 4, { font: "500 32px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
       });
-      y += 26 * k;
+      y += ch + gap * k;
     });
-    if (fin) {
-      diamond(c, 130, y - 10, 8, GOLD);
-      txt(c, fin, 160, y, { font: "500 36px " + OS, color: "rgba(255,255,255,.75)", spacing: 3, upper: true, maxW: W - 300 });
-      y += 70;
-    }
 
-    // match-night panel, anchored near the bottom
-    var py2 = bottom - footH, px2 = 110, pw2 = W - 220;
+    // info panel, anchored near the bottom
+    var py2 = bottom - footH, px2 = 100, pw2 = W - 200;
+    if (fin) {
+      var fy = py2 - 38;
+      txt(c, fin, W / 2, fy, { font: "500 36px " + OS, color: "rgba(255,255,255,.8)", align: "center", spacing: 4, upper: true });
+      diamond(c, W / 2 - 290, fy - 13, 8, GOLD); diamond(c, W / 2 + 290, fy - 13, 8, GOLD);
+    }
     c.fillStyle = "rgba(0,0,0,.34)"; rrect(c, px2, py2, pw2, footH, 36); c.fill();
     c.lineWidth = 2.5; c.strokeStyle = "rgba(201,162,74,.65)"; rrect(c, px2, py2, pw2, footH, 36); c.stroke();
     var iy = py2 + 66;
@@ -212,9 +211,9 @@
 
   var savedTimer;
   function savedMsg() {
-    var m = $("my-saved"); if (!m) return;
-    m.hidden = false; clearTimeout(savedTimer);
-    savedTimer = setTimeout(function () { m.hidden = true; }, 4000);
+    var m = $("my-saved"), ask = $("my-save-ask"); if (!m || !ask) return;
+    ask.hidden = true; m.hidden = false; clearTimeout(savedTimer);
+    savedTimer = setTimeout(function () { m.hidden = true; ask.hidden = false; }, 3000);
   }
 
   $("my-save-photo").addEventListener("click", function () {

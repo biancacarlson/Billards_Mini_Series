@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=271">
-  <link rel="stylesheet" href="theme.css?v=282">
+  <link rel="stylesheet" href="theme.css?v=285">
   <style>
     /* v227: schedule notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;text-align:center;background:linear-gradient(180deg,#f5dd8f 0%,#dcb243 45%,#b98a25 100%);border-bottom:1px solid #7a5614;box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);color:var(--walnut);font:500 15px/1.4 var(--body)}
@@ -328,10 +328,14 @@
           <div class="my-night">
             <ul id="my-info" class="my-info"></ul>
           </div>
-          <p class="my-saveas">Save as</p>
-          <button id="my-save-photo" class="btn go" type="button">Wallpaper Photo</button>
-          <p id="my-saved" class="my-saved" role="status" hidden>Saved! &#9989;</p>
-        </div>
+          <div id="my-savebox">
+            <div id="my-save-ask">
+              <p class="my-saveas">Save as</p>
+              <button id="my-save-photo" class="btn go" type="button">Wallpaper Photo</button>
+            </div>
+            <p id="my-saved" class="my-saved" role="status" hidden>Saved! <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          </div>
+          </div>
       </section>
       <section class="card sec">
         <h2>Schedule</h2>
@@ -462,9 +466,9 @@
   <script src="config.js?v=271"></script>
   <script src="league-data.js?v=271"></script>
   <script src="league.js?v=271"></script>
-  <script src="script.js?v=271"></script>
+  <script src="script.js?v=284"></script>
   <script src="volunteer.js?v=271"></script>
   <script src="future.js?v=281"></script>
-  <script src="myteam.js?v=282"></script>
+  <script src="myteam.js?v=285"></script>
 </body>
 </html>

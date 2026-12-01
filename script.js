@@ -272,6 +272,7 @@
   // Info + Rules: if a bullet's last line is only a couple of words, nudge the right edge in a little so the
   // words spread evenly (same number of lines, no stranded words, only a small gap on the right)
   function polishBullets() {
+    var keepY = window.pageYOffset;
     var info = $("tab-info"), rules = $("tab-rules");
     var hi = info.hidden, hr = rules.hidden;
     info.hidden = false; rules.hidden = false;
@@ -339,10 +340,12 @@
       if (!found) li.style.paddingRight = "";
     }
     info.hidden = hi; rules.hidden = hr;
+    if (window.pageYOffset !== keepY) window.scrollTo(0, keepY);
   }
-  var polishTimer;
+  var polishTimer, polishW = window.innerWidth;
   function polishSoon() { clearTimeout(polishTimer); polishTimer = setTimeout(polishBullets, 80); }
-  window.addEventListener("resize", polishSoon);
+  // only when the width really changes (the phone's address bar sliding in/out while scrolling also fires "resize")
+  window.addEventListener("resize", function () { if (window.innerWidth !== polishW) { polishW = window.innerWidth; polishSoon(); } });
   window.addEventListener("orientationchange", polishSoon);
   window.addEventListener("load", polishBullets);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(polishBullets);

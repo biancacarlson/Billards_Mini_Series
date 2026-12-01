@@ -1266,3 +1266,13 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #my-sched #my-save-photo{margin-top:8px}
 .my-saved{margin:12px 0 0;text-align:center;font-size:18px;font-weight:700;color:var(--ivory)}
 .my-saved[hidden]{display:none}
+
+/* v283: table number is plain text on the team schedule, not a button-looking pill */
+.my-row em{background:none;border:0;border-radius:0;padding:0;font-size:15px;letter-spacing:.08em;color:#f0d27a;text-align:right}
+
+/* v284: no scroll-anchoring jumps on the Schedule tab */
+body,#tab-schedule{overflow-anchor:none}
+#my-save-ask[hidden]{display:none}
+#my-savebox{min-height:98px}
+.my-saved{display:flex;align-items:center;justify-content:center;gap:8px;min-height:98px;margin:0;font:600 24px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#f0d27a}
+.my-saved svg{flex:none}
