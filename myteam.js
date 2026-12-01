@@ -152,8 +152,6 @@
     wg.addColorStop(0, "#07090b"); wg.addColorStop(.12, "#1d2227"); wg.addColorStop(.5, "#14181c"); wg.addColorStop(.88, "#1d2227"); wg.addColorStop(1, "#07090b");
     frame(RAIL, 220, 44, wg);                                              // rail
     frame(RAIL + 14, 4, 30, "rgba(255,255,255,.10)");                      // rail inner bevel
-    c.lineWidth = 3; c.strokeStyle = "rgba(205,215,225,.55)";              // thin outer rim
-    rrect(c, 9, 9, W - 18, H - 18, 66); c.stroke();
     frame(RAIL + 6, 12, 40, "rgba(0,0,0,.55)");                            // shadow where rail meets cushion
     frame(RAIL + CUSH, CUSH - 6, 40, "rgba(80,210,140,.20)");              // lighter cushion band
     frame(RAIL + CUSH, 4, 40, "rgba(0,0,0,.45)");                          // cushion / cloth edge
