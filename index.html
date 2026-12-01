@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=259">
-  <link rel="stylesheet" href="theme.css?v=259">
+  <link rel="stylesheet" href="style.css?v=261">
+  <link rel="stylesheet" href="theme.css?v=261">
   <style>
     /* v227: schedule notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;text-align:center;background:linear-gradient(var(--walnut-hi),var(--walnut));border-bottom:1px solid var(--brass);box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);color:var(--ivory);font:500 13px/1.45 var(--cond);letter-spacing:.08em;text-transform:uppercase}
@@ -20,19 +20,21 @@
     .notice b::before,.notice b::after{content:"";display:inline-block;width:8px;height:8px;margin:0 7px;vertical-align:1px;background:var(--dia) center/contain no-repeat}
     .notice i{display:block;font-style:normal;color:rgba(255,255,255,.78);font-size:12px;letter-spacing:.08em;text-wrap:balance}
     /* v232: One-Player Teams sign-up */
-    .op-p{margin:0 0 10px;font-size:17px;line-height:1.45}
-    .op-h{margin:16px 0 4px;font:700 20px/1.1 var(--head,Arial,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+    .op-p{margin:0 0 10px;font-size:16px;line-height:1.45}
+    .op-h{margin:16px 0 4px;font:700 16px/1.1 var(--head,Arial,sans-serif);letter-spacing:.12em;text-transform:uppercase}
+    #tab-info #one-player h3.op-h{color:var(--brass)}
     .op-list{list-style:none;margin:0;padding:0}
-    .op-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule,#cfcfbf)}
+    .op-list li{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule,#cfcfbf)}
     .op-list li:first-child{border-top:0}
     .op-list .wk{font-weight:700}
     .op-list .wk small{display:block;font-weight:400;font-size:13px;color:rgba(255,255,255,.72)}
     .op-list .nm{font-weight:600}
     .op-list .lock{color:rgba(255,255,255,.72);font-weight:600}
-    .op-list button.su{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--chalk,#f4c542);color:var(--ink,#17221d);box-shadow:0 2px 0 var(--chalk-dark,#b88c12);font:700 18px/1 var(--head,Arial,sans-serif);cursor:pointer}
+    .op-list button.su{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--chalk,#f4c542);color:var(--ink,#17221d);box-shadow:0 2px 0 var(--chalk-dark,#b88c12);font:700 16px/1 var(--head,Arial,sans-serif);cursor:pointer}
     .op-list button.su.on{background:transparent;color:var(--chalk,#f4c542);box-shadow:inset 0 0 0 2px var(--chalk,#f4c542)}
     .op-form{margin-top:14px;padding-top:14px;border-top:2px dashed var(--rule,#cfcfbf)}
-    .op-pick{margin:0 0 12px;font-weight:700}
+    .op-pick{margin:0 0 12px;font-size:16px;font-weight:700}
+    #one-player .op-donate{font-size:16px}
     .op-form select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 10px;border:0;border-bottom:2px solid var(--rule,#cfcfbf);border-radius:6px 6px 0 0;background:var(--well,#f8f6f0);color:var(--ink,#17221d);font:400 17px/1 var(--body,Arial,sans-serif)}
     .op-form select.bad{border-bottom-color:var(--error,#b3261e)}
     .op-rule{margin:0;font-size:14px;color:rgba(255,255,255,.72)}
@@ -40,8 +42,8 @@
     .op-thanks{margin-top:18px;padding:16px 16px 18px;background:rgba(0,0,0,.26);border:1px solid rgba(201,162,74,.55);border-radius:8px;box-shadow:inset 0 0 14px rgba(0,0,0,.3)}
     .op-msg{display:flex;gap:12px;align-items:flex-start}
     .op-ck{flex:none;width:30px;height:30px;margin-top:2px;border-radius:50%;border:2px solid #c9a24a;color:#c9a24a;font:700 17px/26px Arial,sans-serif;text-align:center}
-    .op-done{margin:0;font-size:17px;line-height:1.4;font-weight:400}
-    .op-done strong{display:block;margin-bottom:2px;font:600 24px/1.15 var(--head,Arial,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:#c9a24a}
+    .op-done{margin:0;font-size:16px;line-height:1.4;font-weight:400}
+    .op-done strong{display:block;margin-bottom:2px;font:600 18px/1.15 var(--head,Arial,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:#c9a24a}
     .op-donate{margin:14px 0 0;padding-top:14px;border-top:1px dashed rgba(201,162,74,.45);font-size:16px;line-height:1.45}
     .op-thanks .btn{margin-top:16px}
     .op-kick{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px dashed rgba(201,162,74,.45);font:600 17px/1.15 var(--cond,Arial,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#c9a24a;text-align:center;text-wrap:balance}
@@ -426,10 +428,10 @@
   </main>
 
 
-  <script src="config.js?v=259"></script>
-  <script src="league-data.js?v=259"></script>
-  <script src="league.js?v=259"></script>
-  <script src="script.js?v=259"></script>
-  <script src="volunteer.js?v=259"></script>
+  <script src="config.js?v=261"></script>
+  <script src="league-data.js?v=261"></script>
+  <script src="league.js?v=261"></script>
+  <script src="script.js?v=261"></script>
+  <script src="volunteer.js?v=261"></script>
 </body>
 </html>
