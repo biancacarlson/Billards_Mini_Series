@@ -39,7 +39,7 @@
   }
   function finalsLine() {
     var c = D.championship;
-    return c ? c.label + " \u00b7 Playoffs, if you advance" : "";
+    return c ? c.label + " \u00b7 Playoffs" : "";
   }
 
   /* ---------- on-screen list ---------- */
@@ -223,9 +223,5 @@
         download(blob);
       }
     });
-  });
-  $("my-save-file").addEventListener("click", function () {
-    if (!current) return;
-    makeBlob(function (blob) { if (blob) download(blob); });
   });
 })();

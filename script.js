@@ -351,13 +351,6 @@
 
 /* v273: quick-jump chips on Info + banner opens Info */
 (function () {
-  var j = document.querySelector(".jump");
-  if (j) j.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("button[data-jump]") : null;
-    if (!b) return;
-    var t = document.getElementById(b.getAttribute("data-jump"));
-    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
   var n = document.getElementById("notice");
   function goInfo() { location.hash = "#info"; window.scrollTo(0, 0); }
   if (n) {
