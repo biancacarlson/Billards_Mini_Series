@@ -3,17 +3,11 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var L = window.LEAGUE || {};
-  var openBtn = $("future-open"), form = $("future-form");
-  if (!openBtn || !form) return;
+  var form = $("future-form");
+  if (!form) return;
   var sending = false;
 
   function showErr(m) { var e = $("future-error"); e.textContent = m || ""; e.hidden = !m; }
-
-  openBtn.addEventListener("click", function () {
-    openBtn.hidden = true;
-    form.hidden = false;
-    try { $("future-name").focus(); } catch (e) {}
-  });
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
