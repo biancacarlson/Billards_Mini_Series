@@ -131,50 +131,49 @@
     c.lineWidth = 1.5; c.strokeStyle = "rgba(201,162,74,.35)"; rrect(c, 62, 62, W - 124, H - 124, 48); c.stroke();
 
     var weeks = mine(no);
-    var infos = infoLines();
-    if (D.championship) infos.unshift(["Playoffs", D.championship.label]);
 
-    // layout: clock + widgets cover the top ~940px; flashlight/camera buttons the bottom ~340px.
-    // iPhone zooms wallpapers ~13% around the middle, so the block sits a bit higher and stays in the middle 870px.
-    var top = 960, bottom = 2070;
-    var footH = 28 + infos.length * 40;               // info panel
-    var head = 110;                                   // team name + rule
-    var hdrH = 52, rowH = 58, gap = 22;
-    var avail = bottom - top - head - footH - 16;
+    // safe zone: clock + widgets cover the top ~1000px, flashlight/camera the bottom ~450px.
+    // iPhone also zooms wallpapers ~13% around the middle, so everything stays in the middle 870px.
+    var top = 1010, bottom = 2060;
+    var lines = [];
+    if (I.venue) lines.push({ t: I.venue + (I.matchMinutes ? "  \u00b7  " + I.matchMinutes + " min matches" : ""), c: GOLD_HI });
+    (I.late || []).forEach(function (l) { lines.push({ t: l.min + " min late = " + l.text, c: "#fff" }); });
+    if (D.championship) lines.push({ t: "Playoffs  \u00b7  " + D.championship.label, c: "rgba(255,255,255,.8)" });
+    var lineH = 38, footH = 20 + lines.length * lineH;
+    var head = 100, hdrH = 48, rowH = 52, gap = 22;
+    var avail = bottom - top - head - footH - 10;
     var fixed = weeks.length * hdrH, flex = 0;
     weeks.forEach(function (w) { flex += w.rows.length * rowH + gap; });
     var k = Math.min(1, (avail - fixed) / flex);
 
-    var y = top + 50;
-    txt(c, nm(no), W / 2, y, { font: "600 72px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
-    y += 30;
+    var y = top + 44;
+    txt(c, nm(no), W / 2, y, { font: "600 60px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
+    y += 24;
     rule(c, y, 220, W - 220);
-    y += 30;
+    y += 22;
 
     var ix = 150, ex = W - 150;
     weeks.forEach(function (w) {
       var rh = rowH * k;
-      txt(c, "Week " + w.n, ix, y + 34, { font: "600 34px " + OS, color: GOLD_HI, spacing: 5, upper: true });
-      txt(c, w.dow + ", " + w.label, ex, y + 34, { font: "500 30px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
+      txt(c, "Week " + w.n, ix, y + 28, { font: "600 30px " + OS, color: GOLD_HI, spacing: 5, upper: true });
+      txt(c, w.dow + ", " + w.label, ex, y + 28, { font: "500 27px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
       c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, y + hdrH - 8, ex - ix, 2);
       w.rows.forEach(function (r, i) {
-        var base = y + hdrH + i * rh + rh / 2 + 13;
-        txt(c, r.slot, ix, base, { font: "600 42px " + OS, color: "#fff", spacing: 1 });
-        txt(c, "vs. " + nm(r.opp), 375, base - 1, { font: "500 36px " + BA, color: "rgba(255,255,255,.92)", maxW: 480 });
-        txt(c, "Table " + r.table, ex, base - 3, { font: "500 25px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
+        var base = y + hdrH + i * rh + rh / 2 + 11;
+        txt(c, r.slot, ix, base, { font: "600 36px " + OS, color: "#fff", spacing: 1 });
+        txt(c, "vs. " + nm(r.opp), 345, base - 1, { font: "500 31px " + BA, color: "rgba(255,255,255,.92)", maxW: 470 });
+        txt(c, "Table " + r.table, ex, base - 2, { font: "500 22px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
       });
       y += hdrH + w.rows.length * rh + gap * k;
     });
 
-    // info panel, anchored at the bottom of the safe area
-    var py2 = bottom - footH, px2 = 150, pw2 = W - 300;
-    c.fillStyle = "rgba(0,0,0,.34)"; rrect(c, px2, py2, pw2, footH, 28); c.fill();
-    c.lineWidth = 2.5; c.strokeStyle = "rgba(201,162,74,.65)"; rrect(c, px2, py2, pw2, footH, 28); c.stroke();
-    var iy = py2 + 48;
-    infos.forEach(function (l) {
-      txt(c, l[0], px2 + 34, iy, { font: "500 26px " + OS, color: GOLD_HI, spacing: 3, upper: true });
-      txt(c, l[1], px2 + pw2 - 34, iy, { font: "500 28px " + BA, color: "#fff", align: "right", maxW: pw2 - 340 });
-      iy += 40;
+    // info lines, anchored at the bottom of the safe zone
+    var py2 = bottom - footH;
+    rule(c, py2, 220, W - 220);
+    var iy = py2 + 20 + 28;
+    lines.forEach(function (l) {
+      txt(c, l.t, W / 2, iy, { font: "500 27px " + OS, color: l.c, align: "center", spacing: 3, upper: true, maxW: 860 });
+      iy += lineH;
     });
     return cv;
   }
