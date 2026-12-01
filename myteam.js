@@ -256,11 +256,25 @@
       y += hdrH + w.rows.length * rh + gap * k;
     });
 
-    // a cue laid on the table with three balls, true to scale: a 58in cue is ~26 ball diameters (2.25in),
-    // so a ~900px cue pairs with ~35px balls. Everything sits in the free space at the bottom.
-    var CUE_L = 900, BR = Math.round(CUE_L / (58 / 2.25) / 2);
-    c.save(); c.translate(150, 2338); c.rotate(Math.atan2(-185, 880)); cue(0, 0, CUE_L); c.restore();
-    ball(400, 2192, BR, "#f4f1e6", 0); ball(720, 2142, BR, "#141414", 8); ball(772, 2168, BR, "#c9302c", 3);
+    // A cue laid on the table. Balls are ~7% of the table width (like the reference photo); a real cue is ~26 ball
+    // diameters, far longer than the table is wide, so it rests on the right rail and runs off the screen edge.
+    // Thickness follows real proportions: tip ~1/4 of a ball, tapering to ~1/2 of a ball further along.
+    function longCue(L) {
+      var t0 = 14, t1 = 27;
+      function th(x) { return t0 + (t1 - t0) * x / L; }
+      c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 14; c.shadowOffsetY = 8; c.fillStyle = "#000";
+      c.beginPath(); c.moveTo(0, -t0 / 2); c.lineTo(L, -th(L) / 2); c.lineTo(L, th(L) / 2); c.lineTo(0, t0 / 2); c.closePath(); c.fill(); c.restore();
+      var g = c.createLinearGradient(0, 0, L, 0), j = 825 / L;                 // 825px = the joint, about mid-cue
+      g.addColorStop(0, "#f4eedc"); g.addColorStop(28 / L, "#f4eedc"); g.addColorStop(30 / L, "#e8cd96");
+      g.addColorStop(j - .004, "#d9b57a"); g.addColorStop(j, "#c9a24a"); g.addColorStop(j + 14 / L, "#c9a24a");
+      g.addColorStop(j + 16 / L, "#4a2c19"); g.addColorStop(1, "#2a170b");
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, -t0 / 2); c.lineTo(L, -th(L) / 2); c.lineTo(L, th(L) / 2); c.lineTo(0, t0 / 2); c.closePath(); c.fill();
+      c.fillStyle = "rgba(255,255,255,.28)"; c.beginPath(); c.moveTo(0, -t0 / 2 + 2); c.lineTo(L, -th(L) / 2 + 3); c.lineTo(L, -th(L) / 2 + 5); c.lineTo(0, -t0 / 2 + 4); c.fill();
+      c.fillStyle = "#2f74c0"; rrect(c, -9, -t0 / 2, 9, t0, 3); c.fill();      // chalked tip
+    }
+    var BR = 32;
+    c.save(); c.translate(190, 2348); c.rotate(Math.atan2(-185, 1000)); longCue(1100); c.restore();
+    ball(430, 2200, BR, "#f4f1e6", 0); ball(700, 2134, BR, "#141414", 8); ball(776, 2168, BR, "#c9302c", 3);
 
     // info lines, anchored at the bottom of the safe zone
     var py2 = bottom - footH;
