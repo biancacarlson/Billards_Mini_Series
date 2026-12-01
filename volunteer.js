@@ -140,7 +140,9 @@
         var st = document.createElement("strong");
         st.textContent = "Thank you, " + name + "!";
         d.appendChild(st);
-        d.appendChild(document.createTextNode("You\u2019re signed up as player two for " + weekTxt + ". This list will update shortly."));
+        d.appendChild(document.createTextNode("You\u2019re signed up as player two for " + weekTxt + "."));
+        d.appendChild(document.createElement("br"));
+        d.appendChild(document.createTextNode("This list will update shortly."));
         $("op-thanks").hidden = false;
         try { $("op-thanks").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       })

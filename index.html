@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=261">
-  <link rel="stylesheet" href="theme.css?v=261">
+  <link rel="stylesheet" href="style.css?v=264">
+  <link rel="stylesheet" href="theme.css?v=264">
   <style>
     /* v227: schedule notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;text-align:center;background:linear-gradient(var(--walnut-hi),var(--walnut));border-bottom:1px solid var(--brass);box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);color:var(--ivory);font:500 13px/1.45 var(--cond);letter-spacing:.08em;text-transform:uppercase}
@@ -35,6 +35,7 @@
     .op-form{margin-top:14px;padding-top:14px;border-top:2px dashed var(--rule,#cfcfbf)}
     .op-pick{margin:0 0 12px;font-size:16px;font-weight:700}
     #one-player .op-donate{font-size:16px}
+    #op-thanks .op-done{font-size:clamp(11px,3.25vw,15px);white-space:nowrap;text-wrap:nowrap}
     .op-form select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 10px;border:0;border-bottom:2px solid var(--rule,#cfcfbf);border-radius:6px 6px 0 0;background:var(--well,#f8f6f0);color:var(--ink,#17221d);font:400 17px/1 var(--body,Arial,sans-serif)}
     .op-form select.bad{border-bottom-color:var(--error,#b3261e)}
     .op-rule{margin:0;font-size:14px;color:rgba(255,255,255,.72)}
@@ -42,7 +43,7 @@
     .op-thanks{margin-top:18px;padding:16px 16px 18px;background:rgba(0,0,0,.26);border:1px solid rgba(201,162,74,.55);border-radius:8px;box-shadow:inset 0 0 14px rgba(0,0,0,.3)}
     .op-msg{display:flex;gap:12px;align-items:flex-start}
     .op-ck{flex:none;width:30px;height:30px;margin-top:2px;border-radius:50%;border:2px solid #c9a24a;color:#c9a24a;font:700 17px/26px Arial,sans-serif;text-align:center}
-    .op-done{margin:0;font-size:16px;line-height:1.4;font-weight:400}
+    .op-done{margin:0;font-size:clamp(12px,3.35vw,16px);white-space:nowrap;line-height:1.4;font-weight:400}
     .op-done strong{display:block;margin-bottom:2px;font:600 18px/1.15 var(--head,Arial,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:#c9a24a}
     .op-donate{margin:14px 0 0;padding-top:14px;border-top:1px dashed rgba(201,162,74,.45);font-size:16px;line-height:1.45}
     .op-thanks .btn{margin-top:16px}
@@ -269,7 +270,7 @@
       <section class="card sec" id="one-player">
         <h2>One-Player Teams</h2>
         <p class="op-p">Soft Touch competes with one permanent player and a rotating volunteer partner each week.</p>
-        <p class="op-p">League members can volunteer to partner with Soft Touch for any of the five weeks at no additional cost.</p>
+        <p class="op-p">League members can volunteer to partner with One-Player Teams for any of the 5 weeks at no additional cost.</p>
         <h3 class="op-h">Volunteer Sign-Up</h3>
         <ul class="op-list" id="op-list"></ul>
         <form id="op-form" class="op-form" hidden novalidate>
@@ -292,9 +293,9 @@
             <p id="op-done" class="op-done"></p>
           </div>
           <div class="op-give">
-            <p class="op-kick"><i aria-hidden="true"></i>Your seat is on the house</p>
-            <p class="op-donate">Thanks for stepping up to the table! Partnering with Soft Touch costs you nothing extra. But if you&rsquo;re feeling generous, a contribution to the prize pool would be hugely appreciated, and it makes the winners&rsquo; payout (and their bragging rights) that much sweeter.</p>
-          <a id="op-donate-btn" class="btn go" href="#" target="_blank" rel="noopener">Add to the Prize Pool</a></div>
+            <p class="op-kick">Your spot is on the house</p>
+            <p class="op-donate">Thanks for stepping up to the table! If you&rsquo;re feeling generous, a contribution to the prize pot would be greatly appreciated. It makes the winners&rsquo; payout (and your bragging rights) that much sweeter.</p>
+          <a id="op-donate-btn" class="btn venmo" href="#" target="_blank" rel="noopener">Contribute</a></div>
         </div>
       </section>
 
@@ -428,10 +429,10 @@
   </main>
 
 
-  <script src="config.js?v=261"></script>
-  <script src="league-data.js?v=261"></script>
-  <script src="league.js?v=261"></script>
-  <script src="script.js?v=261"></script>
-  <script src="volunteer.js?v=261"></script>
+  <script src="config.js?v=264"></script>
+  <script src="league-data.js?v=264"></script>
+  <script src="league.js?v=264"></script>
+  <script src="script.js?v=264"></script>
+  <script src="volunteer.js?v=264"></script>
 </body>
 </html>
