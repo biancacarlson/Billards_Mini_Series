@@ -132,56 +132,49 @@
 
     var weeks = mine(no);
     var infos = infoLines();
-    var fin = finalsLine();
+    if (D.championship) infos.unshift(["Playoffs", D.championship.label]);
 
-    // layout: lock screen clock + widgets cover the top ~950px, flashlight/camera the bottom ~250px
-    var top = 960, bottom = H - 250;
-    var footH = 34 + infos.length * 46;               // info panel
-    var head = 190;                                   // brand + team name + rule
-    var hdrH = 60, rowH = 64, gap = 26;
-    var avail = bottom - top - head - footH - (fin ? 70 : 0) - 20;
+    // layout: clock + widgets cover the top ~940px; flashlight/camera buttons the bottom ~340px.
+    // iPhone zooms wallpapers ~13% around the middle, so the block sits a bit higher and stays in the middle 870px.
+    var top = 960, bottom = 2070;
+    var footH = 28 + infos.length * 40;               // info panel
+    var head = 110;                                   // team name + rule
+    var hdrH = 52, rowH = 58, gap = 22;
+    var avail = bottom - top - head - footH - 16;
     var fixed = weeks.length * hdrH, flex = 0;
     weeks.forEach(function (w) { flex += w.rows.length * rowH + gap; });
     var k = Math.min(1, (avail - fixed) / flex);
 
-    var y = top;
-    diamond(c, W / 2 - 300, y - 10, 8, GOLD); diamond(c, W / 2 + 300, y - 10, 8, GOLD);
-    txt(c, "Billiards Mini Series", W / 2, y, { font: "500 32px " + OS, color: GOLD, align: "center", spacing: 8, upper: true, maxW: 520 });
-    y += 88;
-    txt(c, nm(no), W / 2, y, { font: "600 84px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: W - 300 });
-    y += 40;
-    rule(c, y, 200, W - 200);
-    y += 46;
+    var y = top + 50;
+    txt(c, nm(no), W / 2, y, { font: "600 72px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
+    y += 30;
+    rule(c, y, 220, W - 220);
+    y += 30;
 
-    var ix = 130, ex = W - 130;
+    var ix = 150, ex = W - 150;
     weeks.forEach(function (w) {
       var rh = rowH * k;
-      txt(c, "Week " + w.n, ix, y + 38, { font: "600 38px " + OS, color: GOLD_HI, spacing: 5, upper: true });
-      txt(c, w.dow + ", " + w.label, ex, y + 38, { font: "500 34px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
-      c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, y + hdrH - 10, ex - ix, 2);
+      txt(c, "Week " + w.n, ix, y + 34, { font: "600 34px " + OS, color: GOLD_HI, spacing: 5, upper: true });
+      txt(c, w.dow + ", " + w.label, ex, y + 34, { font: "500 30px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
+      c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, y + hdrH - 8, ex - ix, 2);
       w.rows.forEach(function (r, i) {
-        var base = y + hdrH + i * rh + rh / 2 + 15;
-        txt(c, r.slot, ix, base, { font: "600 46px " + OS, color: "#fff", spacing: 1 });
-        txt(c, "vs. " + nm(r.opp), 370, base - 1, { font: "500 40px " + BA, color: "rgba(255,255,255,.92)", maxW: 500 });
-        txt(c, "Table " + r.table, ex, base - 3, { font: "500 28px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
+        var base = y + hdrH + i * rh + rh / 2 + 13;
+        txt(c, r.slot, ix, base, { font: "600 42px " + OS, color: "#fff", spacing: 1 });
+        txt(c, "vs. " + nm(r.opp), 375, base - 1, { font: "500 36px " + BA, color: "rgba(255,255,255,.92)", maxW: 480 });
+        txt(c, "Table " + r.table, ex, base - 3, { font: "500 25px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
       });
       y += hdrH + w.rows.length * rh + gap * k;
     });
 
-    // info panel, anchored near the bottom
-    var py2 = bottom - footH, px2 = 130, pw2 = W - 260;
-    if (fin) {
-      var fy = py2 - 30;
-      txt(c, fin, W / 2, fy, { font: "500 32px " + OS, color: "rgba(255,255,255,.8)", align: "center", spacing: 4, upper: true });
-      diamond(c, W / 2 - 270, fy - 11, 7, GOLD); diamond(c, W / 2 + 270, fy - 11, 7, GOLD);
-    }
-    c.fillStyle = "rgba(0,0,0,.34)"; rrect(c, px2, py2, pw2, footH, 30); c.fill();
-    c.lineWidth = 2.5; c.strokeStyle = "rgba(201,162,74,.65)"; rrect(c, px2, py2, pw2, footH, 30); c.stroke();
-    var iy = py2 + 56;
+    // info panel, anchored at the bottom of the safe area
+    var py2 = bottom - footH, px2 = 150, pw2 = W - 300;
+    c.fillStyle = "rgba(0,0,0,.34)"; rrect(c, px2, py2, pw2, footH, 28); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = "rgba(201,162,74,.65)"; rrect(c, px2, py2, pw2, footH, 28); c.stroke();
+    var iy = py2 + 48;
     infos.forEach(function (l) {
-      txt(c, l[0], px2 + 40, iy, { font: "500 28px " + OS, color: GOLD_HI, spacing: 3, upper: true });
-      txt(c, l[1], px2 + pw2 - 40, iy, { font: "500 30px " + BA, color: "#fff", align: "right", maxW: pw2 - 360 });
-      iy += 46;
+      txt(c, l[0], px2 + 34, iy, { font: "500 26px " + OS, color: GOLD_HI, spacing: 3, upper: true });
+      txt(c, l[1], px2 + pw2 - 34, iy, { font: "500 28px " + BA, color: "#fff", align: "right", maxW: pw2 - 340 });
+      iy += 40;
     });
     return cv;
   }
