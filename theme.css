@@ -1262,3 +1262,7 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #tab-signup #future .future-thanks{white-space:normal}
 #tab-signup #future .future-msg{white-space:nowrap;font-size:clamp(11px,3.5vw,17px)}
 #future h2[hidden],#future .future-msg[hidden]{display:none !important}
+.my-saveas{margin:16px 0 0;font:600 16px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);text-align:center}
+#my-sched #my-save-photo{margin-top:8px}
+.my-saved{margin:12px 0 0;text-align:center;font-size:18px;font-weight:700;color:var(--ivory)}
+.my-saved[hidden]{display:none}

@@ -136,7 +136,7 @@
 
     // layout: keep the top ~560px clear for the lock-screen clock, bottom ~250px for the controls
     var top = 570, bottom = H - 250;
-    var footH = 104 + infos.length * 52;              // match-night panel
+    var footH = 44 + infos.length * 52;               // info panel
     var head = 120 + 54 + 70;                         // brand + team name + rule
     var avail = bottom - top - head - footH - 40;
     var need = 0;
@@ -183,8 +183,7 @@
     var py2 = bottom - footH, px2 = 110, pw2 = W - 220;
     c.fillStyle = "rgba(0,0,0,.34)"; rrect(c, px2, py2, pw2, footH, 36); c.fill();
     c.lineWidth = 2.5; c.strokeStyle = "rgba(201,162,74,.65)"; rrect(c, px2, py2, pw2, footH, 36); c.stroke();
-    txt(c, "Match Night", W / 2, py2 + 70, { font: "600 38px " + OS, color: GOLD, align: "center", spacing: 8, upper: true });
-    var iy = py2 + 70 + 56;
+    var iy = py2 + 66;
     infos.forEach(function (l) {
       txt(c, l[0], px2 + 50, iy, { font: "500 32px " + OS, color: GOLD_HI, spacing: 3, upper: true });
       txt(c, l[1], px2 + pw2 - 50, iy, { font: "500 34px " + BA, color: "#fff", align: "right", maxW: pw2 - 420 });
@@ -211,6 +210,13 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
 
+  var savedTimer;
+  function savedMsg() {
+    var m = $("my-saved"); if (!m) return;
+    m.hidden = false; clearTimeout(savedTimer);
+    savedTimer = setTimeout(function () { m.hidden = true; }, 4000);
+  }
+
   $("my-save-photo").addEventListener("click", function () {
     if (!current) return;
     makeBlob(function (blob) {
@@ -218,9 +224,9 @@
       var f;
       try { f = new File([blob], fileName(), { type: "image/png" }); } catch (e) { f = null; }
       if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
-        navigator.share({ files: [f] }).catch(function () {});   // iPhone: choose "Save Image"
+        navigator.share({ files: [f] }).then(savedMsg).catch(function () {});   // iPhone: choose "Save Image"
       } else {
-        download(blob);
+        download(blob); savedMsg();
       }
     });
   });
