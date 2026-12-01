@@ -43,6 +43,8 @@
         clearTimeout(timer);
         if (!res || res.success !== true) throw new Error("Failed");
         sending = false; form.reset(); form.hidden = true;
+        $("future-h").hidden = true;
+        var m = document.querySelector("#future .future-msg"); if (m) m.hidden = true;
         $("future-thanks").hidden = false;
       })
       .catch(function () {

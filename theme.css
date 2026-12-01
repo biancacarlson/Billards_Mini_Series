@@ -1259,4 +1259,6 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .pts li strong.k{font-weight:700;color:#f0d27a}
 
 /* v279: closed title and interest message each stay on their own lines */
+#tab-signup #future .future-thanks{white-space:normal}
 #tab-signup #future .future-msg{white-space:nowrap;font-size:clamp(11px,3.5vw,17px)}
+#future h2[hidden],#future .future-msg[hidden]{display:none !important}
