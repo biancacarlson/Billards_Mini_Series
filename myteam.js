@@ -68,14 +68,10 @@
     return '<option value="' + n + '">' + esc(nm(n)) + "</option>";
   }).join("");
   sel.addEventListener("change", function () {
-    var v = +sel.value || 0;
-    try { if (v) localStorage.setItem("myTeam", String(v)); else localStorage.removeItem("myTeam"); } catch (e) {}
-    render(v);
+    render(+sel.value || 0);
   });
-  try {
-    var saved = +localStorage.getItem("myTeam") || 0;
-    if (saved && D.teams[saved - 1]) { sel.value = String(saved); render(saved); }
-  } catch (e) {}
+  // always start on "Choose your team…": nothing is pre-selected, and any team remembered by older versions is forgotten
+  try { localStorage.removeItem("myTeam"); } catch (e) {}
 
   /* ---------- wallpaper (iPhone lock-screen size) ---------- */
   var W = 1170, H = 2532, SCALE = 2;          // SCALE = output pixels per design pixel
