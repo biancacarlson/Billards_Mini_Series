@@ -78,11 +78,12 @@
   } catch (e) {}
 
   /* ---------- wallpaper (iPhone lock-screen size) ---------- */
-  var W = 1170, H = 2532;
+  var W = 1170, H = 2532, SCALE = 2;          // SCALE = output pixels per design pixel
 
   function txt(c, s, x, y, o) {
     o = o || {};
     c.font = o.font; c.fillStyle = o.color || "#fff"; c.textBaseline = "alphabetic";
+    c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 2;
     var sp = o.spacing || 0, str = o.upper ? s.toUpperCase() : s;
     var fitScale = 1;
     function width(sz) {
@@ -91,9 +92,11 @@
     var w = width();
     if (o.maxW && w > o.maxW) { fitScale = o.maxW / w; var m = o.font.match(/(\d+)px/); c.font = o.font.replace(m[1] + "px", Math.floor(m[1] * fitScale) + "px"); w = width(); }
     var sx = o.align === "center" ? x - w / 2 : o.align === "right" ? x - w : x;
-    if (!sp) { c.textAlign = "left"; c.fillText(str, sx, y); return w; }
     c.textAlign = "left";
-    str.split("").forEach(function (ch) { c.fillText(ch, sx, y); sx += c.measureText(ch).width + sp; });
+    y = Math.round(y * SCALE) / SCALE;
+    if (!sp) c.fillText(str, Math.round(sx * SCALE) / SCALE, y);
+    else str.split("").forEach(function (ch) { c.fillText(ch, Math.round(sx * SCALE) / SCALE, y); sx += c.measureText(ch).width + sp; });
+    c.shadowColor = "transparent"; c.shadowOffsetY = 0;
     return w;
   }
   function rrect(c, x, y, w, h, r) {
@@ -104,6 +107,7 @@
     c.fillStyle = color; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.fill();
   }
   function rule(c, y, x1, x2) {
+    y = Math.round(y * SCALE) / SCALE;
     var g = c.createLinearGradient(x1, 0, x2, 0);
     g.addColorStop(0, "rgba(201,162,74,0)"); g.addColorStop(.5, "rgba(201,162,74,.85)"); g.addColorStop(1, "rgba(201,162,74,0)");
     c.fillStyle = g; c.fillRect(x1, y, x2 - x1, 3);
@@ -111,54 +115,84 @@
 
   function draw(no) {
     var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
+    var S = SCALE;                                    // extra pixels so iPhone zooming stays sharp
+    cv.width = Math.round(W * S); cv.height = Math.round(H * S);
     var c = cv.getContext("2d");
+    c.scale(S, S);
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
     var OS = '"Oswald","Arial Narrow",Arial,sans-serif', BA = '"Barlow","Helvetica Neue",Arial,sans-serif';
 
     // felt background
     var bg = c.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0e5a40"); bg.addColorStop(.45, "#0b3d2c"); bg.addColorStop(1, "#051c14");
+    bg.addColorStop(0, "#198048"); bg.addColorStop(.5, "#10693a"); bg.addColorStop(1, "#093d22");
     c.fillStyle = bg; c.fillRect(0, 0, W, H);
     var gl = c.createRadialGradient(W / 2, 1450, 40, W / 2, 1450, 1250);
     gl.addColorStop(0, "rgba(50,170,115,.34)"); gl.addColorStop(1, "rgba(40,150,105,0)");
     c.fillStyle = gl; c.fillRect(0, 0, W, H);
     var vg = c.createRadialGradient(W / 2, H / 2, 600, W / 2, H / 2, 1700);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)");
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)");
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
 
-    // cloth texture
-    var nz = document.createElement("canvas"); nz.width = nz.height = 200;
-    var nc = nz.getContext("2d"), id = nc.createImageData(200, 200), q;
+    // fine felt grain
+    var nz = document.createElement("canvas"); nz.width = nz.height = 256;
+    var nc = nz.getContext("2d"), id = nc.createImageData(256, 256), q;
     for (q = 0; q < id.data.length; q += 4) {
       var v = Math.random() < .5 ? 255 : 0;
-      id.data[q] = id.data[q + 1] = id.data[q + 2] = v; id.data[q + 3] = Math.random() * 15;
+      id.data[q] = id.data[q + 1] = id.data[q + 2] = v; id.data[q + 3] = Math.random() * 6;
     }
     nc.putImageData(id, 0, 0);
     c.fillStyle = c.createPattern(nz, "repeat"); c.fillRect(0, 0, W, H);
 
-    // wooden rails, cushion, pockets and rail diamonds
-    var inset = 44;
+    // top-down pool table frame: dark rail out to the screen edge, thin rim, white sights,
+    // lighter cushion band and chrome pocket jaws (modelled on the reference photo)
+    var RAIL = 74;                                    // rail thickness
+    var CUSH = 46;                                    // cushion band thickness
+    function frame(inset, lw, rad, style) {           // stroke a rounded rect so its INNER edge sits at `inset`
+      var h = lw / 2;
+      c.lineWidth = lw; c.strokeStyle = style;
+      rrect(c, inset - h, inset - h, W - 2 * (inset - h), H - 2 * (inset - h), rad + h); c.stroke();
+    }
     var wg = c.createLinearGradient(0, 0, W, 0);
-    wg.addColorStop(0, "#2a190d"); wg.addColorStop(.15, "#6e4729"); wg.addColorStop(.5, "#4b2e19"); wg.addColorStop(.85, "#6e4729"); wg.addColorStop(1, "#2a190d");
-    c.lineWidth = 44; c.strokeStyle = wg; rrect(c, inset, inset, W - 2 * inset, H - 2 * inset, 54); c.stroke();
-    c.lineWidth = 2; c.strokeStyle = "rgba(255,220,170,.30)"; rrect(c, inset - 21, inset - 21, W - 2 * inset + 42, H - 2 * inset + 42, 75); c.stroke();
-    c.lineWidth = 12; c.strokeStyle = "#08281b"; rrect(c, inset + 28, inset + 28, W - 2 * inset - 56, H - 2 * inset - 56, 26); c.stroke();
-    c.lineWidth = 2; c.strokeStyle = "rgba(90,200,150,.28)"; rrect(c, inset + 34, inset + 34, W - 2 * inset - 68, H - 2 * inset - 68, 20); c.stroke();
-    [H / 2].forEach(function (py) {
-      [58, W - 58].forEach(function (px) {
-        var pg = c.createRadialGradient(px, py, 4, px, py, 38);
-        pg.addColorStop(0, "#000"); pg.addColorStop(.8, "#050505"); pg.addColorStop(1, "#1a1008");
-        c.fillStyle = pg; c.beginPath(); c.arc(px, py, 38, 0, 7); c.fill();
-        c.lineWidth = 3; c.strokeStyle = "rgba(201,162,74,.6)"; c.beginPath(); c.arc(px, py, 38, 0, 7); c.stroke();
-      });
-    });
-    function pearl(x, y) { diamond(c, x + 1.5, y + 2, 10, "rgba(0,0,0,.45)"); diamond(c, x, y, 10, "#f1e8d0"); }
-    [.12, .22, .32, .68, .78, .88].forEach(function (f) { pearl(inset, H * f); pearl(W - inset, H * f); });
-    [.25, .5, .75].forEach(function (f) { pearl(W * f, inset); pearl(W * f, H - inset); });
+    wg.addColorStop(0, "#07090b"); wg.addColorStop(.12, "#1d2227"); wg.addColorStop(.5, "#14181c"); wg.addColorStop(.88, "#1d2227"); wg.addColorStop(1, "#07090b");
+    frame(RAIL, 220, 44, wg);                                              // rail
+    frame(RAIL + 14, 4, 30, "rgba(255,255,255,.10)");                      // rail inner bevel
+    c.lineWidth = 3; c.strokeStyle = "rgba(205,215,225,.55)";              // thin outer rim
+    rrect(c, 9, 9, W - 18, H - 18, 66); c.stroke();
+    frame(RAIL + 6, 12, 40, "rgba(0,0,0,.55)");                            // shadow where rail meets cushion
+    frame(RAIL + CUSH, CUSH - 6, 40, "rgba(80,210,140,.20)");              // lighter cushion band
+    frame(RAIL + CUSH, 4, 40, "rgba(0,0,0,.45)");                          // cushion / cloth edge
+    frame(RAIL + CUSH + 4, 2, 40, "rgba(150,255,200,.16)");
+
+    // white sight dots on the rail
+    function sight(x, y) { c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.arc(x + 1, y + 2, 6, 0, 7); c.fill();
+      c.fillStyle = "rgba(240,244,248,.85)"; c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill(); }
+    [.125, .25, .375, .625, .75, .875].forEach(function (f) { sight(RAIL / 2 + 2, H * f); sight(W - RAIL / 2 - 2, H * f); });
+    sight(W / 2, RAIL / 2 + 2); sight(W / 2, H - RAIL / 2 - 2);
+
+    // six pockets, each with a chrome jaw on the table side
+    function pocket(x, y, r, a0, a1) {
+      var pg = c.createRadialGradient(x, y, 4, x, y, r);
+      pg.addColorStop(0, "#000"); pg.addColorStop(.85, "#020202"); pg.addColorStop(1, "#15181b");
+      c.fillStyle = pg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      var jg = c.createLinearGradient(x - r, y - r, x + r, y + r);
+      jg.addColorStop(0, "#f2f5f8"); jg.addColorStop(.5, "#8d969f"); jg.addColorStop(1, "#d7dde3");
+      c.lineCap = "round"; c.lineWidth = 11; c.strokeStyle = jg;
+      c.beginPath(); c.arc(x, y, r + 10, a0, a1); c.stroke();
+      c.lineWidth = 2; c.strokeStyle = "rgba(0,0,0,.4)";
+      c.beginPath(); c.arc(x, y, r + 16, a0, a1); c.stroke();
+      c.lineCap = "butt";
+    }
+    var PI = Math.PI, pr = 48, pc = RAIL + 6;
+    pocket(pc, pc, pr, .05, PI / 2 - .05);
+    pocket(W - pc, pc, pr, PI / 2 + .05, PI - .05);
+    pocket(W - pc, H - pc, pr, PI + .05, 1.5 * PI - .05);
+    pocket(pc, H - pc, pr, 1.5 * PI + .05, 2 * PI - .05);
+    pocket(RAIL - 6, H / 2, 44, -1.0, 1.0);
+    pocket(W - RAIL + 6, H / 2, 44, PI - 1.0, PI + 1.0);
 
     // billiard ball helper
     function ball(x, y, r, col, num) {
-      c.fillStyle = "rgba(0,0,0,.4)"; c.beginPath(); c.arc(x + 3, y + 5, r, 0, 7); c.fill();
+      c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 16; c.shadowOffsetY = 7; c.fillStyle = "#000"; c.beginPath(); c.arc(x, y, r * .96, 0, 7); c.fill(); c.restore();
       c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
       var sh = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
       sh.addColorStop(0, "rgba(255,255,255,.55)"); sh.addColorStop(.45, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(0,0,0,.5)");
@@ -197,20 +231,22 @@
     weeks.forEach(function (w) { flex += w.rows.length * rowH + gap; });
     var k = Math.min(1, (avail - fixed) / flex);
 
+    // soft dark glass panel so the schedule reads cleanly on the felt
+    c.fillStyle = "rgba(0,18,10,.30)"; rrect(c, 96, top - 14, W - 192, bottom - top + 36, 36); c.fill();
+    c.lineWidth = 2; c.strokeStyle = "rgba(255,255,255,.10)"; rrect(c, 96, top - 14, W - 192, bottom - top + 36, 36); c.stroke();
+
     var y = top + 44;
-    var nw = txt(c, nm(no), W / 2, y, { font: "600 60px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
-    if (nw < 720) { ball(W / 2 - nw / 2 - 50, y - 20, 24, "#141414", 8); ball(W / 2 + nw / 2 + 50, y - 20, 24, "#f4f1e6", 0); }
-    y += 26;
-    cue(y, 170, W - 170);
-    y += 26;
+    txt(c, nm(no), W / 2, y, { font: "600 60px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
+    y += 24;
+    rule(c, y, 220, W - 220);
+    y += 22;
 
     var ix = 150, ex = W - 150;
     weeks.forEach(function (w) {
       var rh = rowH * k;
-      ball(ix + 17, y + 20, 17, BALLS[(w.n - 1) % BALLS.length], w.n);
-      txt(c, "Week " + w.n, ix + 48, y + 28, { font: "600 30px " + OS, color: GOLD_HI, spacing: 5, upper: true });
+      txt(c, "Week " + w.n, ix, y + 28, { font: "600 30px " + OS, color: GOLD_HI, spacing: 5, upper: true });
       txt(c, w.dow + ", " + w.label, ex, y + 28, { font: "500 27px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
-      c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, y + hdrH - 8, ex - ix, 2);
+      c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, Math.round((y + hdrH - 8) * SCALE) / SCALE, ex - ix, 2);
       w.rows.forEach(function (r, i) {
         var base = y + hdrH + i * rh + rh / 2 + 11;
         txt(c, r.slot, ix, base, { font: "600 36px " + OS, color: "#fff", spacing: 1 });
@@ -219,6 +255,12 @@
       });
       y += hdrH + w.rows.length * rh + gap * k;
     });
+
+    // a cue laid on the table with three balls, true to scale: a 58in cue is ~26 ball diameters (2.25in),
+    // so a ~900px cue pairs with ~35px balls. Everything sits in the free space at the bottom.
+    var CUE_L = 900, BR = Math.round(CUE_L / (58 / 2.25) / 2);
+    c.save(); c.translate(150, 2338); c.rotate(Math.atan2(-185, 880)); cue(0, 0, CUE_L); c.restore();
+    ball(400, 2192, BR, "#f4f1e6", 0); ball(720, 2142, BR, "#141414", 8); ball(772, 2168, BR, "#c9302c", 3);
 
     // info lines, anchored at the bottom of the safe zone
     var py2 = bottom - footH;
