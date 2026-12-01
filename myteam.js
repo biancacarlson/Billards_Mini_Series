@@ -245,14 +245,14 @@
     var ix = 150, ex = W - 150;
     weeks.forEach(function (w) {
       var rh = rowH * k;
-      txt(c, "Week " + w.n, ix, y + 28, { font: "600 30px " + OS, color: GOLD_HI, spacing: 5, upper: true });
-      txt(c, w.dow + ", " + w.label, ex, y + 28, { font: "500 27px " + OS, color: "rgba(255,255,255,.82)", align: "right", spacing: 3, upper: true });
+      txt(c, "Week " + w.n, ix, y + 28, { font: "400 28px " + SLAB, color: GOLD_HI, spacing: 3, upper: true });
+      txt(c, w.dow + ", " + w.label, ex, y + 28, { font: "600 27px " + BA, color: "rgba(255,255,255,.88)", align: "right", spacing: 2.5, upper: true });
       c.fillStyle = "rgba(201,162,74,.5)"; c.fillRect(ix, Math.round((y + hdrH - 8) * SCALE) / SCALE, ex - ix, 2);
       w.rows.forEach(function (r, i) {
         var base = y + hdrH + i * rh + rh / 2 + 11;
-        txt(c, r.slot, ix, base, { font: "600 36px " + OS, color: "#fff", spacing: 1 });
-        txt(c, "vs. " + nm(r.opp), 345, base - 1, { font: "500 31px " + BA, color: "rgba(255,255,255,.92)", maxW: 470 });
-        txt(c, "Table " + r.table, ex, base - 2, { font: "500 22px " + OS, color: GOLD_HI, align: "right", spacing: 3, upper: true });
+        txt(c, r.slot, ix, base, { font: "600 38px " + BA, color: "#fff", spacing: .5 });
+        txt(c, "vs. " + nm(r.opp), 345, base - 1, { font: "500 34px " + BA, color: "rgba(255,255,255,.94)", maxW: 480 });
+        txt(c, "Table " + r.table, ex, base - 2, { font: "600 24px " + BA, color: GOLD_HI, align: "right", spacing: 2.5, upper: true });
       });
       y += hdrH + w.rows.length * rh + gap * k;
     });
@@ -285,14 +285,14 @@
     rule(c, py2, 220, W - 220);
     var iy = py2 + 20 + 28;
     lines.forEach(function (l) {
-      txt(c, l.t, W / 2, iy, { font: "500 27px " + OS, color: l.c, align: "center", spacing: 3, upper: true, maxW: 860 });
+      txt(c, l.t, W / 2, iy, { font: "600 28px " + BA, color: l.c, align: "center", spacing: 2.2, upper: true, maxW: 860 });
       iy += lineH;
     });
     return cv;
   }
 
   function ready() {
-    var fonts = ['400 40px "Alfa Slab One"', '600 40px "Oswald"', '500 40px "Oswald"', '500 40px "Barlow"'];
+    var fonts = ['400 40px "Alfa Slab One"', '600 40px "Oswald"', '500 40px "Oswald"', '500 40px "Barlow"', '600 40px "Barlow"'];
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all(fonts.map(function (f) { return document.fonts.load(f); })).catch(function () {});
   }
