@@ -45,7 +45,14 @@
         sending = false; form.reset(); form.hidden = true;
         $("future-h").hidden = true;
         var m = document.querySelector("#future .future-msg"); if (m) m.hidden = true;
+        var d = $("future-done");
+        d.textContent = "";
+        var st = document.createElement("strong");
+        st.textContent = "Thank you, " + name + "!";
+        d.appendChild(st);
+        d.appendChild(document.createTextNode("We\u2019ll be in touch when details for the next series become available."));
         $("future-thanks").hidden = false;
+        try { $("future-thanks").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
       })
       .catch(function () {
         clearTimeout(timer);

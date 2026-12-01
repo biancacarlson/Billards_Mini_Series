@@ -1276,3 +1276,10 @@ body,#tab-schedule{overflow-anchor:none}
 #my-savebox{min-height:98px}
 .my-saved{display:flex;align-items:center;justify-content:center;gap:8px;min-height:98px;margin:0;font:600 24px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#f0d27a}
 .my-saved svg{flex:none}
+
+/* v286: Stay in the Loop confirmation matches the volunteer confirmation (gold check, panel, condensed heading) */
+#tab-signup #future .future-thanks{margin:16px 0 0;padding:22px 18px 18px;background:rgba(0,0,0,.24);border:1px solid rgba(201,162,74,.6);border-radius:10px;box-shadow:inset 0 0 18px rgba(0,0,0,.32);text-align:center;font-weight:400;max-width:none}
+#tab-signup #future .future-thanks[hidden]{display:none}
+#future .future-ck{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(180deg,#f5dd8f,#c9a24a);color:#16301f;font:700 22px/1 var(--body,Arial,sans-serif);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+#future .future-done{margin:0;text-align:center;font:400 15px/1.45 var(--body,Arial,sans-serif);color:rgba(255,255,255,.88);text-wrap:pretty}
+#future .future-done strong{display:block;margin:0 0 6px;font:600 24px/1.15 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:#fff}
