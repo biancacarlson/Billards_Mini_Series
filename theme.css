@@ -1174,7 +1174,7 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   font-family:var(--cond) !important;font-size:20px !important;font-weight:600 !important;letter-spacing:.04em !important;line-height:1.1 !important;text-transform:uppercase !important;color:var(--ivory)}
 #tab-signup #closed h2::after,#tab-signup #done h2::after,#tab-signup #pay-only h2::after{content:"";position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;height:14px;margin:0;background:var(--sep)}
 #tab-signup #closed h2::before,#tab-signup #done h2::before{margin:0;flex:none;width:38px;height:38px}
-#tab-signup #closed h2{white-space:nowrap;font-size:clamp(11px,3.5vw,20px) !important;letter-spacing:.02em !important}
+#tab-signup #closed h2{white-space:normal;font-size:20px !important;letter-spacing:.04em !important}
 #tab-signup #closed,#tab-signup #done{padding:20px 16px}
 #tab-signup #closed p,#tab-signup #done p{max-width:none;margin:0;text-align:left;font-size:17px;line-height:1.45;font-weight:500;color:var(--ivory)}
 #tab-signup #done .done-ref{text-align:left;margin:0 0 14px}
@@ -1260,7 +1260,7 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 
 /* v279: closed title and interest message each stay on their own lines */
 #tab-signup #future .future-thanks{white-space:normal}
-#tab-signup #future .future-msg{white-space:nowrap;font-size:clamp(11px,3.5vw,17px)}
+#tab-signup #future .future-msg{white-space:normal;font-size:17px;text-wrap:pretty}
 #future h2[hidden],#future .future-msg[hidden]{display:none !important}
 .my-saveas{margin:16px 0 0;font:600 16px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);text-align:center}
 #my-sched #my-save-photo{margin-top:8px}

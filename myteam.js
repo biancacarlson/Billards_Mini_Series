@@ -83,7 +83,7 @@
   function txt(c, s, x, y, o) {
     o = o || {};
     c.font = o.font; c.fillStyle = o.color || "#fff"; c.textBaseline = "alphabetic";
-    c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 2;
+    c.shadowColor = o.shadow || "rgba(0,0,0,.45)"; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 2;
     var sp = o.spacing || 0, str = o.upper ? s.toUpperCase() : s;
     var fitScale = 1;
     function width(sz) {
@@ -120,7 +120,7 @@
     var c = cv.getContext("2d");
     c.scale(S, S);
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
-    var OS = '"Oswald","Arial Narrow",Arial,sans-serif', BA = '"Barlow","Helvetica Neue",Arial,sans-serif';
+    var SLAB = '"Alfa Slab One","Rockwell",Georgia,serif', OS = '"Oswald","Arial Narrow",Arial,sans-serif', BA = '"Barlow","Helvetica Neue",Arial,sans-serif';
 
     // felt background
     var bg = c.createLinearGradient(0, 0, 0, H);
@@ -190,6 +190,11 @@
     pocket(RAIL - 6, H / 2, 44, -1.0, 1.0);
     pocket(W - RAIL + 6, H / 2, 44, PI - 1.0, PI + 1.0);
 
+    // dark fade across the very top so the iPhone status bar (carrier, Wi-Fi, battery) stays readable
+    var sc = c.createLinearGradient(0, 0, 0, 240);
+    sc.addColorStop(0, "rgba(2,8,5,.94)"); sc.addColorStop(.55, "rgba(2,8,5,.82)"); sc.addColorStop(1, "rgba(2,8,5,0)");
+    c.fillStyle = sc; c.fillRect(0, 0, W, 240);
+
     // billiard ball helper
     function ball(x, y, r, col, num) {
       c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 16; c.shadowOffsetY = 7; c.fillStyle = "#000"; c.beginPath(); c.arc(x, y, r * .96, 0, 7); c.fill(); c.restore();
@@ -232,7 +237,7 @@
     var k = Math.min(1, (avail - fixed) / flex);
 
     var y = top + 44;
-    txt(c, nm(no), W / 2, y, { font: "600 60px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
+    txt(c, nm(no), W / 2, y, { font: "400 56px " + SLAB, color: "#fff", align: "center", spacing: 1.2, upper: true, maxW: 860, shadow: "#000" });   // same Alfa Slab One as the site title
     y += 24;
     rule(c, y, 220, W - 220);
     y += 22;
@@ -287,7 +292,7 @@
   }
 
   function ready() {
-    var fonts = ['600 40px "Oswald"', '500 40px "Oswald"', '500 40px "Barlow"'];
+    var fonts = ['400 40px "Alfa Slab One"', '600 40px "Oswald"', '500 40px "Oswald"', '500 40px "Barlow"'];
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.all(fonts.map(function (f) { return document.fonts.load(f); })).catch(function () {});
   }
