@@ -165,8 +165,8 @@
 
     // white sight dots on the rail
     function sight(x, y) { c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.arc(x + 1, y + 2, 6, 0, 7); c.fill();
-      c.fillStyle = "rgba(240,244,248,.85)"; c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.fill(); }
-    [.125, .25, .375, .625, .75, .875].forEach(function (f) { sight(RAIL / 2 + 2, H * f); sight(W - RAIL / 2 - 2, H * f); });
+      c.fillStyle = "rgba(240,244,248,.5)"; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); }
+    [.25, .75].forEach(function (f) { sight(RAIL / 2 + 2, H * f); sight(W - RAIL / 2 - 2, H * f); });
     sight(W / 2, RAIL / 2 + 2); sight(W / 2, H - RAIL / 2 - 2);
 
     // six pockets, each with a chrome jaw on the table side
@@ -219,7 +219,7 @@
 
     // safe zone: clock + widgets cover the top ~1000px, flashlight/camera the bottom ~450px.
     // iPhone also zooms wallpapers ~13% around the middle, so everything stays in the middle 870px.
-    var top = 1010, bottom = 2060;
+    var top = 985, bottom = 2005;
     var lines = [];
     if (I.venue) lines.push({ t: I.venue + (I.matchMinutes ? "  \u00b7  " + I.matchMinutes + " min matches" : ""), c: GOLD_HI });
     (I.late || []).forEach(function (l) { lines.push({ t: l.min + " min late = " + l.text, c: "#fff" }); });
@@ -230,10 +230,6 @@
     var fixed = weeks.length * hdrH, flex = 0;
     weeks.forEach(function (w) { flex += w.rows.length * rowH + gap; });
     var k = Math.min(1, (avail - fixed) / flex);
-
-    // soft dark glass panel so the schedule reads cleanly on the felt
-    c.fillStyle = "rgba(0,18,10,.30)"; rrect(c, 96, top - 14, W - 192, bottom - top + 36, 36); c.fill();
-    c.lineWidth = 2; c.strokeStyle = "rgba(255,255,255,.10)"; rrect(c, 96, top - 14, W - 192, bottom - top + 36, 36); c.stroke();
 
     var y = top + 44;
     txt(c, nm(no), W / 2, y, { font: "600 60px " + OS, color: "#fff", align: "center", spacing: 3, upper: true, maxW: 860 });
@@ -272,9 +268,9 @@
       c.fillStyle = "rgba(255,255,255,.28)"; c.beginPath(); c.moveTo(0, -t0 / 2 + 2); c.lineTo(L, -th(L) / 2 + 3); c.lineTo(L, -th(L) / 2 + 5); c.lineTo(0, -t0 / 2 + 4); c.fill();
       c.fillStyle = "#2f74c0"; rrect(c, -9, -t0 / 2, 9, t0, 3); c.fill();      // chalked tip
     }
-    var BR = 32;
-    c.save(); c.translate(190, 2348); c.rotate(Math.atan2(-185, 1000)); longCue(1100); c.restore();
-    ball(430, 2200, BR, "#f4f1e6", 0); ball(700, 2134, BR, "#141414", 8); ball(776, 2168, BR, "#c9302c", 3);
+    var BR = 30;
+    c.save(); c.translate(290, 2178); c.rotate(Math.atan2(-75, 880)); longCue(1000); c.restore();
+    ball(560, 2090, BR, "#f4f1e6", 0); ball(680, 2074, BR, "#141414", 8);
 
     // info lines, anchored at the bottom of the safe zone
     var py2 = bottom - footH;
