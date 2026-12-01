@@ -10,13 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=251">
-  <link rel="stylesheet" href="theme.css?v=251">
+  <link rel="stylesheet" href="style.css?v=252">
+  <link rel="stylesheet" href="theme.css?v=252">
   <style>
-    /* v121: lives in the page itself so a cached theme.css can't hide it */
-    #tab-signup #signup .group > h3#g0,
-    #tab-signup #signup .group > h3#g1,
-    #tab-signup #signup .group > h3#g2{color:#c9a24a !important}
     /* v227: temporary "schedule being edited" notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#e8a33d;color:#1a1204;font:600 13px/1.35 var(--cond,Arial,sans-serif);letter-spacing:.02em;text-align:center}
     .notice b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
@@ -46,6 +42,10 @@
     .op-done strong{display:block;margin-bottom:2px;font:600 24px/1.15 var(--head,Arial,sans-serif);letter-spacing:.03em;text-transform:uppercase;color:#c9a24a}
     .op-donate{margin:14px 0 0;padding-top:14px;border-top:1px dashed rgba(201,162,74,.45);font-size:16px;line-height:1.45}
     .op-thanks .btn{margin-top:16px}
+    .op-kick{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px dashed rgba(201,162,74,.45);font:600 17px/1.15 var(--cond,Arial,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#c9a24a;text-align:center;text-wrap:balance}
+    #one-player .op-give .op-kick{color:#c9a24a !important}
+    .op-kick i{flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 40%),radial-gradient(circle at 50% 50%,#2a2a2a,#000);box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 0 1.5px #c9a24a}
+    .op-kick + .op-donate{margin-top:8px;padding-top:0;border-top:0;text-align:center}
     footer.ver{font-size:10px !important;color:rgba(255,255,255,.18) !important}
     /* v123: calmer tap-to-see-result schedule rows (less gold, no pills/dividers) */
     #tab-schedule .slot .mrow{border-top:1px solid rgba(255,255,255,.08) !important}
@@ -103,18 +103,18 @@
     <!-- SIGN UP -->
     <div id="tab-signup" role="tabpanel" aria-labelledby="t-signup">
       <p class="deadline"><b>Register By</b><span>Sunday, Nov 29</span></p>
-      <form id="signup" class="card" novalidate>
+      <form id="signup" class="regform" novalidate>
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
-        <div class="group" role="group" aria-labelledby="g0">
-          <h3 id="g0">Team Name</h3>
+        <section class="card sec reg" aria-labelledby="g0">
+          <h2 id="g0">Team Name</h2>
           <label>
             <input name="Team Name" aria-label="Team Name" required autocomplete="off" maxlength="60">
           </label>
-        </div>
+        </section>
 
-        <div class="group" role="group" aria-labelledby="g1">
-          <h3 id="g1">Player 1</h3>
+        <section class="card sec reg" aria-labelledby="g1">
+          <h2 id="g1">Player 1</h2>
           <div class="row">
             <label>First Name
               <input name="Player 1 First Name" required autocomplete="given-name">
@@ -126,10 +126,10 @@
           <label>Phone
             <input name="Player 1 Phone" type="tel" inputmode="tel" required autocomplete="off">
           </label>
-        </div>
+        </section>
 
-        <div class="group" role="group" aria-labelledby="g2">
-          <h3 id="g2">Player 2</h3>
+        <section class="card sec reg" aria-labelledby="g2">
+          <h2 id="g2">Player 2</h2>
           <div class="row">
             <label>First Name
               <input name="Player 2 First Name" required autocomplete="off">
@@ -141,9 +141,10 @@
           <label>Phone
             <input name="Player 2 Phone" type="tel" inputmode="tel" required autocomplete="off">
           </label>
-        </div>
+        </section>
 
-        <div class="group" role="group" aria-label="Entry fee">
+        <section class="card sec reg" aria-labelledby="g3">
+          <h2 id="g3">Entry Fee</h2>
           <p class="tagline big"><span class="kick">The prize is bigger than</span><span class="punch"><em>the price of entry.</em></span></p>
           <div class="fee">
             <div class="fee-row"><span>Per Player</span><span id="fee-each">$10.50</span></div>
@@ -152,14 +153,17 @@
           <p class="note">5% processing fee&nbsp;included.</p>
           <a id="venmo-btn" class="btn venmo" href="#" target="_blank" rel="noopener">Pay on Venmo</a>
           <p class="warn"><strong>Important:</strong> Turn <strong>off</strong> Venmo Purchase Protection (Goods &amp; Services) when&nbsp;paying.</p>
+        </section>
+
+        <section class="card sec reg" aria-labelledby="g4">
+          <h2 id="g4">Confirm</h2>
           <label class="check">
             <input type="checkbox" name="Payment Sent" value="Yes" required>
             <span id="check-text">I sent my team&rsquo;s payment.</span>
           </label>
-        </div>
-
-        <p id="error" class="error" role="alert" hidden></p>
-        <button id="submit" class="btn go" type="submit">Register Team</button>
+          <p id="error" class="error" role="alert" hidden></p>
+          <button id="submit" class="btn go" type="submit">Register Team</button>
+        </section>
       </form>
 
       <section id="closed" class="card closedcard" hidden>
@@ -283,8 +287,10 @@
             <span class="op-ck" aria-hidden="true">&#10003;</span>
             <p id="op-done" class="op-done"></p>
           </div>
-          <div class="op-give"><p class="op-donate">Since you volunteered to partner with the Single Player Team, there is no additional cost to participate. However, a voluntary contribution to the prize pool would be greatly appreciated!</p>
-          <a id="op-donate-btn" class="btn go" href="#" target="_blank" rel="noopener">Contribute</a></div>
+          <div class="op-give">
+            <p class="op-kick"><i aria-hidden="true"></i>Your seat is on the house</p>
+            <p class="op-donate">Thanks for stepping up to the table! Partnering with Soft Touch costs you nothing extra. But if you&rsquo;re feeling generous, a contribution to the prize pool would be hugely appreciated, and it makes the winners&rsquo; payout (and their bragging rights) that much sweeter.</p>
+          <a id="op-donate-btn" class="btn go" href="#" target="_blank" rel="noopener">Add to the Prize Pool</a></div>
         </div>
       </section>
 
@@ -418,10 +424,10 @@
   </main>
 
 
-  <script src="config.js?v=251"></script>
-  <script src="league-data.js?v=251"></script>
-  <script src="league.js?v=251"></script>
-  <script src="script.js?v=251"></script>
-  <script src="volunteer.js?v=251"></script>
+  <script src="config.js?v=252"></script>
+  <script src="league-data.js?v=252"></script>
+  <script src="league.js?v=252"></script>
+  <script src="script.js?v=252"></script>
+  <script src="volunteer.js?v=252"></script>
 </body>
 </html>

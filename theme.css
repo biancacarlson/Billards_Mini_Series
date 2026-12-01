@@ -1123,3 +1123,62 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #op-thanks .op-give{margin-top:14px;padding:0;border:0;background:none}
 #op-thanks .op-give .op-donate{margin:0;padding:0;border:0;background:none;font:400 14px/1.45 var(--body,Arial,sans-serif);color:rgba(255,255,255,.72);text-wrap:pretty}
 #op-thanks #op-donate-btn{margin:12px 0 0;width:100%;min-height:44px;padding:0 18px;font-size:17px}
+
+/* ===== v252: Register tab matches Info/Rules =====
+   Same card language: one card per step, numbered pool ball + title + brass rule.
+   Closed / registered / pay-only cards use the same header row (ball icon, left-aligned title). */
+#tab-signup{counter-reset:s}
+.regform{padding:0 !important;margin:0;background:none;box-shadow:none;border:0}
+#tab-signup .card::before{display:none}
+#tab-signup .card.sec{padding-left:16px;padding-right:16px}
+@media (min-width:760px){#tab-signup .card.sec{padding-left:22px;padding-right:22px}}
+
+/* title row: ball + Oswald caps, brass rule underneath */
+#tab-signup .sec h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-bottom:14px;position:relative;
+  font-family:var(--cond) !important;font-size:20px !important;font-weight:600 !important;letter-spacing:.04em !important;line-height:1.1 !important;text-transform:uppercase !important;color:var(--ivory)}
+#tab-signup .sec h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--sep)}
+#tab-signup .reg h2::before{counter-increment:s;content:counter(s)}
+#tab-signup .sec h2::before{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:#111;font:700 13px/1 var(--cond);letter-spacing:0;text-shadow:none;
+  background:
+    radial-gradient(circle at 31% 25%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.35) 11%,rgba(255,255,255,0) 22%),
+    radial-gradient(circle 10.5px at 50% 50%,#f8f6f0 0 9.8px,rgba(255,255,255,0) 10.5px),
+    radial-gradient(circle at 36% 30%,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 42%,rgba(0,0,0,.5) 100%),
+    var(--c,#f2c200);
+  box-shadow:inset -2px -3px 5px rgba(0,0,0,.35),0 3px 4px rgba(0,0,0,.45)}
+#tab-signup .reg:nth-of-type(1) h2{--c:#f2c200}
+#tab-signup .reg:nth-of-type(2) h2{--c:#1f4fa3}
+#tab-signup .reg:nth-of-type(3) h2{--c:#cf2a1e}
+#tab-signup .reg:nth-of-type(4) h2{--c:#5b2a86}
+#tab-signup .reg:nth-of-type(5) h2{--c:#ee7a14}
+
+/* fields inside the cards */
+#tab-signup .reg label{margin:0 0 10px;font-size:15px}
+#tab-signup .reg label:last-child{margin-bottom:0}
+#tab-signup .reg .row{gap:10px;margin-bottom:0}
+#tab-signup .reg input:not([type=checkbox]){margin-top:4px;padding:11px 12px}
+#tab-signup .reg #g0 + label input{margin-top:0}
+#tab-signup .reg .tagline.big{margin:0 0 12px}
+#tab-signup .reg .fee{margin-top:0}
+#tab-signup .reg .btn.venmo{margin-top:12px}
+#tab-signup .reg .warn{margin:12px 0 0}
+#tab-signup .reg .check{margin:0;min-height:44px;align-items:center}
+#tab-signup .reg .error{margin:10px 0 0}
+#tab-signup .reg .btn.go{margin-top:14px}
+
+/* Closed / registered / pay-only: same header row as the step cards */
+#tab-signup #closed,#tab-signup #done,#tab-signup #pay-only{text-align:left}
+#tab-signup #closed h2,#tab-signup #done h2,#tab-signup #pay-only h2{
+  display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-bottom:14px;position:relative;text-align:left;text-wrap:balance;
+  font-family:var(--cond) !important;font-size:20px !important;font-weight:600 !important;letter-spacing:.04em !important;line-height:1.1 !important;text-transform:uppercase !important;color:var(--ivory)}
+#tab-signup #closed h2::after,#tab-signup #done h2::after,#tab-signup #pay-only h2::after{content:"";position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;height:14px;margin:0;background:var(--sep)}
+#tab-signup #closed h2::before,#tab-signup #done h2::before{margin:0;flex:none;width:38px;height:38px}
+#tab-signup #closed,#tab-signup #done{padding:20px 16px}
+#tab-signup #closed p,#tab-signup #done p{max-width:none;margin:0;text-align:left;font-size:17px;line-height:1.45;font-weight:500;color:var(--ivory)}
+#tab-signup #done .done-ref{text-align:left;margin:0 0 14px}
+#tab-signup #done .done-ref #done-team{font-size:18px}
+#tab-signup #done .btn{margin-top:14px}
+#tab-signup #done .linklike{margin:10px auto 0}
+/* pay-only: green "$" ball instead of a step number */
+#tab-signup #pay-only h2::before{counter-increment:none;content:"$";--c:#13803f}
