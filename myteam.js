@@ -270,7 +270,10 @@
     }
     var BR = 30;
     c.save(); c.translate(290, 2178); c.rotate(Math.atan2(-75, 880)); longCue(1000); c.restore();
-    ball(560, 2090, BR, "#f4f1e6", 0); ball(680, 2074, BR, "#141414", 8);
+    ball(380, 2096, BR, "#f4f1e6", 0);                       // cue ball, off to the left
+
+    // three balls up top, on the date row where the sides of the lock screen are empty
+    ball(212, 232, BR, "#141414", 8); ball(296, 262, BR, "#f0b800", 1); ball(958, 240, BR, "#c9302c", 3);
 
     // info lines, anchored at the bottom of the safe zone
     var py2 = bottom - footH;
