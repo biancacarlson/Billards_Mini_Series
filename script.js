@@ -275,7 +275,7 @@
     var hi = info.hidden, hr = rules.hidden;
     info.hidden = false; rules.hidden = false;
     // lines set by hand (.fit): shrink the text just enough that each line stays on one line
-    Array.prototype.forEach.call(document.querySelectorAll("li.fit"), function (f) {
+    Array.prototype.forEach.call(document.querySelectorAll("li.fit, p.op-fit"), function (f) {
       f.style.fontSize = "";
       var sz = parseFloat(getComputedStyle(f).fontSize);
       // keep ~10px of breathing room before the card edge so hand-set lines never touch the border
