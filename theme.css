@@ -1182,3 +1182,14 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #tab-signup #done .linklike{margin:10px auto 0}
 /* pay-only: green "$" ball instead of a step number */
 #tab-signup #pay-only h2::before{counter-increment:none;content:"$";--c:#13803f}
+
+/* v271: One-Player confirmation card — centered, framed, cohesive with the rest of the site */
+#op-thanks.op-thanks{margin:16px 0 0;padding:22px 18px 18px;background:rgba(0,0,0,.24);border:1px solid rgba(201,162,74,.6);border-top:1px solid rgba(201,162,74,.6);border-radius:10px;box-shadow:inset 0 0 18px rgba(0,0,0,.32);text-align:center}
+#op-thanks.op-thanks .op-msg{display:block;text-align:center}
+#op-thanks.op-thanks .op-ck{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(180deg,#f5dd8f,#c9a24a);color:#16301f;font:700 22px/1 var(--body,Arial,sans-serif);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+#op-thanks.op-thanks .op-done{text-align:center;color:rgba(255,255,255,.88)}
+#op-thanks.op-thanks .op-done strong{margin:0 0 6px;font:600 24px/1.15 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:#fff}
+#op-thanks.op-thanks .op-give{margin-top:18px;padding-top:18px;border-top:1px solid rgba(201,162,74,.35)}
+#op-thanks.op-thanks .op-give .op-kick{margin:0 0 8px;padding:0;border:0;font:600 17px/1.2 var(--cond);letter-spacing:.14em;color:#c9a24a}
+#op-thanks.op-thanks .op-give .op-donate{max-width:30em;margin:0 auto;font:400 14.5px/1.5 var(--body,Arial,sans-serif);color:rgba(255,255,255,.8);text-align:center}
+#op-thanks.op-thanks #op-donate-btn{margin:16px 0 0}
