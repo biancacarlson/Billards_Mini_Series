@@ -38,9 +38,9 @@
         }
       });
     });
-    // Tie-breakers: 1) game wins, 2) balls-left differential (balls the other team left on the table in your wins, minus balls you left in your losses), 3) head-to-head, then team number.
+    // Tie-breakers: 1) game wins, then fewer losses (only matters mid-season, before every team has played the same number of games), 2) balls-left differential (balls the other team left on the table in your wins, minus balls you left in your losses), 3) head-to-head, then team number.
     var out = rows.slice().sort(function (x, y) {
-      return (y.w - x.w) || (y.diff - x.diff) ||
+      return (y.w - x.w) || (x.l - y.l) || (y.diff - x.diff) ||
         ((y.beat[x.no] || 0) - (x.beat[y.no] || 0)) || (x.no - y.no);
     });
     return { rows: out, played: played, total: total };
@@ -57,9 +57,8 @@
     var cols = ready ? 5 : 4;
     var h = '<table class="stand"><thead><tr>' + (ready ? "<th>Rank</th>" : "") + '<th class="l">Team</th><th>W</th><th>L</th><th>Diff</th></tr></thead><tbody>';
     S.rows.forEach(function (r, i) {
-      h += '<tr class="' + (ready && i < 8 ? "in" : "") + '">' + (ready ? '<td class="rk">' + (i + 1) + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
+      h += '<tr>' + (ready ? '<td class="rk">' + (i + 1) + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
         '</td><td class="sw">' + r.w + '</td><td class="sl">' + r.l + '</td><td class="sd">' + (r.diff > 0 ? "+" + r.diff : r.diff < 0 ? "\u2212" + Math.abs(r.diff) : "0") + '</td></tr>';
-      if (ready && i === 7) h += '<tr class="cut"><td colspan="' + cols + '"><span>Top 8 Advance</span></td></tr>';
     });
     h += "</tbody></table>";
     $("standings").innerHTML = h;
