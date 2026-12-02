@@ -91,7 +91,7 @@ window.LEAGUE_DATA = {
     team: 10,
     weeks: [
       {name: "Julia"},
-      {name: ""},
+      {name: "Julia"},
       {name: ""},
       {name: ""},
       {name: "", locked: true}
