@@ -1286,22 +1286,19 @@ body,#tab-schedule{overflow-anchor:none}
 
 /* v315: standings - colored W (green) / L (red), Diff white, fixed-width number columns, no top-8 shading */
 #tab-bracket .stand{table-layout:fixed}
-#tab-bracket .stand th{padding-left:2px;padding-right:2px;letter-spacing:.06em;font-size:13px}
+#tab-bracket .stand th{padding-left:2px;padding-right:2px;letter-spacing:.06em;font-size:12px}
 #tab-bracket .stand th:nth-child(2){text-align:left;padding-left:8px}
-#tab-bracket .stand th:nth-child(1),#tab-bracket .stand td.rk{width:50px}
-#tab-bracket .stand th:nth-child(3),#tab-bracket .stand th:nth-child(4),#tab-bracket .stand td.sw,#tab-bracket .stand td.sl{width:36px}
-#tab-bracket .stand th:nth-child(5),#tab-bracket .stand td.sd{width:54px}
-#tab-bracket .stand td.tn{font-size:16px;letter-spacing:.01em;padding-left:8px;padding-right:2px}
-#tab-bracket .stand td.rk{color:#fff !important;font-weight:600;padding-left:0;padding-right:0}
-#tab-bracket .stand td.sw,#tab-bracket .stand td.sl,#tab-bracket .stand td.sd{font:700 22px/1.1 var(--cond);letter-spacing:0;padding-left:0;padding-right:0}
+#tab-bracket .stand th:nth-child(1),#tab-bracket .stand td.rk{width:42px}
+#tab-bracket .stand th:nth-child(3),#tab-bracket .stand th:nth-child(4),#tab-bracket .stand td.sw,#tab-bracket .stand td.sl{width:32px}
+#tab-bracket .stand th:nth-child(5),#tab-bracket .stand td.sd{width:48px}
+#tab-bracket .stand td.tn{font-size:14px;line-height:1.15;letter-spacing:.01em;padding-left:8px;padding-right:2px}
+#tab-bracket .stand td.rk,#tab-bracket .stand tbody tr .rk{color:#fff !important;font:600 15px/1.1 var(--cond) !important;padding-left:0;padding-right:0}
+#tab-bracket .stand td.sw,#tab-bracket .stand td.sl,#tab-bracket .stand td.sd{font:600 17px/1.1 var(--cond);letter-spacing:0;padding-left:0;padding-right:0}
 #tab-bracket .stand td.sw{color:#9fe05a !important}
 #tab-bracket .stand td.sl{color:#ff8f7a !important}
 #tab-bracket .stand td.sd{color:#fff !important}
-#tab-bracket .stand tr td{background:none !important;box-shadow:none !important;height:56px;padding-top:0;padding-bottom:0;vertical-align:middle;border-top:1px solid rgba(255,255,255,.07) !important}
+#tab-bracket .stand tr td{background:none !important;box-shadow:none !important;height:44px;padding-top:0;padding-bottom:0;vertical-align:middle;border-top:1px solid rgba(255,255,255,.07) !important}
 #tab-bracket .stand tbody tr:first-child td{border-top:0 !important}
 #tab-bracket .stand tbody tr:nth-child(even) td{background:rgba(255,255,255,.045) !important}
-#tab-bracket .stand tbody tr:nth-child(-n+3) td:first-child{box-shadow:inset 4px 0 0 var(--brass) !important}
-#tab-bracket .stand tbody tr:nth-child(-n+3) td.rk{color:var(--brass) !important;font-size:21px}
-#tab-bracket .stand tbody tr:nth-child(-n+3) td.tn{font-weight:600}
-#tab-bracket .stand thead th{background:linear-gradient(#17714f,#0b3d2c) !important;color:var(--brass) !important;font-weight:600;height:42px;border-bottom:2px solid var(--brass) !important}
+#tab-bracket .stand thead th{background:linear-gradient(#17714f,#0b3d2c) !important;color:var(--brass) !important;font-weight:600;height:34px;border-bottom:2px solid var(--brass) !important}
 #tab-bracket .stand-note{margin:12px 2px 0;text-align:center;font:500 14px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--brass)}
