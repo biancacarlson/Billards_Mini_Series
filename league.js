@@ -49,6 +49,8 @@
   var S = standings();
   var ready = S.played > 0;
   var seeds = S.rows.slice(0, 8).map(function (r) { return r.no; });
+  // The bracket (Bracket tab + Finals on the Schedule tab) stays "#1 Seed", "#2 Seed"... until EVERY regular-season game has a result.
+  var seeded = S.total > 0 && S.played === S.total;
 
   function renderStandings() {
     // Before any games are played, ranks are meaningless: hide them, the cutoff and the top-8 shading.
@@ -65,7 +67,7 @@
 
   /* ---------- bracket model ---------- */
   function seedTeam(s) {
-    return { no: ready ? seeds[s - 1] : null, seed: s, name: ready ? nm(seeds[s - 1]) : null };
+    return { no: seeded ? seeds[s - 1] : null, seed: s, name: seeded ? nm(seeds[s - 1]) : null };
   }
   function pick(res, a, b) {
     if (!res || !res.win || !a || !b) return { w: null, l: null };
@@ -184,10 +186,8 @@
     });
     return slots.map(function (s) {
       return '<div class="slot"><h3 class="time">' + s.t + "</h3>" + s.items.map(function (m) {
-        return '<div class="mrow tap t' + m.table + '" role="button" tabindex="0" aria-expanded="false"><span class="sr">Table ' + m.table + "</span><div class=\"vs\">" +
-          teamLine(m.a, m.win) + '<div class="vsl">vs.</div>' + teamLine(m.b, m.win) + "</div>" +
-          (m.win ? '<span class="rs">' + esc(String(m.left)) + "</span>" : "") +
-          resPanel(esc(nm(m.a)), esc(nm(m.b)), m.a, m.b, m.win, (m.left !== null && m.left !== undefined && m.left !== "") ? m.left + " left" : "") + "</div>";
+        return '<div class="mrow t' + m.table + '"><span class="sr">Table ' + m.table + "</span><div class=\"vs\">" +
+          teamLine(m.a, m.win) + '<div class="vsl">vs.</div>' + teamLine(m.b, m.win) + "</div></div>";
       }).join("") + "</div>";
     }).join("");
   }
@@ -200,10 +200,8 @@
       return '<div class="tl ' + cls + '"><span class="tn">' + nameTxt + (win && win === t.no ? '&nbsp;<span class="ck">&#10003;</span>' : "") + "</span></div>";
     }
     function tname(t, ph) { return !t ? esc(ph) : (t.name === null ? "#" + t.seed + " Seed" : esc(t.name)); }
-    return '<div class="mrow tap t' + table + '" role="button" tabindex="0" aria-expanded="false"><span class="sr">Table ' + table + '</span><div class="vs">' + (label ? '<div class="lbl">' + label + "</div>" : "") +
-      line(x.a, x.aPh) + '<div class="vsl">vs.</div>' + line(x.b, x.bPh) + "</div>" +
-      (x.res && x.res.score ? '<span class="rs">' + esc(x.res.score) + "</span>" : "") +
-      resPanel(tname(x.a, x.aPh), tname(x.b, x.bPh), x.a && x.a.no, x.b && x.b.no, win, x.res && x.res.score) + "</div>";
+    return '<div class="mrow t' + table + '"><span class="sr">Table ' + table + '</span><div class="vs">' + (label ? '<div class="lbl">' + label + "</div>" : "") +
+      line(x.a, x.aPh) + '<div class="vsl">vs.</div>' + line(x.b, x.bPh) + "</div></div>";
   }
   function withPh(x, a, b) { var o = {}; for (var k in x) o[k] = x[k]; o.aPh = a; o.bPh = b; return o; }
   function champWeek() {
