@@ -56,13 +56,13 @@
     // Before any games are played, ranks are meaningless: hide them, the cutoff and the top-8 shading.
     var cols = ready ? 5 : 4;
     var h = '<table class="stand"><thead><tr>' + (ready ? "<th>Rank</th>" : "") + '<th class="l">Team</th><th>W</th><th>L</th><th>Diff</th></tr></thead><tbody>';
-    // Teams with the exact same W, L and Diff share one rank, shown as "T7" (list order is unchanged: head-to-head, then team number, still decide seeding).
+    // Teams with the exact same W, L and Diff share one rank, shown as "T-7" (list order is unchanged: head-to-head, then team number, still decide seeding).
     var same = function (x, y) { return x && y && x.w === y.w && x.l === y.l && x.diff === y.diff; };
     var rankNo = [];
     S.rows.forEach(function (r, i) { rankNo[i] = same(r, S.rows[i - 1]) ? rankNo[i - 1] : i + 1; });
     S.rows.forEach(function (r, i) {
       var tied = same(r, S.rows[i - 1]) || same(r, S.rows[i + 1]);
-      h += '<tr>' + (ready ? '<td class="rk">' + (tied ? "T" : "") + rankNo[i] + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
+      h += '<tr>' + (ready ? '<td class="rk">' + (tied ? "T-" : "") + rankNo[i] + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
         '</td><td class="sw">' + r.w + '</td><td class="sl">' + r.l + '</td><td class="sd">' + (r.diff > 0 ? "+" + r.diff : r.diff < 0 ? "\u2212" + Math.abs(r.diff) : "0") + '</td></tr>';
     });
     h += "</tbody></table>";
