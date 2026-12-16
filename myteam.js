@@ -43,18 +43,55 @@
   }
 
   /* ---------- on-screen list ---------- */
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function parts(iso) { var p = iso.split("-"); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
+  function dayNum(iso) { var p = parts(iso); return new Date(p.y, p.m, p.d).getTime(); }
+  function startMin(slot) {                       // "6:25 PM" -> minutes after midnight
+    var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(slot || ""); if (!m) return 0;
+    return ((+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + +m[2];
+  }
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+
   var current = 0;
   function render(no) {
     current = no;
     if (!no) { $("my-out").hidden = true; return; }
-    var weeks = mine(no);
-    $("my-list").innerHTML = weeks.map(function (w) {
-      return '<div class="my-wk"><h3>Week ' + w.n + ' <span>' + w.dow + ", " + esc(w.label) + "</span></h3>" +
-        w.rows.map(function (r) {
-          return '<div class="my-row t' + r.table + '"><b>' + esc(r.slot) + "</b><span class=\"my-opp\">vs. " + esc(nm(r.opp)) +
-            '</span><em>Table ' + r.table + "</em></div>";
-        }).join("") + "</div>";
-    }).join("") + (finalsLine() ? '<p class="my-fin">' + esc(finalsLine()) + "</p>" : "");
+    var weeks = mine(no), now = new Date(), today = dayStart(now), nowMin = now.getHours() * 60 + now.getMinutes();
+    var nextIdx = -1, total = 0;
+    weeks.forEach(function (w, i) {
+      var t = dayNum(D.weeks[i].date); w.t = t; total += w.rows.length;
+      w.state = t < today ? "past" : t === today ? "tonight" : "";
+      // tonight counts as finished once its last game's 25 minutes are over
+      if (w.state === "tonight" && w.rows.length && nowMin > startMin(w.rows[w.rows.length - 1].slot) + 25) w.state = "past";
+      if (nextIdx < 0 && w.state !== "past" && w.rows.length) nextIdx = i;
+    });
+    if (nextIdx >= 0 && !weeks[nextIdx].state) weeks[nextIdx].state = "next";
+
+    var hero = "", nw = nextIdx >= 0 ? weeks[nextIdx] : null;
+    if (nw) {
+      var nr = nw.rows[0];
+      if (nw.state === "tonight") nw.rows.some(function (r) { if (nowMin <= startMin(r.slot) + 25) { nr = r; return true; } });
+      hero = '<div class="my-next"><small>' + (nw.state === "tonight" ? "Tonight" : "Next game") + "</small><span>" +
+        (nw.state === "tonight" ? "" : nw.dow + ", " + esc(nw.label) + " \u00b7 ") + "<b>" + esc(nr.slot) + "</b> vs. " + esc(nm(nr.opp)) +
+        " \u00b7 Table " + nr.table + "</span></div>";
+    } else {
+      hero = '<div class="my-next"><small>Regular season</small><span>Complete' + (finalsLine() ? " \u00b7 " + esc(finalsLine()) : "") + "</span></div>";
+    }
+    var banner = '<div class="my-hero"><span class="my-ball" aria-hidden="true"></span><div class="my-hero-t"><small>Your team</small><strong>' +
+      esc(nm(no)) + "</strong></div></div>" + hero;
+
+    $("my-list").innerHTML = banner + weeks.map(function (w, i) {
+      var p = parts(D.weeks[i].date);
+      var tag = w.state === "tonight" ? "Tonight" : w.state === "next" ? "Next up" : w.state === "past" ? "Done" : "";
+      return '<div class="my-wk' + (w.state ? " is-" + w.state : "") + '">' +
+        '<div class="my-date" aria-hidden="true"><small>' + w.dow + "</small><strong>" + p.d + "</strong><small>" + MONTHS[p.m] + "</small></div>" +
+        '<div class="my-games"><h3>Week ' + w.n + (tag ? '<span class="my-tag">' + tag + "</span>" : "") + "</h3>" +
+        (w.rows.length ? w.rows.map(function (r) {
+          return '<div class="my-row t' + r.table + '"><b>' + esc(r.slot) + '</b><span class="my-opp"><small>vs.</small> ' + esc(nm(r.opp)) +
+            '</span><em><i aria-hidden="true"></i>Table ' + r.table + "</em></div>";
+        }).join("") : '<p class="my-bye">No games this week</p>') + "</div></div>";
+    }).join("") + (finalsLine() ? '<p class="my-fin">' + esc(finalsLine()) + "</p>" : "") +
+      '<p class="my-count">' + total + " regular-season games</p>";
     $("my-info").innerHTML = infoLines().map(function (l) {
       return "<li><b>" + esc(l[0]) + "</b><span>" + esc(l[1]) + "</span></li>";
     }).join("");
@@ -120,13 +157,13 @@
 
     // felt background
     var bg = c.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#198048"); bg.addColorStop(.5, "#10693a"); bg.addColorStop(1, "#093d22");
+    bg.addColorStop(0, "#14684a"); bg.addColorStop(.38, "#0b3d2c"); bg.addColorStop(1, "#072a1e");   // site felt-hi / felt / felt-deep
     c.fillStyle = bg; c.fillRect(0, 0, W, H);
     var gl = c.createRadialGradient(W / 2, 1450, 40, W / 2, 1450, 1250);
-    gl.addColorStop(0, "rgba(50,170,115,.34)"); gl.addColorStop(1, "rgba(40,150,105,0)");
+    gl.addColorStop(0, "rgba(20,104,74,.5)"); gl.addColorStop(1, "rgba(20,104,74,0)");
     c.fillStyle = gl; c.fillRect(0, 0, W, H);
     var vg = c.createRadialGradient(W / 2, H / 2, 600, W / 2, H / 2, 1700);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.35)");
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.4)");
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
 
     // fine felt grain
@@ -149,27 +186,27 @@
       rrect(c, inset - h, inset - h, W - 2 * (inset - h), H - 2 * (inset - h), rad + h); c.stroke();
     }
     var wg = c.createLinearGradient(0, 0, W, 0);
-    wg.addColorStop(0, "#07090b"); wg.addColorStop(.12, "#1d2227"); wg.addColorStop(.5, "#14181c"); wg.addColorStop(.88, "#1d2227"); wg.addColorStop(1, "#07090b");
+    wg.addColorStop(0, "#1f1209"); wg.addColorStop(.12, "#3a2415"); wg.addColorStop(.5, "#2b1a0f"); wg.addColorStop(.88, "#3a2415"); wg.addColorStop(1, "#1f1209");   // site walnut
     frame(RAIL, 220, 44, wg);                                              // rail
-    frame(RAIL + 14, 4, 30, "rgba(255,255,255,.10)");                      // rail inner bevel
+    frame(RAIL + 14, 4, 30, "rgba(201,162,74,.28)");                      // rail inner bevel
     frame(RAIL + 6, 12, 40, "rgba(0,0,0,.55)");                            // shadow where rail meets cushion
-    frame(RAIL + CUSH, CUSH - 6, 40, "rgba(80,210,140,.20)");              // lighter cushion band
+    frame(RAIL + CUSH, CUSH - 6, 40, "rgba(20,104,74,.55)");              // lighter cushion band
     frame(RAIL + CUSH, 4, 40, "rgba(0,0,0,.45)");                          // cushion / cloth edge
-    frame(RAIL + CUSH + 4, 2, 40, "rgba(150,255,200,.16)");
+    frame(RAIL + CUSH + 4, 2, 40, "rgba(201,162,74,.35)");   // brass hairline, like the site cards
 
     // white sight dots on the rail
     function sight(x, y) { c.fillStyle = "rgba(0,0,0,.45)"; c.beginPath(); c.arc(x + 1, y + 2, 6, 0, 7); c.fill();
-      c.fillStyle = "rgba(240,244,248,.5)"; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); }
+      c.fillStyle = "rgba(240,210,122,.75)"; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); }
     [.25, .75].forEach(function (f) { sight(RAIL / 2 + 2, H * f); sight(W - RAIL / 2 - 2, H * f); });
     sight(W / 2, RAIL / 2 + 2); sight(W / 2, H - RAIL / 2 - 2);
 
     // six pockets, each with a chrome jaw on the table side
     function pocket(x, y, r, a0, a1) {
       var pg = c.createRadialGradient(x, y, 4, x, y, r);
-      pg.addColorStop(0, "#000"); pg.addColorStop(.85, "#020202"); pg.addColorStop(1, "#15181b");
+      pg.addColorStop(0, "#000"); pg.addColorStop(.85, "#030201"); pg.addColorStop(1, "#1f1209");
       c.fillStyle = pg; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
       var jg = c.createLinearGradient(x - r, y - r, x + r, y + r);
-      jg.addColorStop(0, "#f2f5f8"); jg.addColorStop(.5, "#8d969f"); jg.addColorStop(1, "#d7dde3");
+      jg.addColorStop(0, "#f0d27a"); jg.addColorStop(.5, "#a07d2a"); jg.addColorStop(1, "#c9a24a");
       c.lineCap = "round"; c.lineWidth = 11; c.strokeStyle = jg;
       c.beginPath(); c.arc(x, y, r + 10, a0, a1); c.stroke();
       c.lineWidth = 2; c.strokeStyle = "rgba(0,0,0,.4)";
@@ -186,7 +223,7 @@
 
     // dark fade across the very top so the iPhone status bar (carrier, Wi-Fi, battery) stays readable
     var sc = c.createLinearGradient(0, 0, 0, 240);
-    sc.addColorStop(0, "rgba(2,8,5,.94)"); sc.addColorStop(.55, "rgba(2,8,5,.82)"); sc.addColorStop(1, "rgba(2,8,5,0)");
+    sc.addColorStop(0, "rgba(4,22,15,.94)"); sc.addColorStop(.55, "rgba(4,22,15,.82)"); sc.addColorStop(1, "rgba(4,22,15,0)");
     c.fillStyle = sc; c.fillRect(0, 0, W, 240);
 
     // billiard ball helper
@@ -323,4 +360,47 @@
       }
     });
   });
+
+  /* ---------- quick access: floating "My Team" button on every tab + #myteam link ---------- */
+  var card = $("my-sched"), fab = document.createElement("button");
+  fab.type = "button"; fab.id = "my-fab"; fab.className = "my-fab";
+  fab.setAttribute("aria-label", "Go to My Team Schedule");
+  fab.innerHTML = '<span class="my-fab-ball" aria-hidden="true"></span>My Team';
+  document.body.appendChild(fab);
+
+  function goMine() {
+    var onSched = !$("tab-schedule").hidden;
+    function jump() {
+      card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      card.classList.remove("ping"); void card.offsetWidth; card.classList.add("ping");
+      if (!sel.value) { try { sel.focus({ preventScroll: true }); } catch (e) {} }
+      setTimeout(fabCheck, 400);
+    }
+    if (onSched) { jump(); return; }
+    if (location.hash !== "#schedule") location.hash = "#schedule";          // script.js shows the tab on hashchange
+    setTimeout(jump, 60);
+  }
+  fab.addEventListener("click", goMine);
+
+  var busy = false, typing = false;
+  function fabCheck() {
+    busy = false;
+    var onSched = !$("tab-schedule").hidden, r = card.getBoundingClientRect();
+    var seen = onSched && r.top < window.innerHeight * 0.7 && r.bottom > 80;   // the picker is already on screen
+    fab.classList.toggle("off", seen || typing);
+  }
+  function queue() { if (!busy) { busy = true; requestAnimationFrame(fabCheck); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  window.addEventListener("hashchange", function () { setTimeout(queue, 30); });
+  document.addEventListener("click", function () { setTimeout(queue, 30); });
+  // hide while typing so it never covers a field or the keyboard
+  document.addEventListener("focusin", function (e) { typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "checkbox"; queue(); });
+  document.addEventListener("focusout", function () { typing = false; setTimeout(queue, 50); });
+  fabCheck();
+
+  // private shortcut: your site link + #myteam opens straight onto the picker
+  function deepLink() { if (location.hash === "#myteam") { history.replaceState(null, "", "#schedule"); window.dispatchEvent(new HashChangeEvent("hashchange")); setTimeout(goMine, 80); } }
+  deepLink();
+  window.addEventListener("hashchange", deepLink);
 })();
