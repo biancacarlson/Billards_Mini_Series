@@ -88,7 +88,7 @@
         '<div class="my-games"><h3>Week ' + w.n + (tag ? '<span class="my-tag">' + tag + "</span>" : "") + "</h3>" +
         (w.rows.length ? w.rows.map(function (r) {
           return '<div class="my-row t' + r.table + '"><b>' + esc(r.slot) + '</b><span class="my-opp"><small>vs.</small> ' + esc(nm(r.opp)) +
-            '</span><em><i aria-hidden="true"></i>Table ' + r.table + "</em></div>";
+            '</span><em>Table ' + r.table + "</em></div>";
         }).join("") : '<p class="my-bye">No games this week</p>') + "</div></div>";
     }).join("") + (finalsLine() ? '<p class="my-fin">' + esc(finalsLine()) + "</p>" : "") +
       '<p class="my-count">' + total + " regular-season games</p>";
@@ -365,7 +365,7 @@
   var card = $("my-sched"), fab = document.createElement("button");
   fab.type = "button"; fab.id = "my-fab"; fab.className = "my-fab";
   fab.setAttribute("aria-label", "Go to My Team Schedule");
-  fab.innerHTML = '<span class="my-fab-ball" aria-hidden="true"></span>My Team';
+  fab.innerHTML = 'My Team';
   document.body.appendChild(fab);
 
   function goMine() {
