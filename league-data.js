@@ -7,6 +7,7 @@
 //       left: balls the LOSING team still had on the table
 //     like:  win: 5, left: 3
 //     (balls left decide ties: please enter it for every game)
+//     (both teams forfeit: win: "both", left: 0  = an L for each team)
 //  3. PLAYOFFS (Dec 29): fill in win: (team number) and score,
 //     like "2-1" for a best-of-3, at the bottom of this file.
 // ============================================================
@@ -59,7 +60,7 @@ window.LEAGUE_DATA = {
       {slot: "6:00 PM", table: 1, a: 6, b: 9, win: 6, left: 0},
       {slot: "6:00 PM", table: 2, a: 3, b: 10, win: 10, left: 1},
       {slot: "6:25 PM", table: 1, a: 7, b: 10, win: 10, left: 1},
-      {slot: "6:25 PM", table: 2, a: 4, b: 9, win: null, left: null},
+      {slot: "6:25 PM", table: 2, a: 4, b: 9, win: "both", left: 0},
       {slot: "6:50 PM", table: 1, a: 3, b: 4, win: 3, left: 0},
       {slot: "6:50 PM", table: 2, a: 6, b: 10, win: 6, left: 2},
       {slot: "7:15 PM", table: 1, a: 7, b: 8, win: null, left: null},

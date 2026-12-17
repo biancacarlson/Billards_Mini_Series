@@ -24,7 +24,10 @@
     D.weeks.forEach(function (wk) {
       wk.matches.forEach(function (m) {
         total++;
-        if (m.win) {
+        if (m.win === "both") {            // double forfeit: an L for both teams, no Diff change
+          played++;
+          rows[m.a - 1].l++; rows[m.b - 1].l++;
+        } else if (m.win) {
           played++;
           var loser = m.win === m.a ? m.b : m.a;
           rows[m.win - 1].w++;
