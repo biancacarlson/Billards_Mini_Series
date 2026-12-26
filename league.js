@@ -106,6 +106,16 @@
     return { m: m, third: third, fin: fin };
   }
   var B = bracket();
+  // Each playoff team's first Week 5 game, for "My Team Schedule" (null until the bracket is set).
+  window.LEAGUE_QF = null;
+  if (seeded) {
+    window.LEAGUE_QF = {};
+    B.m.slice(0, 4).forEach(function (x, i) {
+      var slot = i < 2 ? "6:00 PM" : "6:30 PM", table = (i % 2) + 1;
+      window.LEAGUE_QF[x.a.no] = { opp: x.b.no, slot: slot, table: table };
+      window.LEAGUE_QF[x.b.no] = { opp: x.a.no, slot: slot, table: table };
+    });
+  }
 
   function side(t, ph, win) {
     if (!t) return '<div class="side ph"><span class="seed">?</span><span class="tn">' + esc(ph || "TBD") + "</span></div>";

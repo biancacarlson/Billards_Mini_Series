@@ -75,7 +75,17 @@
         (nw.state === "tonight" ? "" : nw.dow + ", " + esc(nw.label) + " \u00b7 ") + "<b>" + esc(nr.slot) + "</b> vs. " + esc(nm(nr.opp)) +
         " \u00b7 Table " + nr.table + "</span></div>";
     } else {
-      hero = '<div class="my-next"><small>Regular season</small><span>Complete' + (finalsLine() ? " \u00b7 " + esc(finalsLine()) : "") + "</span></div>";
+      var c = D.championship, qf = window.LEAGUE_QF, g = qf && qf[no];
+      if (!c || today > dayNum(c.date)) {
+        hero = '<div class="my-next"><small>Series</small><span>Complete</span></div>';
+      } else if (g) {
+        hero = '<div class="my-next"><small>Week 5 \u00b7 Playoffs</small><span>' + weekday(c.date) + ", " + esc(c.label) + " \u00b7 <b>" + g.slot +
+          "</b> vs. " + esc(nm(g.opp)) + " \u00b7 Table " + g.table + "</span></div>";
+      } else if (qf) {
+        hero = '<div class="my-next"><small>Week 5 \u00b7 ' + esc(c.label) + "</small><span>You\u2019re not scheduled to play, but we\u2019d love to see you there!</span></div>";
+      } else {
+        hero = '<div class="my-next"><small>Week 5</small><span>' + esc(finalsLine()) + "</span></div>";
+      }
     }
     var banner = '<div class="my-hero"><span class="my-ball" aria-hidden="true"></span><div class="my-hero-t"><small>Your team</small><strong>' +
       esc(nm(no)) + "</strong></div></div>" + hero;
@@ -90,8 +100,7 @@
           return '<div class="my-row t' + r.table + '"><b>' + esc(r.slot) + '</b><span class="my-opp"><small>vs.</small> ' + esc(nm(r.opp)) +
             '</span><em>Table ' + r.table + "</em></div>";
         }).join("") : '<p class="my-bye">No games this week</p>') + "</div></div>";
-    }).join("") + (finalsLine() ? '<p class="my-fin">' + esc(finalsLine()) + "</p>" : "") +
-      '<p class="my-count">' + total + " regular-season games</p>";
+    }).join("") + (finalsLine() && nw ? '<p class="my-fin">' + esc(finalsLine()) + "</p>" : "");
     $("my-info").innerHTML = infoLines().map(function (l) {
       return "<li><b>" + esc(l[0]) + "</b><span>" + esc(l[1]) + "</span></li>";
     }).join("");
@@ -259,7 +268,11 @@
     var lines = [];
     if (I.venue) lines.push({ t: I.venue + (I.matchMinutes ? "  \u00b7  " + I.matchMinutes + " min matches" : ""), c: GOLD_HI });
     (I.late || []).forEach(function (l) { lines.push({ t: l.min + " min late = " + l.text, c: "#fff" }); });
-    if (D.championship) lines.push({ t: "Playoffs  \u00b7  " + D.championship.label, c: "rgba(255,255,255,.8)" });
+    if (D.championship) {
+      var qf = window.LEAGUE_QF, g = qf && qf[no], when = D.championship.label;
+      lines.push({ t: g ? "Playoffs  \u00b7  " + when + "  \u00b7  " + g.slot + "  \u00b7  Table " + g.table : qf ? "Week 5  \u00b7  " + when + "  \u00b7  Come hang out!" : "Playoffs  \u00b7  " + when, c: "rgba(255,255,255,.8)" });
+      if (g) lines.push({ t: "vs. " + nm(g.opp), c: "rgba(255,255,255,.8)" });
+    }
     var lineH = 38, footH = 20 + lines.length * lineH;
     var head = 100, hdrH = 48, rowH = 52, gap = 22;
     var avail = bottom - top - head - footH - 10;
