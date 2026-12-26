@@ -63,7 +63,7 @@ window.LEAGUE_DATA = {
       {slot: "6:25 PM", table: 2, a: 4, b: 9, win: "both", left: 0},
       {slot: "6:50 PM", table: 1, a: 3, b: 4, win: 3, left: 0},
       {slot: "6:50 PM", table: 2, a: 6, b: 10, win: 6, left: 2},
-      {slot: "7:15 PM", table: 1, a: 7, b: 8, win: null, left: null},
+      {slot: "7:15 PM", table: 1, a: 7, b: 8, win: 8, left: 2},
       {slot: "7:15 PM", table: 2, a: 1, b: 4, win: 1, left: 0},
       {slot: "7:40 PM", table: 1, a: 1, b: 2, win: 2, left: 1},
       {slot: "7:40 PM", table: 2, a: 5, b: 7, win: 7, left: 1},

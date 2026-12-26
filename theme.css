@@ -1359,3 +1359,6 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .my-row b{grid-area:time;min-width:70px;align-self:center}
 .my-opp{grid-area:opp;overflow-wrap:normal;word-break:normal}
 .my-row em{grid-area:tbl;justify-self:start;text-align:left}
+
+/* v341: bracket team names show in full (wrap to a second line instead of being cut off) */
+#tab-bracket .side .tn{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font-size:13px}
