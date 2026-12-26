@@ -1360,5 +1360,31 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .my-opp{grid-area:opp;overflow-wrap:normal;word-break:normal}
 .my-row em{grid-area:tbl;justify-self:start;text-align:left}
 
-/* v341: bracket team names show in full (wrap to a second line instead of being cut off) */
-#tab-bracket .side .tn{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font-size:13px}
+/* v343: bracket team names stay on one line */
+#tab-bracket .brk-wrap{--bw:248px}
+#tab-bracket .side .tn{grid-column:2 / 4;white-space:nowrap;font-size:12.5px;letter-spacing:0}
+#tab-bracket .side.win .tn{grid-column:2;font-size:11px}
+/* v343: third slide, with trophy, title and final stacked together */
+#tab-bracket .c3 .rh{position:relative;z-index:2;top:calc(var(--slot) * 2 - var(--bhgt) / 2)}
+#tab-bracket .c3 .rbody::before{top:calc(50% - var(--bhgt) / 2 - 34px - 76px);font-size:60px}
+#tab-bracket .c3 .rbody::after{content:none}
+
+/* v345: bottom two teams greyed out, thin gold line above them */
+#tab-bracket .stand tr.out td{color:rgba(255,255,255,.4) !important}
+#tab-bracket .stand tbody tr:nth-child(9).out td{border-top:2px solid var(--brass) !important}
+/* v344: standings team names stay on one line */
+#tab-bracket .stand th:nth-child(1),#tab-bracket .stand td.rk{width:32px}
+#tab-bracket .stand th:nth-child(3),#tab-bracket .stand th:nth-child(4),#tab-bracket .stand td.sw,#tab-bracket .stand td.sl{width:24px}
+#tab-bracket .stand th:nth-child(5),#tab-bracket .stand td.sd{width:40px}
+#tab-bracket .stand td.tn{white-space:nowrap;font-size:12.5px;letter-spacing:0;padding-left:4px;padding-right:0}
+#tab-bracket .stand th:nth-child(2){padding-left:4px}
+#tab-bracket .stand thead th:nth-child(1){font-size:10px;letter-spacing:0;padding-left:0;padding-right:0}
+#tab-bracket .stand thead th:nth-child(2){padding-left:6px}
+#tab-bracket .stand td.tn{padding-left:6px}
+
+/* v348: standings note, a gold heading between two hairlines with a soft white line below */
+#tab-bracket .stand-note{margin:18px 0 2px;text-transform:none;letter-spacing:0}
+#tab-bracket .stand-note b{display:flex;align-items:center;gap:12px;font:600 15px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--brass)}
+#tab-bracket .stand-note b::before,#tab-bracket .stand-note b::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,74,0),var(--brass))}
+#tab-bracket .stand-note b::after{transform:scaleX(-1)}
+#tab-bracket .stand-note span{display:block;margin-top:10px;font:400 14px/1.55 var(--body);color:rgba(255,255,255,.85);text-wrap:balance}

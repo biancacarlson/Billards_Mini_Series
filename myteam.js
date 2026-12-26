@@ -366,7 +366,7 @@
   fab.type = "button"; fab.id = "my-fab"; fab.className = "my-fab";
   fab.setAttribute("aria-label", "Go to My Team Schedule");
   fab.innerHTML = 'My Team';
-  document.body.appendChild(fab);
+  // the floating button is not added to the page
 
   function goMine() {
     var onSched = !$("tab-schedule").hidden;

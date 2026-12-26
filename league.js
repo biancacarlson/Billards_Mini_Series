@@ -65,7 +65,9 @@
     S.rows.forEach(function (r, i) { rankNo[i] = same(r, S.rows[i - 1]) ? rankNo[i - 1] : i + 1; });
     S.rows.forEach(function (r, i) {
       var tied = same(r, S.rows[i - 1]) || same(r, S.rows[i + 1]);
-      h += '<tr>' + (ready ? '<td class="rk">' + (tied ? "T&nbsp;" : "") + rankNo[i] + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
+      // Once every game is in, teams below the top 8 are greyed out.
+      var out = seeded && i >= 8;
+      h += (out ? '<tr class="out">' : '<tr>') + (ready ? '<td class="rk">' + (tied ? "T&nbsp;" : "") + rankNo[i] + "</td>" : "") + '<td class="l tn">' + esc(r.name) +
         '</td><td class="sw">' + r.w + '</td><td class="sl">' + r.l + '</td><td class="sd">' + (r.diff > 0 ? "+" + r.diff : r.diff < 0 ? "\u2212" + Math.abs(r.diff) : "0") + '</td></tr>';
     });
     h += "</tbody></table>";
@@ -128,7 +130,7 @@
     var h = '<div class="brk-frame"><div class="brk-wrap"><div class="brk">' +
       col("Quarterfinals<small>1 game</small>", "c1", slot(card(m[0])) + slot(card(m[1])) + slot(card(m[2])) + slot(card(m[3]))) +
       col("Semifinals<small>Best of 3</small>", "c2", slot(card(m[4])) + slot(card(m[5]))) +
-      col("Championship<small>Best of 3</small>", "c3", slot(card(B.fin, "&#127942; Championship", "fin")) + third) +
+      col("Championship<small>Best of 3</small>", "c3", slot(card(B.fin, "", "fin")) + third) +
       '</div></div></div><div class="brk-dots" role="tablist" aria-label="Rounds">' +
       '<button type="button" class="brk-dot" data-i="0" aria-label="Quarterfinals"></button>' +
       '<button type="button" class="brk-dot" data-i="1" aria-label="Semifinals"></button>' +
