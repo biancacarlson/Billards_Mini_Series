@@ -355,7 +355,7 @@
 /* v273: quick-jump chips on Info + banner opens Info */
 (function () {
   var n = document.getElementById("notice");
-  function goInfo() { location.hash = "#info"; window.scrollTo(0, 0); }
+  function goInfo() { location.hash = "#bracket"; window.scrollTo(0, 0); }
   if (n) {
     n.addEventListener("click", goInfo);
     n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goInfo(); } });

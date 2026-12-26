@@ -1382,9 +1382,3 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .stand thead th:nth-child(2){padding-left:6px}
 #tab-bracket .stand td.tn{padding-left:6px}
 
-/* v348: standings note, a gold heading between two hairlines with a soft white line below */
-#tab-bracket .stand-note{margin:18px 0 2px;text-transform:none;letter-spacing:0}
-#tab-bracket .stand-note b{display:flex;align-items:center;gap:12px;font:600 15px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--brass)}
-#tab-bracket .stand-note b::before,#tab-bracket .stand-note b::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,74,0),var(--brass))}
-#tab-bracket .stand-note b::after{transform:scaleX(-1)}
-#tab-bracket .stand-note span{display:block;margin-top:10px;font:400 14px/1.55 var(--body);color:rgba(255,255,255,.85);text-wrap:balance}
