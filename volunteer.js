@@ -16,7 +16,7 @@
   // True if this team is scheduled to play Soft Touch in week index i (weeks 1-4). Week 5 (playoffs) has no fixed opponents yet.
   function playsSoftTouch(teamNo, i) {
     var w = D.weeks[i];
-    if (!w) return false;
+    if (!w) return (S.playoffOpponents || []).indexOf(teamNo) >= 0;
     return w.matches.some(function (m) {
       return (m.a === S.team && m.b === teamNo) || (m.b === S.team && m.a === teamNo);
     });
@@ -117,7 +117,7 @@
       "Selected Week": weekTxt,
       "Volunteer's Team": teamVal === "none" ? "Not on a team (outside volunteer)" : teamName(teamNo)
     };
-    if (chosen === S.weeks.length - 1) data["Note"] = "Playoff opponents aren't set yet; check this volunteer's team isn't playing Soft Touch.";
+    if (chosen === S.weeks.length - 1) data["Note"] = "Playoff week: if Soft Touch advances, check this volunteer's team isn't their next opponent.";
 
     var btn = $("op-send");
     sending = true; btn.disabled = true; btn.textContent = "Sending...";

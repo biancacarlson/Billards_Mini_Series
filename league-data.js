@@ -95,8 +95,10 @@ window.LEAGUE_DATA = {
       {name: "Julia"},
       {name: "Julia"},
       {name: "", locked: true},
-      {name: "", locked: true}
-    ]
+      {name: "", locked: false}
+    ],
+    // Teams Soft Touch is scheduled to play on Week 5 (quarterfinal: Rack City). They can't volunteer that week.
+    playoffOpponents: [2]
   },
 
   playoffs: {
