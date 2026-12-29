@@ -1382,3 +1382,9 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .stand thead th:nth-child(2){padding-left:6px}
 #tab-bracket .stand td.tn{padding-left:6px}
 
+
+/* v363: playoff banner, burgundy and gold so it reads as new */
+#notice.notice{background:linear-gradient(180deg,#9c1f2e 0%,#741320 60%,#560c17 100%);border-bottom:3px solid #e8c25a;padding-bottom:16px}
+#notice.notice b{color:#f7dc87;font-size:27px;letter-spacing:.08em;text-shadow:0 2px 0 rgba(0,0,0,.45);margin-bottom:7px}
+#notice.notice b::before,#notice.notice b::after{content:"\1F3C6";width:auto;height:auto;background:none;transform:none;margin:0 9px;font-size:22px;vertical-align:1px}
+#notice.notice i{color:#fff;font-size:15.5px}
