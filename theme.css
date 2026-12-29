@@ -1388,3 +1388,9 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #notice.notice b{color:#f7dc87;font-size:27px;letter-spacing:.08em;text-shadow:0 2px 0 rgba(0,0,0,.45);margin-bottom:7px}
 #notice.notice b::before,#notice.notice b::after{content:"\1F3C6";width:auto;height:auto;background:none;transform:none;margin:0 9px;font-size:22px;vertical-align:1px}
 #notice.notice i{color:#fff;font-size:15.5px}
+
+/* v364: match time and table in each bracket box */
+#tab-bracket .bm .bh span.when{margin-left:auto;color:#fff;font:600 14px/1 var(--cond);letter-spacing:.04em;white-space:nowrap}
+#tab-bracket .bm.fin .bh span.when{color:#1b1608}
+/* v364: keep the "3rd Place" heading above its own box */
+#tab-bracket .c3 .third .rh{top:0}
