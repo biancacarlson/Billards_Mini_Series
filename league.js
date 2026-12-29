@@ -127,7 +127,7 @@
   // Week 5 time and table for each match number.
   var WHEN = { 1: ["6:00", 1], 2: ["6:00", 2], 3: ["6:30", 1], 4: ["6:30", 2], 5: ["7:00", 1], 6: ["7:00", 2], 7: ["8:00", 2], 8: ["8:00", 1] };
   function card(x, label, cls) {
-    var w = WHEN[x.n], when = w ? '<span class="when">' + w[0] + " PM &middot; Table " + w[1] + "</span>" : "";
+    var w = WHEN[x.n], when = w ? '<span class="when">' + w[0] + ' PM<i class="whentbl">Table ' + w[1] + "</i></span>" : "";
     var win = x.res && x.res.win;
     return '<div class="bm ' + (cls || "") + '"><div class="bh"><b>' + (label || "Match " + x.n) + "</b>" +
       (x.res && x.res.score ? "<span>" + esc(x.res.score) + "</span>" : when) + "</div>" +

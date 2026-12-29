@@ -1394,3 +1394,11 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .bm.fin .bh span.when{color:#1b1608}
 /* v364: keep the "3rd Place" heading above its own box */
 #tab-bracket .c3 .third .rh{top:0}
+/* v365: match times in gold (the gold championship bar keeps dark text so it stays readable) */
+#tab-bracket .bm:not(.fin) .bh span.when{color:#f5d77a}
+
+/* v367: match number on a brown tag, table number in plain white */
+#tab-bracket .bm .bh b{padding:5px 8px;border-radius:5px;background:linear-gradient(180deg,#7a4a2a,#54301a);border:1px solid #9a6a42;color:#fff;white-space:nowrap}
+#tab-bracket .bm .bh span.when .whentbl{margin-left:6px;font-style:normal;color:#fff}
+#tab-bracket .bm .bh span.when .whentbl::before{content:"\00B7";margin-right:6px}
+#tab-bracket .bm.fin .bh span.when .whentbl{color:#1b1608}
