@@ -18,7 +18,7 @@
     b.style.flexGrow = s[0] / s[1];
     m.loading = "lazy"; m.decoding = "async"; m.alt = "";
     m.width = s[0]; m.height = s[1];
-    m.src = "photo-" + pad(i + 1) + ".jpg";
+    m.src = "pic-" + pad(i + 1) + ".jpg";
     b.appendChild(m);
     b.addEventListener("click", function () { open(i); });
     if (!row || row.children.length === 2 || i === SOLO) {
@@ -30,7 +30,7 @@
 
   function show(i) {
     at = (i + sizes.length) % sizes.length;
-    img.src = "photo-" + pad(at + 1) + ".jpg";
+    img.src = "pic-" + pad(at + 1) + ".jpg";
     img.alt = "Photo " + (at + 1) + " of " + sizes.length;
     count.textContent = (at + 1) + " / " + sizes.length;
   }
