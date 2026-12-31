@@ -1235,7 +1235,7 @@ main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 #future[hidden],#future form[hidden],#future .future-thanks[hidden],#future #future-open[hidden]{display:none}
 
 /* v273: tappable top banner */
-.notice{cursor:pointer}
+
 
 /* v275: Stay in the Loop matches the closed card and the Register step cards (ball icon, left aligned, same type) */
 #tab-signup #future{text-align:left;padding:20px 16px}
@@ -1384,10 +1384,13 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 
 /* v363: playoff banner, burgundy and gold so it reads as new */
-#notice.notice{background:linear-gradient(180deg,#9c1f2e 0%,#741320 60%,#560c17 100%);border-bottom:3px solid #e8c25a;padding-bottom:16px}
-#notice.notice b{color:#f7dc87;font-size:27px;letter-spacing:.08em;text-shadow:0 2px 0 rgba(0,0,0,.45);margin-bottom:7px}
-#notice.notice b::before,#notice.notice b::after{content:"\1F3C6";width:auto;height:auto;background:none;transform:none;margin:0 9px;font-size:22px;vertical-align:1px}
-#notice.notice i{color:#fff;font-size:15.5px}
+#notice.notice{margin:calc(12px + env(safe-area-inset-top,0px)) 12px 0;padding:20px 16px 22px;border:1px solid #000;border-radius:6px;background:linear-gradient(var(--felt),var(--felt-deep));box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass);color:var(--ivory)}
+#notice.notice b{margin:0 0 12px;color:var(--brass);font:600 21px/1.25 var(--cond);letter-spacing:.05em;text-transform:uppercase;white-space:normal;text-wrap:balance;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+#notice.notice b::before,#notice.notice b::after{display:none}
+#notice.notice i{color:var(--ivory);font-size:16px;line-height:1.5;text-wrap:balance}
+#loop-btn{display:block;min-height:44px;margin:10px auto 13px;padding:0 22px;border:0;border-radius:5px;vertical-align:middle;white-space:nowrap;cursor:pointer;background:linear-gradient(180deg,#f5dd8f 0%,#dcb243 45%,#b98a25 100%);color:#16301f;text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #7a5614;font:600 17px/44px var(--cond);letter-spacing:.08em;text-transform:uppercase}
+#loop-btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #7a5614}
+#future{scroll-margin-top:12px}
 
 /* v364: match time and table in each bracket box */
 #tab-bracket .bm .bh span.when{margin-left:auto;color:#fff;font:600 14px/1 var(--cond);letter-spacing:.04em;white-space:nowrap}
@@ -1402,3 +1405,32 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #tab-bracket .bm .bh span.when .whentbl{margin-left:6px;font-style:normal;color:#fff}
 #tab-bracket .bm .bh span.when .whentbl::before{content:"\00B7";margin-right:6px}
 #tab-bracket .bm.fin .bh span.when .whentbl{color:#1b1608}
+
+/* v374: final standings + switch */
+#tab-bracket #final-standings .stand th:first-child,#tab-bracket #final-standings .stand td.rk{width:68px;padding-left:8px;padding-right:8px;white-space:nowrap}
+.stand-switch{display:flex;gap:6px;margin:0 0 12px}
+.stand-switch[hidden],#tab-bracket .tablewrap[hidden]{display:none}
+.stand-switch button{flex:1 1 0;min-width:0;padding:0 4px;white-space:nowrap;min-height:40px;border:1px solid rgba(201,162,74,.45);border-radius:6px;background:rgba(0,0,0,.24);color:#fff;font:600 13px/1 var(--cond);letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+.stand-switch button.on{border-color:var(--brass);background:var(--felt-hi);color:#f5d77a}
+@media (max-width:340px){.stand-switch button{font-size:11px;letter-spacing:0}}
+
+/* v376: photos tab + full-size viewer */
+.ph-grid{display:flex;flex-direction:column;gap:6px}
+.ph-row{display:flex;gap:6px;align-items:flex-start}
+.ph-row button{display:block;flex:1 1 0;min-width:0;padding:3px;border:1px solid rgba(201,162,74,.55);border-radius:6px;background:rgba(0,0,0,.3);cursor:pointer}
+.ph-row button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.ph-row img{display:block;width:100%;height:auto;border-radius:3px}
+.viewer{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(4,14,9,.97)}
+.viewer[hidden]{display:none}
+.viewer img{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
+.viewer button{min-width:48px;min-height:48px;border:1px solid var(--brass);border-radius:6px;background:var(--felt);color:var(--ivory);font:600 24px/1 var(--cond);cursor:pointer}
+.viewer .v-close{align-self:flex-end;font-size:18px}
+.v-bar{display:flex;align-items:center;gap:22px}
+.v-count{min-width:64px;text-align:center;color:var(--brass);font:600 15px/1 var(--cond);letter-spacing:.08em}
+#tab-photos .card{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass);padding-left:12px;padding-right:12px}
+#tab-photos .card h2{color:var(--ivory)}
+/* six tabs: two tidy rows of three on phones */
+@media (max-width:560px){
+  nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;height:auto}
+  nav.tabs .tab{min-height:42px}
+}

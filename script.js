@@ -241,7 +241,7 @@
   function showTab(name, push) {
     // Hidden backup: the pay-only card shows only at the private link ending in #pay.
     var payMode = name === "pay";
-    if (["info", "schedule", "bracket", "rules"].indexOf(name) < 0) name = "signup";
+    if (["info", "schedule", "bracket", "photos", "rules"].indexOf(name) < 0) name = "signup";
     Array.prototype.forEach.call(tabs, function (t) {
       var on = t.getAttribute("data-tab") === name;
       t.classList.toggle("on", on);
@@ -251,14 +251,15 @@
     $("tab-signup").hidden = name !== "signup";
     $("pay-only").hidden = !payMode;
     form.hidden = payMode || signedUp || closed;
-    $("closed").hidden = payMode || signedUp || !closed;
-    if ($("future")) $("future").hidden = payMode || signedUp || !closed;
-    $("done").hidden = payMode || !signedUp;
+    $("closed").hidden = payMode || !closed;
+    if ($("future")) $("future").hidden = payMode || !closed;
+    $("done").hidden = payMode || !signedUp || closed;
     // "Register By" lines go away once the deadline has passed (for everyone, including the late link)
     Array.prototype.forEach.call(document.querySelectorAll(".deadline:not(.apa)"), function (d) { d.hidden = payMode || pastDeadline(); });
     $("tab-info").hidden = name !== "info";
     $("tab-schedule").hidden = name !== "schedule";
     $("tab-bracket").hidden = name !== "bracket";
+    $("tab-photos").hidden = name !== "photos";
     $("tab-rules").hidden = name !== "rules";
     if (push) { history.replaceState(null, "", "#" + name); window.scrollTo(0, 0); }
   }
@@ -352,12 +353,13 @@
   polishBullets();
 })();
 
-/* v273: quick-jump chips on Info + banner opens Info */
+/* v369: banner button opens the Register tab at "Stay in the Loop" */
 (function () {
-  var n = document.getElementById("notice");
-  function goInfo() { location.hash = "#bracket"; window.scrollTo(0, 0); }
-  if (n) {
-    n.addEventListener("click", goInfo);
-    n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goInfo(); } });
-  }
+  var b = document.getElementById("loop-btn");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    document.getElementById("t-signup").click();
+    var f = document.getElementById("future");
+    if (f && !f.hidden) f.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 })();

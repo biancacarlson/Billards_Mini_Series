@@ -148,8 +148,6 @@
       '<button type="button" class="brk-dot" data-i="0" aria-label="Quarterfinals"></button>' +
       '<button type="button" class="brk-dot" data-i="1" aria-label="Semifinals"></button>' +
       '<button type="button" class="brk-dot" data-i="2" aria-label="Championship"></button></div>';
-    var champ = B.fin.out.w;
-    if (champ) h = '<div class="champ"><span>&#127942;</span><b>' + esc(champ.name) + "</b><small>Champions</small></div>" + h;
     $("bracket").innerHTML = h;
     bindBracket();
   }
@@ -182,6 +180,54 @@
       });
     });
     update();
+  }
+
+  /* ---------- final standings (after the championship) ---------- */
+  // 1st-4th come from the finals, quarterfinal losers tie for 5th, teams that missed the playoffs keep their season order.
+  function finalPlaces() {
+    if (!B.fin.out.w || !B.third.out.w) return null;
+    var list = [
+      { no: B.fin.out.w.no, rank: 1 }, { no: B.fin.out.l.no, rank: 2 },
+      { no: B.third.out.w.no, rank: 3 }, { no: B.third.out.l.no, rank: 4 }
+    ];
+    B.m.slice(0, 4).map(function (x) { return x.out.l; })
+      .sort(function (a, b) { return a.seed - b.seed; })
+      .forEach(function (t) { list.push({ no: t.no, rank: 5, tied: true }); });
+    S.rows.slice(8).forEach(function (r, i) { list.push({ no: r.no, rank: 9 + i }); });
+    return list;
+  }
+  function placeText(p) {
+    var n = p.rank, end = n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th";
+    return (p.tied ? "T\u00a0" : "") + n + end;
+  }
+  var F = finalPlaces();
+  window.LEAGUE_PLACE = null;
+  if (F) {
+    window.LEAGUE_PLACE = {};
+    F.forEach(function (p) { window.LEAGUE_PLACE[p.no] = placeText(p) + " Place"; });
+  }
+  function renderFinal() {
+    var box = $("final-standings");
+    if (!F || !box) return;
+    var h = '<table class="stand"><thead><tr><th>Place</th><th class="l">Team</th></tr></thead><tbody>';
+    F.forEach(function (p) {
+      h += '<tr><td class="rk">' + placeText(p) + '</td><td class="l tn">' + esc(nm(p.no)) + "</td></tr>";
+    });
+    box.innerHTML = h + "</tbody></table>";
+    var sw = $("stand-switch"), btns = sw.querySelectorAll("button");
+    function show(id) {
+      Array.prototype.forEach.call(btns, function (b) {
+        var view = b.getAttribute("data-view"), on = view === id;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        $(view).hidden = !on;
+      });
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () { show(b.getAttribute("data-view")); });
+    });
+    sw.hidden = false;
+    show("final-standings");
   }
 
   /* ---------- schedule ---------- */
@@ -287,6 +333,7 @@
   });
 
   renderStandings();
+  renderFinal();
   renderBracket();
   renderSchedule();
 })();

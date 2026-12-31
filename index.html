@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=271">
-  <link rel="stylesheet" href="theme.css?v=367">
+  <link rel="stylesheet" href="theme.css?v=377">
   <style>
     /* v227: schedule notice at the very top (delete the .notice div in <body> to remove) */
     .notice{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;text-align:center;background:linear-gradient(180deg,#f5dd8f 0%,#dcb243 45%,#b98a25 100%);border-bottom:1px solid #7a5614;box-shadow:0 2px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);color:var(--walnut);font:500 15px/1.4 var(--body)}
@@ -53,6 +53,8 @@
     #one-player .op-give .op-kick{color:#c9a24a !important}
     .op-kick i{flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 40%),radial-gradient(circle at 50% 50%,#2a2a2a,#000);box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 0 1.5px #c9a24a}
     .op-kick + .op-donate{margin-top:8px;padding-top:0;border-top:0;text-align:center}
+    /* v368: winning teams on the Prize Pool tiles */
+    .podium .tile .won{display:block;margin-top:6px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;text-wrap:balance}
     footer.ver{font-size:10px !important;color:rgba(255,255,255,.18) !important}
     /* v123: calmer tap-to-see-result schedule rows (less gold, no pills/dividers) */
     #tab-schedule .slot .mrow{border-top:1px solid rgba(255,255,255,.08) !important}
@@ -82,7 +84,7 @@
   </style>
 </head>
 <body>
-  <div class="notice" role="alert" id="notice" tabindex="0" title="Go to Bracket"><span><b>Top 8 Advance</b><i>We’d love to see everyone out for Week 5,<br>whether you’re scheduled to play or not!</i></span></div>
+  <div class="notice" id="notice"><span><b>Thank you everyone for making our first series a great one!</b><i>Be sure to fill out the <button type="button" id="loop-btn">Stay in the Loop</button> form to get notified when registration opens for the next series.</i></span></div>
   <header class="top">
     <div class="brand">
       <svg class="emblem" viewBox="0 0 100 100" role="img" aria-label="8-ball emblem">
@@ -101,6 +103,7 @@
       <button class="tab" role="tab" id="t-info" data-tab="info" aria-selected="false">Info</button>
       <button class="tab" role="tab" id="t-schedule" data-tab="schedule" aria-selected="false">Schedule</button>
       <button class="tab" role="tab" id="t-bracket" data-tab="bracket" aria-selected="false">Bracket</button>
+      <button class="tab" role="tab" id="t-photos" data-tab="photos" aria-selected="false">Photos</button>
       <button class="tab" role="tab" id="t-rules" data-tab="rules" aria-selected="false">Rules</button>
     </nav>
     <div class="cue" aria-hidden="true"></div>
@@ -242,9 +245,9 @@
         <h2>Prize Pool</h2>
         <p class="rule-intro">Split by final&nbsp;placement.</p>
         <div class="podium">
-          <div class="tile first"><span class="medal">&#129351;</span><span class="pl">1st Place</span><span class="pct">50%</span></div>
-          <div class="tile"><span class="medal">&#129352;</span><span class="pl">2nd Place</span><span class="pct">30%</span></div>
-          <div class="tile"><span class="medal">&#129353;</span><span class="pl">3rd Place</span><span class="pct">20%</span></div>
+          <div class="tile first"><span class="medal">&#129351;</span><span class="pl">1st Place</span><span class="pct">50%</span><span class="won">Shake ’n Bake</span></div>
+          <div class="tile"><span class="medal">&#129352;</span><span class="pl">2nd Place</span><span class="pct">30%</span><span class="won">8 Balls &amp; Eggnog</span></div>
+          <div class="tile"><span class="medal">&#129353;</span><span class="pl">3rd Place</span><span class="pct">20%</span><span class="won">Soft Touch</span></div>
         </div>
       </section>
 
@@ -283,38 +286,6 @@
           <li>The semifinal and championship rounds <span class="nb">will be best-of-three.</span></li>
           <li>Win games 1 and 2 <span class="nb">to skip game 3.</span></li>
         </ul>
-      </section>
-
-      <section class="card sec" id="one-player">
-        <h2>One-Player Teams</h2>
-        <p class="op-p op-fit">Soft Touch competes with one permanent player<br>and a rotating volunteer partner each week.</p>
-        <p class="op-p op-fit op-fit2">League members can volunteer to partner with<br>One-Player Teams at no additional cost.</p>
-        <h3 class="op-h">Volunteer Sign-Up</h3>
-        <ul class="op-list" id="op-list"></ul>
-        <form id="op-form" class="op-form" hidden novalidate>
-          <p class="op-pick" id="op-pick"></p>
-          <label>Your Name
-            <input name="Volunteer Name" id="op-name" autocomplete="name" required>
-          </label>
-          <label>Your Team
-            <select name="Volunteer Team" id="op-team" required></select>
-          </label>
-          <p class="op-rule">Teams can&rsquo;t partner with Soft Touch during a week they play them.</p>
-          <input type="checkbox" name="botcheck" id="op-bot" style="display:none" tabindex="-1" autocomplete="off">
-          <p id="op-err" class="error" role="alert" hidden></p>
-          <button id="op-send" class="btn go" type="submit">Sign Me Up</button>
-          <button id="op-cancel" class="op-cancel" type="button">Cancel</button>
-        </form>
-        <div id="op-thanks" class="op-thanks" hidden>
-          <div class="op-msg" role="status">
-            <span class="op-ck" aria-hidden="true">&#10003;</span>
-            <p id="op-done" class="op-done"></p>
-          </div>
-          <div class="op-give">
-            <p class="op-kick">Your spot is on the house</p>
-            <p class="op-donate">Thanks for stepping up to the table! If you&rsquo;re feeling generous, a contribution to the prize pot would be greatly appreciated. It makes the winners&rsquo; payout (and your bragging rights) that much sweeter.</p>
-          <a id="op-donate-btn" class="btn venmo" href="#" target="_blank" rel="noopener">Contribute</a></div>
-        </div>
       </section>
 
     </div>
@@ -356,11 +327,24 @@
     <div id="tab-bracket" role="tabpanel" aria-labelledby="t-bracket" hidden>
       <section class="card sec">
         <h2>Standings</h2>
+        <div id="stand-switch" class="stand-switch" hidden>
+          <button type="button" class="on" data-view="final-standings" aria-pressed="true">Final</button>
+          <button type="button" data-view="standings" aria-pressed="false">Regular Season</button>
+        </div>
+        <div id="final-standings" class="tablewrap" hidden></div>
         <div id="standings" class="tablewrap"></div>
       </section>
       <section class="card sec">
         <h2>Championship Rounds</h2>
         <div id="bracket"></div>
+      </section>
+    </div>
+
+    <!-- PHOTOS -->
+    <div id="tab-photos" role="tabpanel" aria-labelledby="t-photos" hidden>
+      <section class="card sec">
+        <h2>Photos</h2>
+        <div id="photo-grid" class="ph-grid"></div>
       </section>
     </div>
 
@@ -465,13 +449,23 @@
     </div>
   </main>
 
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="v-close" aria-label="Close">&#10005;</button>
+    <img alt="">
+    <div class="v-bar">
+      <button type="button" class="v-prev" aria-label="Previous photo">&#8249;</button>
+      <span class="v-count" aria-live="polite"></span>
+      <button type="button" class="v-next" aria-label="Next photo">&#8250;</button>
+    </div>
+  </div>
+
 
   <script src="config.js?v=271"></script>
-  <script src="league-data.js?v=367"></script>
-  <script src="league.js?v=367"></script>
-  <script src="script.js?v=367"></script>
-  <script src="volunteer.js?v=367"></script>
+  <script src="league-data.js?v=377"></script>
+  <script src="league.js?v=377"></script>
+  <script src="script.js?v=377"></script>
   <script src="future.js?v=282"></script>
-  <script src="myteam.js?v=367"></script>
+  <script src="myteam.js?v=377"></script>
+  <script src="photos.js?v=377"></script>
 </body>
 </html>

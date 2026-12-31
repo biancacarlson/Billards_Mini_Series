@@ -76,8 +76,8 @@
         " \u00b7 Table " + nr.table + "</span></div>";
     } else {
       var c = D.championship, qf = window.LEAGUE_QF, g = qf && qf[no];
-      if (!c || today > dayNum(c.date)) {
-        hero = '<div class="my-next"><small>Series</small><span>Complete</span></div>';
+      if (!c || today > dayNum(c.date) || (D.playoffs.final && D.playoffs.final.win)) {
+        hero = '<div class="my-next"><small>' + (window.LEAGUE_PLACE ? "Final finish" : "Series") + '</small><span>' + (window.LEAGUE_PLACE ? esc(window.LEAGUE_PLACE[no]) : "Complete") + '</span></div>';
       } else if (g) {
         hero = '<div class="my-next"><small>Week 5 \u00b7 Playoffs</small><span>' + weekday(c.date) + ", " + esc(c.label) + " \u00b7 <b>" + g.slot +
           "</b> vs. " + esc(nm(g.opp)) + " \u00b7 Table " + g.table + "</span></div>";
@@ -268,7 +268,8 @@
     var lines = [];
     if (I.venue) lines.push({ t: I.venue + (I.matchMinutes ? "  \u00b7  " + I.matchMinutes + " min matches" : ""), c: GOLD_HI });
     (I.late || []).forEach(function (l) { lines.push({ t: l.min + " min late = " + l.text, c: "#fff" }); });
-    if (D.championship) {
+    var over = D.playoffs.final && D.playoffs.final.win;
+    if (D.championship && !over) {
       var qf = window.LEAGUE_QF, g = qf && qf[no], when = D.championship.label;
       lines.push({ t: g ? "Playoffs  \u00b7  " + when + "  \u00b7  " + g.slot + "  \u00b7  Table " + g.table : qf ? "Week 5  \u00b7  " + when + "  \u00b7  Come hang out!" : "Playoffs  \u00b7  " + when, c: "rgba(255,255,255,.8)" });
       if (g) lines.push({ t: "vs. " + nm(g.opp), c: "rgba(255,255,255,.8)" });

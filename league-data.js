@@ -87,7 +87,7 @@ window.LEAGUE_DATA = {
   ],
 
   // ONE-PLAYER TEAM (Soft Touch): type a volunteer's name between the quotes to show it on the Info tab.
-  // A week with a name has no sign-up button. Week 5 stays locked until you change locked: true to false.
+  // A week with a name has no sign-up button. A locked week shows "Locked" instead of a button.
   softTouch: {
     team: 10,
     weeks: [
@@ -95,17 +95,17 @@ window.LEAGUE_DATA = {
       {name: "Julia"},
       {name: "Julia"},
       {name: "", locked: true},
-      {name: "", locked: false}
+      {name: "Tyra"}
     ],
     // Teams Soft Touch is scheduled to play on Week 5 (quarterfinal: Rack City). They can't volunteer that week.
     playoffOpponents: [2]
   },
 
   playoffs: {
-    qf:    [ {win: null, score: ""}, {win: null, score: ""}, {win: null, score: ""}, {win: null, score: ""} ],
-    sf:    [ {win: null, score: ""}, {win: null, score: ""} ],
-    third: {win: null, score: ""},
-    final: {win: null, score: ""}
+    qf:    [ {win: 4, score: ""}, {win: 8, score: ""}, {win: 10, score: ""}, {win: 6, score: ""} ],
+    sf:    [ {win: 4, score: "2-0"}, {win: 6, score: "2-1"} ],
+    third: {win: 10, score: ""},
+    final: {win: 6, score: "2-0"}
   },
 
   // MATCH-NIGHT INFO: shown on the Schedule tab and printed on the saved phone wallpaper (edit here once).
