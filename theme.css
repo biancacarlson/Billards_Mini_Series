@@ -1431,11 +1431,8 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .v-count{min-width:64px;text-align:center;color:var(--brass);font:600 15px/1 var(--cond);letter-spacing:.08em}
 #tab-photos .card{background:linear-gradient(var(--felt),var(--felt-deep));color:var(--ivory);border-color:#000;box-shadow:0 2px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.35),inset 0 0 0 3px var(--felt),inset 0 0 0 4px var(--brass);padding-left:12px;padding-right:12px}
 #tab-photos .card h2{color:var(--ivory)}
-/* six tabs: two tidy rows of three on phones */
-@media (max-width:560px){
-  nav.tabs .tab{flex:1 1 auto;font-size:11.5px;letter-spacing:0;padding:0 2px;white-space:nowrap}
-}
-@media (max-width:360px){
-  nav.tabs{gap:1px;padding-left:2px;padding-right:2px}
-  nav.tabs .tab{font-size:9.5px;padding:0}
-}
+
+/* v379: banner lettered like the section headings; tabs keep the site's original lettering */
+#notice.notice b{font:600 16px/1.3 var(--cond);letter-spacing:.04em}
+#notice.notice i{font:400 14px/1.75 var(--body)}
+#loop-btn{font:600 12.5px/20px var(--cond)}
