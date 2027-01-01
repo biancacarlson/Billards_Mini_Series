@@ -1440,3 +1440,12 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 /* v385: "Stay in the Loop" message is always exactly two lines */
 #tab-signup #future .future-msg{container-type:inline-size}
 #tab-signup #future .future-msg span{display:block;white-space:nowrap;font-size:min(17px,4.15cqw)}
+
+/* v386: one text size across both Register-tab boxes (headings already match each other) */
+#tab-signup #closed p,
+#tab-signup #future .future-msg,#tab-signup #future .future-msg span,
+#tab-signup #future label,#tab-signup #future .future-opt{font-size:clamp(13px,calc(4.5vw - 2.8px),15px) !important;line-height:1.45}
+@media (max-width:359px){#tab-signup #future .future-msg span{display:inline;white-space:normal}}
+
+/* v387: prize pool winner names in brown (light enough to read on the felt) */
+#tab-info .podium .tile .won{color:#c8915c !important}
