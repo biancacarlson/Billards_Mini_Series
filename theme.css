@@ -1363,7 +1363,7 @@ main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 /* v343: bracket team names stay on one line */
 #tab-bracket .brk-wrap{--bw:248px}
 #tab-bracket .side .tn{grid-column:2 / 4;white-space:nowrap;font-size:12.5px;letter-spacing:0}
-#tab-bracket .side.win .tn{grid-column:2;font-size:11px}
+#tab-bracket .side.win .tn{grid-column:2}
 /* v343: third slide, with trophy, title and final stacked together */
 #tab-bracket .c3 .rh{position:relative;z-index:2;top:calc(var(--slot) * 2 - var(--bhgt) / 2)}
 #tab-bracket .c3 .rbody::before{top:calc(50% - var(--bhgt) / 2 - 34px - 76px);font-size:60px}
